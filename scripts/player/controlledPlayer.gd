@@ -12,7 +12,7 @@ var currentSabotage = 0
 @export var killCooldown = 20
 @export var sabotageCooldown = 40
 @export var death_time = 60
-@onready var mask_width = $Light3D.get_texture().get_width()
+@onready var mask_width = $PointLight2D.get_texture().get_width()
 @onready var sight_range :float = default_sight_range
 var sabotagearrow = null
 var sabotagepoint = null
@@ -127,9 +127,9 @@ func handle_end_sabotage(type):
 
 func _ready():
 	super._ready()
-	$Camera3D.make_current()
+	$Camera2D.make_current()
 	$SightArea/AreaShape.shape.set_radius(default_sight_range)
-	$Light3D.set_texture_scale(default_sight_range/mask_width*2)
+	$PointLight2D.set_texture_scale(default_sight_range/mask_width*2)
 	$GUI/PlayerCanvas/playerGUI.updateTaskList()
 	$KillCooldown.wait_time = killCooldown
 	network = Globals.start.network
@@ -194,13 +194,13 @@ func get_input():
 		if Input.is_action_just_pressed("zoom"):
 			if zoomed:
 				zoomed = false
-				$Camera3D.position = Vector2(0, 0)
-				$Camera3D.zoom = Vector2(default_camera_zoom, default_camera_zoom)
+				$Camera2D.position = Vector2(0, 0)
+				$Camera2D.zoom = Vector2(default_camera_zoom, default_camera_zoom)
 			else:
 				zoomed = true
-				$Camera3D.position = $sprites/face.position * $sprites.scale
-				print($Camera3D.position)
-				$Camera3D.zoom = Vector2(zoomed_camera_zoom, zoomed_camera_zoom)
+				$Camera2D.position = $sprites/face.position * $sprites.scale
+				print($Camera2D.position)
+				$Camera2D.zoom = Vector2(zoomed_camera_zoom, zoomed_camera_zoom)
 	
 	if Input.is_action_just_pressed("chat_send"): 
 		if chat_focused:
@@ -244,7 +244,7 @@ func update_arrows():
 func _process(delta):
 	scale_sight_range(delta)
 	get_input()
-	set_player_velocity()
+	super._process(delta)
 	check_line_of_sight()
 	check_interaction()
 	update_arrows()
@@ -252,24 +252,24 @@ func _process(delta):
 func scale_sight_range(delta):
 	var area = $SightArea/AreaShape.shape
 	var radius :float = area.get_radius()
-	var lightscale : float = $Light3D.get_texture_scale()
+	var lightscale : float = $PointLight2D.get_texture_scale()
 	var speed : float = default_scaling_speed
 	
 	if radius > sight_range:
 		area.set_radius(radius - 0.5*speed*delta)
-		$Light3D.set_texture_scale(lightscale - speed/mask_width*delta)
+		$PointLight2D.set_texture_scale(lightscale - speed/mask_width*delta)
 		radius = area.get_radius()
 		if radius < sight_range:
 			area.set_radius(sight_range)
-			$Light3D.set_texture_scale(sight_range/mask_width*2)
+			$PointLight2D.set_texture_scale(sight_range/mask_width*2)
 			
 	else: if radius < sight_range:
 		area.set_radius(radius + 0.5*speed*delta)
-		$Light3D.set_texture_scale(lightscale + speed/mask_width*delta)
+		$PointLight2D.set_texture_scale(lightscale + speed/mask_width*delta)
 		radius = area.get_radius()
 		if radius > sight_range:
 			area.set_radius(sight_range)
-			$Light3D.set_texture_scale(sight_range/mask_width*2)
+			$PointLight2D.set_texture_scale(sight_range/mask_width*2)
 
 func check_line_of_sight():
 	for item in in_sight_range:

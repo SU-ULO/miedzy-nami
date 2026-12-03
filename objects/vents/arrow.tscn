@@ -1,26 +1,26 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/strzaak.png" type="Texture2D" id=1]
-[ext_resource path="res://scripts/vents-and-cameras/arrow.gd" type="Script" id=2]
+[ext_resource type="Texture2D" path="res://textures/strzaak.png" id="1"]
+[ext_resource type="Script" path="res://scripts/vents-and-cameras/arrow.gd" id="2"]
 
-[sub_resource type="CanvasItemMaterial" id=1]
+[sub_resource type="CanvasItemMaterial" id="1"]
 light_mode = 1
 
 [node name="Node2D" type="Node2D"]
 z_index = 100
-script = ExtResource( 2 )
+script = ExtResource("2")
 
 [node name="arrow" type="TextureButton" parent="."]
 stretch_mode = 0
-material = SubResource( 1 )
+material = SubResource("1")
 offset_left = -271.0
 offset_top = -618.0
 offset_right = 101.0
 offset_bottom = 60.0
 rotation = 7.85396
-scale = Vector2( 0.487203, 0.487203 )
-pivot_offset = Vector2( 271.662, 616.275 )
-texture_normal = ExtResource( 1 )
+scale = Vector2(0.487203, 0.487203)
+pivot_offset = Vector2(271.662, 616.275)
+texture_normal = ExtResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }

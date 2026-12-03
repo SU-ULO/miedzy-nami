@@ -1,63 +1,105 @@
-[gd_scene load_steps=13 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://fonts/OpenSans-Bold.ttf" type="FontFile" id=1]
-[ext_resource path="res://scripts/meetingGUI.gd" type="Script" id=2]
-[ext_resource path="res://gui/style-yellow.tres" type="StyleBox" id=3]
-[ext_resource path="res://gui/meeting/verdict.tscn" type="PackedScene" id=4]
-[ext_resource path="res://scripts/skipvote.gd" type="Script" id=5]
+[ext_resource type="FontFile" path="res://fonts/OpenSans-Bold.ttf" id="1"]
+[ext_resource type="Script" path="res://scripts/meetingGUI.gd" id="2"]
+[ext_resource type="StyleBox" path="res://gui/style-yellow.tres" id="3"]
+[ext_resource type="PackedScene" path="res://gui/meeting/verdict.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/skipvote.gd" id="5"]
 
-[sub_resource type="StyleBoxFlat" id=1]
+[sub_resource type="StyleBoxFlat" id="1"]
 content_margin_bottom = 10.0
-bg_color = Color( 1, 0.929412, 0.666667, 1 )
+bg_color = Color(1, 0.929412, 0.666667, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color( 0.290196, 0.239216, 0.215686, 1 )
+border_color = Color(0.290196, 0.239216, 0.215686, 1)
 
-[sub_resource type="FontFile" id=2]
+[sub_resource type="FontFile" id="2"]
+fallbacks = Array[Font]([ExtResource("1")])
 fixed_size = 100
-font_data = ExtResource( 1 )
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/100/0/ascent = 0.0
+cache/0/100/0/descent = 0.0
+cache/0/100/0/underline_position = 0.0
+cache/0/100/0/underline_thickness = 0.0
+cache/0/100/0/scale = 1.0
 
-[sub_resource type="StyleBoxFlat" id=3]
+[sub_resource type="StyleBoxFlat" id="3"]
 content_margin_bottom = 10.0
-bg_color = Color( 0.862745, 0.839216, 0.745098, 1 )
+bg_color = Color(0.862745, 0.839216, 0.745098, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+border_color = Color(0.443137, 0.34902, 0.301961, 1)
 
-[sub_resource type="StyleBoxFlat" id=4]
+[sub_resource type="StyleBoxFlat" id="4"]
 content_margin_bottom = 10.0
-bg_color = Color( 0.862745, 0.839216, 0.745098, 1 )
+bg_color = Color(0.862745, 0.839216, 0.745098, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+border_color = Color(0.443137, 0.34902, 0.301961, 1)
 
-[sub_resource type="StyleBoxFlat" id=5]
+[sub_resource type="StyleBoxFlat" id="5"]
 content_margin_bottom = 10.0
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+border_color = Color(0.443137, 0.34902, 0.301961, 1)
 
-[sub_resource type="FontFile" id=6]
+[sub_resource type="FontFile" id="6"]
+fallbacks = Array[Font]([ExtResource("1")])
 fixed_size = 32
-font_data = ExtResource( 1 )
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/32/0/ascent = 0.0
+cache/0/32/0/descent = 0.0
+cache/0/32/0/underline_position = 0.0
+cache/0/32/0/underline_thickness = 0.0
+cache/0/32/0/scale = 1.0
 
-[sub_resource type="FontFile" id=7]
+[sub_resource type="FontFile" id="7"]
+fallbacks = Array[Font]([ExtResource("1")])
 fixed_size = 30
-font_data = ExtResource( 1 )
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/30/0/ascent = 0.0
+cache/0/30/0/descent = 0.0
+cache/0/30/0/underline_position = 0.0
+cache/0/30/0/underline_thickness = 0.0
+cache/0/30/0/scale = 1.0
 
 [node name="C" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource( 2 )
+script = ExtResource("2")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -71,7 +113,7 @@ offset_left = -718.0
 offset_top = -400.5
 offset_right = 722.0
 offset_bottom = 409.5
-theme_override_styles/panel = SubResource( 1 )
+theme_override_styles/panel = SubResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -83,9 +125,9 @@ offset_left = -522.015
 offset_top = 20.0
 offset_right = 538.985
 offset_bottom = 137.0
-theme_override_fonts/font = SubResource( 2 )
+theme_override_fonts/font = SubResource("2")
 theme_override_font_sizes/font_size = 100
-theme_override_colors/font_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+theme_override_colors/font_color = Color(0.443137, 0.34902, 0.301961, 1)
 text = "kto jest impostorem?"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -131,18 +173,18 @@ offset_left = 25.0
 offset_top = -84.9999
 offset_right = 305.0
 offset_bottom = -24.9999
-theme_override_styles/hover = SubResource( 3 )
-theme_override_styles/pressed = SubResource( 4 )
-theme_override_styles/disabled = SubResource( 5 )
-theme_override_styles/normal = ExtResource( 3 )
-theme_override_fonts/font = SubResource( 6 )
+theme_override_styles/hover = SubResource("3")
+theme_override_styles/pressed = SubResource("4")
+theme_override_styles/disabled = SubResource("5")
+theme_override_styles/normal = ExtResource("3")
+theme_override_fonts/font = SubResource("6")
 theme_override_font_sizes/font_size = 32
-theme_override_colors/font_disabled_color = Color( 0.443137, 0.34902, 0.301961, 1 )
-theme_override_colors/font_color = Color( 0.443137, 0.34902, 0.301961, 1 )
-theme_override_colors/font_hover_color = Color( 0.443137, 0.34902, 0.301961, 1 )
-theme_override_colors/font_pressed_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+theme_override_colors/font_disabled_color = Color(0.443137, 0.34902, 0.301961, 1)
+theme_override_colors/font_color = Color(0.443137, 0.34902, 0.301961, 1)
+theme_override_colors/font_hover_color = Color(0.443137, 0.34902, 0.301961, 1)
+theme_override_colors/font_pressed_color = Color(0.443137, 0.34902, 0.301961, 1)
 text = "Wstrzymaj się"
-script = ExtResource( 5 )
+script = ExtResource("5")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -168,18 +210,19 @@ offset_left = 823.0
 offset_top = 743.0
 offset_right = -70586.0
 offset_bottom = 785.0
-theme_override_fonts/font = SubResource( 7 )
+theme_override_fonts/font = SubResource("7")
 theme_override_font_sizes/font_size = 30
-theme_override_colors/font_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+theme_override_colors/font_color = Color(0.443137, 0.34902, 0.301961, 1)
 text = "koniec głosowania za: 4:20"
 horizontal_alignment = 2
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="verdict" parent="." instance=ExtResource( 4 )]
+[node name="verdict" parent="." instance=ExtResource("4")]
 
 [node name="Timer" type="Timer" parent="."]
 one_shot = true
+
 [connection signal="pressed" from="BG/S" to="BG/S" method="_on_S_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]

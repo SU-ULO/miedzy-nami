@@ -1,13 +1,13 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/player.png" type="Texture2D" id=1]
+[ext_resource type="Texture2D" path="res://textures/player.png" id="1"]
 
 [node name="TextureRect" type="TextureRect"]
 offset_right = 128.0
 offset_bottom = 192.0
-custom_minimum_size = Vector2( 128, 128 )
-scale = Vector2( 0.783863, 0.783863 )
-texture = ExtResource( 1 )
+custom_minimum_size = Vector2(128, 128)
+scale = Vector2(0.783863, 0.783863)
+texture = ExtResource("1")
 stretch_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false

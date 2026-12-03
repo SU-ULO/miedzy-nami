@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/crosss.png" type="Texture2D" id=1]
+[ext_resource type="Texture2D" path="res://textures/crosss.png" id="1"]
 
 [node name="TextureButton" type="TextureButton"]
 stretch_mode = 0
@@ -8,7 +8,7 @@ offset_left = 1764.0
 offset_top = 60.0
 offset_right = 1860.0
 offset_bottom = 156.0
-texture_normal = ExtResource( 1 )
+texture_normal = ExtResource("1")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false

@@ -1,56 +1,56 @@
-[gd_scene load_steps=22 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://entities/character-customisation/character-menu-skin.tscn" type="PackedScene" id=1]
-[ext_resource path="res://entities/character-customisation/character-control.gd" type="Script" id=2]
-[ext_resource path="res://textures/character/face_front/skin1.png" type="Texture2D" id=3]
-[ext_resource path="res://entities/character-customisation/character-menu-nose.tscn" type="PackedScene" id=4]
-[ext_resource path="res://textures/character/face parts/noses/frame1/long nose.png" type="Texture2D" id=5]
-[ext_resource path="res://entities/character-customisation/character-menu-mouth.tscn" type="PackedScene" id=6]
-[ext_resource path="res://textures/character/face parts/mouths/frame1/neutral closed.png" type="Texture2D" id=7]
-[ext_resource path="res://entities/character-customisation/character-menu-eye.tscn" type="PackedScene" id=8]
-[ext_resource path="res://textures/character/face parts/oczy/frame1/neutral_open/darkblue_neutral_open.png" type="Texture2D" id=9]
-[ext_resource path="res://entities/character-customisation/eye-color-picker.tscn" type="PackedScene" id=10]
-[ext_resource path="res://entities/character-customisation/character-menu-hair.tscn" type="PackedScene" id=11]
-[ext_resource path="res://textures/character/hair/frame1/short hair/hair1.png" type="Texture2D" id=12]
-[ext_resource path="res://entities/character-customisation/hair-color-picker.tscn" type="PackedScene" id=13]
-[ext_resource path="res://entities/character-customisation/character-menu-clothes.tscn" type="PackedScene" id=14]
-[ext_resource path="res://textures/character/clothes/tshirt/frame1/tshirt5.png" type="Texture2D" id=15]
-[ext_resource path="res://textures/character/clothes/jeans/front/jeans3.png" type="Texture2D" id=16]
-[ext_resource path="res://textures/character/body/frame4/skin1.png" type="Texture2D" id=17]
-[ext_resource path="res://fonts/PottaOne-Regular2.tres" type="FontFile" id=18]
-[ext_resource path="res://entities/character-customisation/character-menu-accesories.tscn" type="PackedScene" id=19]
-[ext_resource path="res://entities/character-customisation/character-menu-beards.tscn" type="PackedScene" id=20]
-[ext_resource path="res://entities/character-customisation/beard-color-picker.tscn" type="PackedScene" id=21]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/character-menu-skin.tscn" id="1"]
+[ext_resource type="Script" path="res://entities/character-customisation/character-control.gd" id="2"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin1.png" id="3"]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/character-menu-nose.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/frame1/long nose.png" id="5"]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/character-menu-mouth.tscn" id="6"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/mouths/frame1/neutral closed.png" id="7"]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/character-menu-eye.tscn" id="8"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/oczy/frame1/neutral_open/darkblue_neutral_open.png" id="9"]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/eye-color-picker.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/character-menu-hair.tscn" id="11"]
+[ext_resource type="Texture2D" path="res://textures/character/hair/frame1/short hair/hair1.png" id="12"]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/hair-color-picker.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/character-menu-clothes.tscn" id="14"]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/tshirt/frame1/tshirt5.png" id="15"]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/jeans/front/jeans3.png" id="16"]
+[ext_resource type="Texture2D" path="res://textures/character/body/frame4/skin1.png" id="17"]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular2.tres" id="18"]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/character-menu-accesories.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/character-menu-beards.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://entities/character-customisation/beard-color-picker.tscn" id="21"]
 
 [node name="Control" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 2 )
+script = ExtResource("2")
 
-[node name="eye-color" parent="." instance=ExtResource( 10 )]
+[node name="eye-color" parent="." instance=ExtResource("10")]
 visible = false
 offset_left = 691.412
 offset_top = 542.457
 offset_right = 843.413
 offset_bottom = 1894.45
-scale = Vector2( 0.35, 0.35 )
+scale = Vector2(0.35, 0.35)
 
-[node name="beard-color" parent="." instance=ExtResource( 21 )]
+[node name="beard-color" parent="." instance=ExtResource("21")]
 visible = false
 offset_left = 1822.0
 offset_top = 10.0
 offset_right = 1822.0
 offset_bottom = 10.0
-scale = Vector2( 0.9, 0.9 )
+scale = Vector2(0.9, 0.9)
 part_name = "beardColor"
 
-[node name="hair-color" parent="." instance=ExtResource( 13 )]
+[node name="hair-color" parent="." instance=ExtResource("13")]
 visible = false
 offset_left = 1820.0
 offset_top = 10.0
 offset_right = 1820.0
 offset_bottom = 10.0
-scale = Vector2( 0.9, 0.9 )
+scale = Vector2(0.9, 0.9)
 
 [node name="body-parts-control" type="Control" parent="."]
 offset_left = 166.446
@@ -61,63 +61,63 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="beard-control" parent="body-parts-control" instance=ExtResource( 20 )]
+[node name="beard-control" parent="body-parts-control" instance=ExtResource("20")]
 visible = false
 offset_left = 860.554
 offset_top = -17.0286
 offset_right = 860.554
 offset_bottom = -17.0286
-scale = Vector2( 0.785493, 0.785493 )
+scale = Vector2(0.785493, 0.785493)
 
-[node name="acc-control" parent="body-parts-control" instance=ExtResource( 19 )]
+[node name="acc-control" parent="body-parts-control" instance=ExtResource("19")]
 visible = false
 offset_left = 825.554
 offset_top = -12.0286
 offset_right = 825.554
 offset_bottom = -12.0286
 
-[node name="skin-control" parent="body-parts-control" instance=ExtResource( 1 )]
+[node name="skin-control" parent="body-parts-control" instance=ExtResource("1")]
 offset_left = 922.554
 offset_top = 46.9714
 offset_right = 922.554
 offset_bottom = 46.9714
-scale = Vector2( 0.690784, 0.690784 )
+scale = Vector2(0.690784, 0.690784)
 
-[node name="mouth-control" parent="body-parts-control" instance=ExtResource( 6 )]
+[node name="mouth-control" parent="body-parts-control" instance=ExtResource("6")]
 visible = false
 offset_left = 813.386
 offset_top = 71.4699
 offset_right = 813.386
 offset_bottom = 71.47
 
-[node name="eye-control" parent="body-parts-control" instance=ExtResource( 8 )]
+[node name="eye-control" parent="body-parts-control" instance=ExtResource("8")]
 visible = false
 offset_left = 868.509
 offset_top = -8.91788
 offset_right = 868.509
 offset_bottom = -8.91788
 
-[node name="nose-control" parent="body-parts-control" instance=ExtResource( 4 )]
+[node name="nose-control" parent="body-parts-control" instance=ExtResource("4")]
 visible = false
 offset_left = 875.644
 offset_top = 98.1108
 offset_right = 875.645
 offset_bottom = 98.1108
 
-[node name="hair-control" parent="body-parts-control" instance=ExtResource( 11 )]
+[node name="hair-control" parent="body-parts-control" instance=ExtResource("11")]
 visible = false
 offset_left = 833.803
 offset_top = 24.2449
 offset_right = 833.803
 offset_bottom = 24.2449
 
-[node name="clothes-control" parent="body-parts-control" instance=ExtResource( 14 )]
+[node name="clothes-control" parent="body-parts-control" instance=ExtResource("14")]
 visible = false
 offset_left = 818.517
 offset_top = 37.6129
 offset_right = 818.517
 offset_bottom = 37.6129
-scale = Vector2( 0.666571, 0.666571 )
+scale = Vector2(0.666571, 0.666571)
 
 [node name="body-parts" type="Control" parent="."]
 offset_left = 48.7547
@@ -128,12 +128,12 @@ offset_bottom = 147.91
 [node name="skin" type="TextureRect" parent="body-parts"]
 offset_right = 570.0
 offset_bottom = 569.0
-texture = ExtResource( 3 )
+texture = ExtResource("3")
 
 [node name="nose" type="TextureRect" parent="body-parts"]
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource( 5 )
+texture = ExtResource("5")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -141,7 +141,7 @@ __meta__ = {
 [node name="mouth" type="TextureRect" parent="body-parts"]
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource( 7 )
+texture = ExtResource("7")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -149,7 +149,7 @@ __meta__ = {
 [node name="eye" type="TextureRect" parent="body-parts"]
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource( 9 )
+texture = ExtResource("9")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -158,41 +158,41 @@ __meta__ = {
 visible = false
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource( 9 )
+texture = ExtResource("9")
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="hair" type="Sprite2D" parent="body-parts"]
-position = Vector2( 289.152, 241.063 )
-texture = ExtResource( 12 )
+position = Vector2(289.152, 241.063)
+texture = ExtResource("12")
 
 [node name="body" type="Sprite2D" parent="body-parts"]
-position = Vector2( 289.455, 698.653 )
-texture = ExtResource( 17 )
+position = Vector2(289.455, 698.653)
+texture = ExtResource("17")
 
 [node name="clothes" type="Sprite2D" parent="body-parts"]
-position = Vector2( 288.192, 712.856 )
-texture = ExtResource( 15 )
+position = Vector2(288.192, 712.856)
+texture = ExtResource("15")
 
 [node name="jeans" type="Sprite2D" parent="body-parts"]
-position = Vector2( 290.605, 713.028 )
-texture = ExtResource( 16 )
+position = Vector2(290.605, 713.028)
+texture = ExtResource("16")
 
 [node name="beard" type="TextureRect" parent="body-parts"]
 offset_right = 570.0
 offset_bottom = 619.0
 
 [node name="accessories" type="Sprite2D" parent="body-parts"]
-position = Vector2( 284.245, 270.09 )
-scale = Vector2( 1.03509, 1.03509 )
+position = Vector2(284.245, 270.09)
+scale = Vector2(1.03509, 1.03509)
 
 [node name="skin_button" type="Button" parent="."]
 offset_left = 784.681
 offset_top = 59.724
 offset_right = 918.681
 offset_bottom = 125.724
-theme_override_fonts/font = ExtResource( 18 )
+theme_override_fonts/font = ExtResource("18")
 text = "skóra"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -203,7 +203,7 @@ offset_left = 786.569
 offset_top = 144.673
 offset_right = 920.569
 offset_bottom = 210.673
-theme_override_fonts/font = ExtResource( 18 )
+theme_override_fonts/font = ExtResource("18")
 text = "nos"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -214,7 +214,7 @@ offset_left = 788.947
 offset_top = 244.566
 offset_right = 922.947
 offset_bottom = 310.566
-theme_override_fonts/font = ExtResource( 18 )
+theme_override_fonts/font = ExtResource("18")
 text = "usta"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -225,7 +225,7 @@ offset_left = 785.947
 offset_top = 346.324
 offset_right = 919.947
 offset_bottom = 412.324
-theme_override_fonts/font = ExtResource( 18 )
+theme_override_fonts/font = ExtResource("18")
 text = "oczy"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -236,7 +236,7 @@ offset_left = 789.726
 offset_top = 442.078
 offset_right = 923.726
 offset_bottom = 508.078
-theme_override_fonts/font = ExtResource( 18 )
+theme_override_fonts/font = ExtResource("18")
 text = "wlosy"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -247,7 +247,7 @@ offset_left = 789.726
 offset_top = 548.712
 offset_right = 923.726
 offset_bottom = 614.712
-theme_override_fonts/font = ExtResource( 18 )
+theme_override_fonts/font = ExtResource("18")
 text = "ubranie"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -258,7 +258,7 @@ offset_left = 790.0
 offset_top = 656.0
 offset_right = 924.0
 offset_bottom = 722.0
-theme_override_fonts/font = ExtResource( 18 )
+theme_override_fonts/font = ExtResource("18")
 text = "akcesoria"
 
 [node name="beard_button" type="Button" parent="."]
@@ -266,7 +266,7 @@ offset_left = 790.0
 offset_top = 761.0
 offset_right = 924.0
 offset_bottom = 827.0
-theme_override_fonts/font = ExtResource( 18 )
+theme_override_fonts/font = ExtResource("18")
 text = "brody"
 
 [node name="random" type="Button" parent="."]
@@ -274,15 +274,15 @@ offset_left = 790.0
 offset_top = 934.0
 offset_right = 926.0
 offset_bottom = 1000.0
-theme_override_fonts/font = ExtResource( 18 )
+theme_override_fonts/font = ExtResource("18")
 text = "stwórz losowe"
 
-[connection signal="pressed" from="skin_button" to="." method="_show_Menu" binds= [ "skin" ]]
-[connection signal="pressed" from="nose_button" to="." method="_show_Menu" binds= [ "nose" ]]
-[connection signal="pressed" from="mouth_button" to="." method="_show_Menu" binds= [ "mouth" ]]
-[connection signal="pressed" from="eye_button" to="." method="_show_Menu" binds= [ "eye" ]]
-[connection signal="pressed" from="hair_button" to="." method="_show_Menu" binds= [ "hair" ]]
-[connection signal="pressed" from="clothes_button" to="." method="_show_Menu" binds= [ "clothes" ]]
-[connection signal="pressed" from="acc_button" to="." method="_show_Menu" binds= [ "acc" ]]
-[connection signal="pressed" from="beard_button" to="." method="_show_Menu" binds= [ "beard" ]]
+[connection signal="pressed" from="skin_button" to="." method="_show_Menu" binds= ["skin"]]
+[connection signal="pressed" from="nose_button" to="." method="_show_Menu" binds= ["nose"]]
+[connection signal="pressed" from="mouth_button" to="." method="_show_Menu" binds= ["mouth"]]
+[connection signal="pressed" from="eye_button" to="." method="_show_Menu" binds= ["eye"]]
+[connection signal="pressed" from="hair_button" to="." method="_show_Menu" binds= ["hair"]]
+[connection signal="pressed" from="clothes_button" to="." method="_show_Menu" binds= ["clothes"]]
+[connection signal="pressed" from="acc_button" to="." method="_show_Menu" binds= ["acc"]]
+[connection signal="pressed" from="beard_button" to="." method="_show_Menu" binds= ["beard"]]
 [connection signal="pressed" from="random" to="." method="set_random"]

@@ -1,64 +1,64 @@
-[gd_scene load_steps=14 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/character/face_front/skin1.png" type="Texture2D" id=1]
-[ext_resource path="res://entities/character-customisation/part-control.gd" type="Script" id=2]
-[ext_resource path="res://textures/character/face_front/skin5.png" type="Texture2D" id=3]
-[ext_resource path="res://textures/character/face_front/skin9.png" type="Texture2D" id=4]
-[ext_resource path="res://textures/character/face_front/skin8.png" type="Texture2D" id=5]
-[ext_resource path="res://textures/character/face_front/skin10.png" type="Texture2D" id=6]
-[ext_resource path="res://textures/character/face_front/skin2.png" type="Texture2D" id=7]
-[ext_resource path="res://textures/character/face_front/skin12.png" type="Texture2D" id=8]
-[ext_resource path="res://textures/character/face_front/skin7.png" type="Texture2D" id=9]
-[ext_resource path="res://textures/character/face_front/skin3.png" type="Texture2D" id=10]
-[ext_resource path="res://textures/character/face_front/skin6.png" type="Texture2D" id=11]
-[ext_resource path="res://textures/character/face_front/skin11.png" type="Texture2D" id=12]
-[ext_resource path="res://textures/character/face_front/skin4.png" type="Texture2D" id=13]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin1.png" id="1"]
+[ext_resource type="Script" path="res://entities/character-customisation/part-control.gd" id="2"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin5.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin9.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin8.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin10.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin2.png" id="7"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin12.png" id="8"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin7.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin3.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin6.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin11.png" id="12"]
+[ext_resource type="Texture2D" path="res://textures/character/face_front/skin4.png" id="13"]
 
 [node name="skin-control" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 2 )
+script = ExtResource("2")
 part_name = "skin"
 
 [node name="GridContainer" type="GridContainer" parent="."]
 offset_right = 40.0
 offset_bottom = 40.0
-scale = Vector2( 0.4, 0.4 )
+scale = Vector2(0.4, 0.4)
 columns = 4
 
 [node name="skin1" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_right = 570.0
 offset_bottom = 569.0
-texture_normal = ExtResource( 1 )
+texture_normal = ExtResource("1")
 
 [node name="skin2" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 574.0
 offset_right = 1144.0
 offset_bottom = 569.0
-texture_normal = ExtResource( 7 )
+texture_normal = ExtResource("7")
 
 [node name="skin3" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 1148.0
 offset_right = 1718.0
 offset_bottom = 569.0
-texture_normal = ExtResource( 10 )
+texture_normal = ExtResource("10")
 
 [node name="skin4" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 1722.0
 offset_right = 2292.0
 offset_bottom = 569.0
-texture_normal = ExtResource( 13 )
+texture_normal = ExtResource("13")
 
 [node name="skin5" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 573.0
 offset_right = 570.0
 offset_bottom = 1142.0
-texture_normal = ExtResource( 3 )
+texture_normal = ExtResource("3")
 
 [node name="skin6" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -66,7 +66,7 @@ offset_left = 574.0
 offset_top = 573.0
 offset_right = 1144.0
 offset_bottom = 1142.0
-texture_normal = ExtResource( 11 )
+texture_normal = ExtResource("11")
 
 [node name="skin7" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -74,7 +74,7 @@ offset_left = 1148.0
 offset_top = 573.0
 offset_right = 1718.0
 offset_bottom = 1142.0
-texture_normal = ExtResource( 9 )
+texture_normal = ExtResource("9")
 
 [node name="skin8" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -82,14 +82,14 @@ offset_left = 1722.0
 offset_top = 573.0
 offset_right = 2292.0
 offset_bottom = 1142.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="skin9" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 1146.0
 offset_right = 570.0
 offset_bottom = 1715.0
-texture_normal = ExtResource( 4 )
+texture_normal = ExtResource("4")
 
 [node name="skin10" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -97,7 +97,7 @@ offset_left = 574.0
 offset_top = 1146.0
 offset_right = 1144.0
 offset_bottom = 1715.0
-texture_normal = ExtResource( 6 )
+texture_normal = ExtResource("6")
 
 [node name="skin11" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -105,7 +105,7 @@ offset_left = 1148.0
 offset_top = 1146.0
 offset_right = 1718.0
 offset_bottom = 1715.0
-texture_normal = ExtResource( 12 )
+texture_normal = ExtResource("12")
 
 [node name="skin12" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -113,4 +113,4 @@ offset_left = 1722.0
 offset_top = 1146.0
 offset_right = 2292.0
 offset_bottom = 1715.0
-texture_normal = ExtResource( 8 )
+texture_normal = ExtResource("8")

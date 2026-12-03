@@ -1,14 +1,14 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://fonts/PottaOne-Regular.tres" type="FontFile" id=1]
-[ext_resource path="res://textures/tick.png" type="Texture2D" id=2]
-[ext_resource path="res://scripts/setting-checkbox.gd" type="Script" id=3]
-[ext_resource path="res://textures/empty.png" type="Texture2D" id=4]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular.tres" id="1"]
+[ext_resource type="Texture2D" path="res://textures/tick.png" id="2"]
+[ext_resource type="Script" path="res://scripts/setting-checkbox.gd" id="3"]
+[ext_resource type="Texture2D" path="res://textures/empty.png" id="4"]
 
 [node name="HBoxContainer" type="HBoxContainer"]
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource( 3 )
+script = ExtResource("3")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -17,8 +17,8 @@ __meta__ = {
 offset_top = 2.0
 offset_right = 919.0
 offset_bottom = 81.0
-custom_minimum_size = Vector2( 919, 0 )
-theme_override_fonts/font = ExtResource( 1 )
+custom_minimum_size = Vector2(919, 0)
+theme_override_fonts/font = ExtResource("1")
 theme_override_font_sizes/font_size = 54
 __meta__ = {
 "_edit_use_anchors_": false
@@ -28,6 +28,7 @@ __meta__ = {
 offset_left = 923.0
 offset_right = 1006.0
 offset_bottom = 83.0
-theme_override_icons/checked = ExtResource( 2 )
-theme_override_icons/unchecked = ExtResource( 4 )
+theme_override_icons/checked = ExtResource("2")
+theme_override_icons/unchecked = ExtResource("4")
+
 [connection signal="pressed" from="CheckBox" to="." method="_on_CheckBox_pressed"]

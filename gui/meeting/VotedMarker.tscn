@@ -1,27 +1,41 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://fonts/OpenSans-Bold.ttf" type="FontFile" id=2]
+[ext_resource type="FontFile" path="res://fonts/OpenSans-Bold.ttf" id="2"]
 
-[sub_resource type="StyleBoxFlat" id=1]
+[sub_resource type="StyleBoxFlat" id="1"]
 content_margin_bottom = 10.0
-bg_color = Color( 1, 1, 1, 1 )
+bg_color = Color(1, 1, 1, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+border_color = Color(0.443137, 0.34902, 0.301961, 1)
 
-[sub_resource type="FontFile" id=2]
+[sub_resource type="FontFile" id="2"]
+fallbacks = Array[Font]([ExtResource("2")])
 fixed_size = 20
-font_data = ExtResource( 2 )
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/20/0/ascent = 0.0
+cache/0/20/0/descent = 0.0
+cache/0/20/0/underline_position = 0.0
+cache/0/20/0/underline_thickness = 0.0
+cache/0/20/0/scale = 1.0
 
 [node name="Control" type="Panel"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -1890.0
 offset_bottom = -1050.0
-custom_minimum_size = Vector2( 30, 30 )
-theme_override_styles/panel = SubResource( 1 )
+custom_minimum_size = Vector2(30, 30)
+theme_override_styles/panel = SubResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -29,9 +43,9 @@ __meta__ = {
 [node name="Label" type="Label" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_fonts/font = SubResource( 2 )
+theme_override_fonts/font = SubResource("2")
 theme_override_font_sizes/font_size = 20
-theme_override_colors/font_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+theme_override_colors/font_color = Color(0.443137, 0.34902, 0.301961, 1)
 text = "V"
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -1,47 +1,71 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/drzwi1.png" type="Texture2D" id=1]
-[ext_resource path="res://textures/drzwi2.png" type="Texture2D" id=2]
-[ext_resource path="res://textures/drzwi4.png" type="Texture2D" id=3]
-[ext_resource path="res://textures/drzwi3.png" type="Texture2D" id=4]
-[ext_resource path="res://scripts/door.gd" type="Script" id=5]
+[ext_resource type="Texture2D" path="res://textures/drzwi1.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/drzwi2.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/drzwi4.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/drzwi3.png" id="4"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="5"]
 
-[sub_resource type="SpriteFrames" id=1]
-animations = [ {
-"frames": [ ExtResource( 1 ), ExtResource( 2 ), ExtResource( 4 ), ExtResource( 3 ) ],
-"loop": false,
-"name": "close",
+[sub_resource type="SpriteFrames" id="1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": 0,
+"name": &"close",
 "speed": 30.0
 }, {
-"frames": [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 2 ), ExtResource( 1 ) ],
-"loop": false,
-"name": "open",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1")
+}],
+"loop": 0,
+"name": &"open",
 "speed": 30.0
-} ]
+}]
 
-[sub_resource type="RectangleShape2D" id=4]
-size = Vector2( 804.458, 717.854 )
+[sub_resource type="RectangleShape2D" id="4"]
+size = Vector2(804.458, 717.854)
 
-[sub_resource type="OccluderPolygon2D" id=3]
-polygon = PackedVector2Array( -843.849, -312, 22.151, -312, 20.151, -204, -841, -204 )
+[sub_resource type="OccluderPolygon2D" id="3"]
+polygon = PackedVector2Array(-843.849, -312, 22.151, -312, 20.151, -204, -841, -204)
 
 [node name="door" type="StaticBody2D"]
 collision_layer = 5
 collision_mask = 5
-script = ExtResource( 5 )
+script = ExtResource("5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource( 1 )
+sprite_frames = SubResource("1")
 animation = "close"
 
 [node name="Timer" type="Timer" parent="."]
 
 [node name="hitbox" type="CollisionShape2D" parent="."]
-position = Vector2( 397.439, 13.205 )
-shape = SubResource( 4 )
+position = Vector2(397.439, 13.205)
+shape = SubResource("4")
 disabled = true
 
 [node name="occluder" type="LightOccluder2D" parent="."]
 visible = false
-position = Vector2( 799.725, -156.284 )
-occluder = SubResource( 3 )
+position = Vector2(799.725, -156.284)
+occluder = SubResource("3")

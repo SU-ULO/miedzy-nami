@@ -1,230 +1,242 @@
-[gd_scene load_steps=16 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://entities/dummyplayer.tscn" type="PackedScene" id=1]
-[ext_resource path="res://scripts/player/npc.gd" type="Script" id=2]
-[ext_resource path="res://textures/character/clothes/jeans/front/jeans1.png" type="Texture2D" id=3]
-[ext_resource path="res://textures/character/clothes/jeans/front/jeans2.png" type="Texture2D" id=4]
-[ext_resource path="res://textures/character/clothes/jeans/front/jeans3.png" type="Texture2D" id=5]
+[ext_resource type="PackedScene" path="res://entities/dummyplayer.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/player/npc.gd" id="2"]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/jeans/front/jeans1.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/jeans/front/jeans2.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/jeans/front/jeans3.png" id="5"]
 
-[sub_resource type="SpriteFrames" id=1]
+[sub_resource type="SpriteFrames" id="1"]
 resource_local_to_scene = true
-animations = [ {
-"frames": [  ],
-"loop": true,
-"name": "front",
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "back",
+"frames": [],
+"loop": 1,
+"name": &"front",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "side",
+"frames": [],
+"loop": 1,
+"name": &"side",
 "speed": 5.0
-} ]
+}]
 
-[sub_resource type="SpriteFrames" id=9]
+[sub_resource type="SpriteFrames" id="9"]
 resource_local_to_scene = true
-animations = [ {
-"frames": [ ExtResource( 3 ), ExtResource( 5 ), ExtResource( 4 ), ExtResource( 5 ) ],
-"loop": true,
-"name": "front",
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "back",
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": 1,
+"name": &"front",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "side",
+"frames": [],
+"loop": 1,
+"name": &"side",
 "speed": 5.0
-} ]
+}]
 
-[sub_resource type="SpriteFrames" id=2]
+[sub_resource type="SpriteFrames" id="2"]
 resource_local_to_scene = true
-animations = [ {
-"frames": [  ],
-"loop": true,
-"name": "front",
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "back",
+"frames": [],
+"loop": 1,
+"name": &"front",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "side",
+"frames": [],
+"loop": 1,
+"name": &"side",
 "speed": 5.0
-} ]
+}]
 
-[sub_resource type="SpriteFrames" id=11]
+[sub_resource type="SpriteFrames" id="11"]
 resource_local_to_scene = true
-animations = [ {
-"frames": [  ],
-"loop": true,
-"name": "front",
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "back",
+"frames": [],
+"loop": 1,
+"name": &"front",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "side",
+"frames": [],
+"loop": 1,
+"name": &"side",
 "speed": 5.0
-} ]
+}]
 
-[sub_resource type="SpriteFrames" id=12]
+[sub_resource type="SpriteFrames" id="12"]
 resource_local_to_scene = true
-animations = [ {
-"frames": [  ],
-"loop": true,
-"name": "front",
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "back",
+"frames": [],
+"loop": 1,
+"name": &"front",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "side",
+"frames": [],
+"loop": 1,
+"name": &"side",
 "speed": 5.0
-} ]
+}]
 
-[sub_resource type="SpriteFrames" id=13]
+[sub_resource type="SpriteFrames" id="13"]
 resource_local_to_scene = true
-animations = [ {
-"frames": [  ],
-"loop": true,
-"name": "front",
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "back",
+"frames": [],
+"loop": 1,
+"name": &"front",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "side",
+"frames": [],
+"loop": 1,
+"name": &"side",
 "speed": 5.0
-} ]
+}]
 
-[sub_resource type="SpriteFrames" id=14]
+[sub_resource type="SpriteFrames" id="14"]
 resource_local_to_scene = true
-animations = [ {
-"frames": [  ],
-"loop": true,
-"name": "front",
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "back",
+"frames": [],
+"loop": 1,
+"name": &"front",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "side",
+"frames": [],
+"loop": 1,
+"name": &"side",
 "speed": 5.0
-} ]
+}]
 
-[sub_resource type="SpriteFrames" id=15]
+[sub_resource type="SpriteFrames" id="15"]
 resource_local_to_scene = true
-animations = [ {
-"frames": [  ],
-"loop": true,
-"name": "front",
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "back",
+"frames": [],
+"loop": 1,
+"name": &"front",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "side",
+"frames": [],
+"loop": 1,
+"name": &"side",
 "speed": 5.0
-} ]
+}]
 
-[sub_resource type="SpriteFrames" id=16]
+[sub_resource type="SpriteFrames" id="16"]
 resource_local_to_scene = true
-animations = [ {
-"frames": [  ],
-"loop": true,
-"name": "front",
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "back",
+"frames": [],
+"loop": 1,
+"name": &"front",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "side",
+"frames": [],
+"loop": 1,
+"name": &"side",
 "speed": 5.0
-} ]
+}]
 
-[sub_resource type="SpriteFrames" id=10]
+[sub_resource type="SpriteFrames" id="10"]
 resource_local_to_scene = true
-animations = [ {
-"frames": [  ],
-"loop": true,
-"name": "front",
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "back",
+"frames": [],
+"loop": 1,
+"name": &"front",
 "speed": 5.0
 }, {
-"frames": [  ],
-"loop": true,
-"name": "side",
+"frames": [],
+"loop": 1,
+"name": &"side",
 "speed": 5.0
-} ]
+}]
 
-[node name="npc" groups=["npc"] instance=ExtResource( 1 )]
-script = ExtResource( 2 )
+[node name="npc" groups=["npc"] instance=ExtResource("1")]
+script = ExtResource("2")
 
 [node name="body" parent="sprites" index="0"]
-sprite_frames = SubResource( 1 )
+sprite_frames = SubResource("1")
 
 [node name="spodnie" parent="sprites" index="1"]
-sprite_frames = SubResource( 9 )
+sprite_frames = SubResource("9")
 
 [node name="clothes-top" parent="sprites" index="2"]
-sprite_frames = SubResource( 2 )
+sprite_frames = SubResource("2")
 
 [node name="eyes" parent="sprites" index="4"]
-sprite_frames = SubResource( 11 )
+sprite_frames = SubResource("11")
 
 [node name="eye-bonus" parent="sprites/eyes" index="0"]
-sprite_frames = SubResource( 12 )
+sprite_frames = SubResource("12")
 
 [node name="nose" parent="sprites" index="5"]
-sprite_frames = SubResource( 13 )
+sprite_frames = SubResource("13")
 
 [node name="mouth" parent="sprites" index="6"]
-sprite_frames = SubResource( 14 )
+sprite_frames = SubResource("14")
 
 [node name="beard" parent="sprites" index="7"]
-sprite_frames = SubResource( 15 )
+sprite_frames = SubResource("15")
 
 [node name="acc" parent="sprites" index="8"]
-sprite_frames = SubResource( 16 )
+sprite_frames = SubResource("16")
 
 [node name="hair" parent="sprites/wlosy" index="0"]
-sprite_frames = SubResource( 10 )
+sprite_frames = SubResource("10")

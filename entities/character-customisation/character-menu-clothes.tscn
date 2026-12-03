@@ -1,17 +1,17 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/character/clothes/tshirt/frame1/tshirt5.png" type="Texture2D" id=1]
-[ext_resource path="res://textures/character/clothes/jeans/front/jeans3.png" type="Texture2D" id=2]
-[ext_resource path="res://textures/character/clothes/shirt/frame1/shirt5.png" type="Texture2D" id=3]
-[ext_resource path="res://entities/character-customisation/part-control.gd" type="Script" id=4]
-[ext_resource path="res://textures/character/clothes/dress/frame1/dress5.png" type="Texture2D" id=5]
-[ext_resource path="res://textures/character/clothes/hoodie/frame1/hoodie5.png" type="Texture2D" id=6]
-[ext_resource path="res://textures/character/clothes/sweater/frame1/sweater5.png" type="Texture2D" id=7]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/tshirt/frame1/tshirt5.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/jeans/front/jeans3.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/shirt/frame1/shirt5.png" id="3"]
+[ext_resource type="Script" path="res://entities/character-customisation/part-control.gd" id="4"]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/dress/frame1/dress5.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/hoodie/frame1/hoodie5.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/character/clothes/sweater/frame1/sweater5.png" id="7"]
 
 [node name="clothes-control" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 4 )
+script = ExtResource("4")
 part_name = "clothes"
 
 [node name="GridContainer" type="GridContainer" parent="."]
@@ -24,40 +24,40 @@ columns = 4
 stretch_mode = 0
 offset_right = 390.0
 offset_bottom = 412.0
-texture_normal = ExtResource( 3 )
+texture_normal = ExtResource("3")
 
 [node name="jeans3" type="Sprite2D" parent="GridContainer/shirt"]
-position = Vector2( 194.88, 203.923 )
-texture = ExtResource( 2 )
+position = Vector2(194.88, 203.923)
+texture = ExtResource("2")
 
 [node name="tshirt" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 424.0
 offset_right = 823.0
 offset_bottom = 412.0
-texture_normal = ExtResource( 1 )
+texture_normal = ExtResource("1")
 
 [node name="jeans3" type="Sprite2D" parent="GridContainer/tshirt"]
-position = Vector2( 199.88, 202.923 )
-texture = ExtResource( 2 )
+position = Vector2(199.88, 202.923)
+texture = ExtResource("2")
 
 [node name="dress" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 857.0
 offset_right = 1241.0
 offset_bottom = 412.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="hoodie" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 1275.0
 offset_right = 1652.0
 offset_bottom = 412.0
-texture_normal = ExtResource( 6 )
+texture_normal = ExtResource("6")
 
 [node name="sweater" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 416.0
 offset_right = 390.0
 offset_bottom = 822.0
-texture_normal = ExtResource( 7 )
+texture_normal = ExtResource("7")

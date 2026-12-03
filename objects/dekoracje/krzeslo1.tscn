@@ -1,15 +1,15 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/dekoracje/krzeso1.png" type="Texture2D" id=1]
+[ext_resource type="Texture2D" path="res://textures/dekoracje/krzeso1.png" id="1"]
 
 [node name="krzeslo1" type="Node2D"]
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2( 166.877, -138.593 )
-scale = Vector2( 0.709287, 0.709287 )
-texture = ExtResource( 1 )
+position = Vector2(166.877, -138.593)
+scale = Vector2(0.709287, 0.709287)
+texture = ExtResource("1")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D"]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D"]
-polygon = PackedVector2Array( -324.368, 177.06, -381.404, 178.116, -449.435, 249.289, -454.758, 558.02, -12.288, 546.709, -12.9534, 247.958, -67.7102, 178.116, -108.902, 179.172 )
+polygon = PackedVector2Array(-324.368, 177.06, -381.404, 178.116, -449.435, 249.289, -454.758, 558.02, -12.288, 546.709, -12.9534, 247.958, -67.7102, 178.116, -108.902, 179.172)

@@ -1,14 +1,42 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://fonts/OpenSans-Bold.ttf" type="FontFile" id=1]
+[ext_resource type="FontFile" path="res://fonts/OpenSans-Bold.ttf" id="1"]
 
-[sub_resource type="FontFile" id=1]
+[sub_resource type="FontFile" id="1"]
+fallbacks = Array[Font]([ExtResource("1")])
 fixed_size = 40
-font_data = ExtResource( 1 )
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/40/0/ascent = 0.0
+cache/0/40/0/descent = 0.0
+cache/0/40/0/underline_position = 0.0
+cache/0/40/0/underline_thickness = 0.0
+cache/0/40/0/scale = 1.0
 
-[sub_resource type="FontFile" id=2]
+[sub_resource type="FontFile" id="2"]
+fallbacks = Array[Font]([ExtResource("1")])
 fixed_size = 32
-font_data = ExtResource( 1 )
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/32/0/ascent = 0.0
+cache/0/32/0/descent = 0.0
+cache/0/32/0/underline_position = 0.0
+cache/0/32/0/underline_thickness = 0.0
+cache/0/32/0/scale = 1.0
 
 [node name="CanvasLayer" type="CanvasLayer"]
 layer = 2
@@ -29,7 +57,7 @@ anchor_bottom = 0.5
 offset_left = -960.0
 offset_top = -110.0
 offset_right = 960.0
-theme_override_fonts/font = SubResource( 1 )
+theme_override_fonts/font = SubResource("1")
 theme_override_font_sizes/font_size = 40
 text = "<TWOJA SUPER KREATYWNA NAZWA> ZOSTAŁ WURZUCONY ZE SZKOŁY"
 horizontal_alignment = 1
@@ -48,7 +76,7 @@ offset_left = -960.0
 offset_top = -56.0
 offset_right = 960.0
 offset_bottom = 86.0
-theme_override_fonts/font = SubResource( 2 )
+theme_override_fonts/font = SubResource("2")
 theme_override_font_sizes/font_size = 32
 text = "POZOSTAŁO TYLKO 3 IMPOSTORÓW"
 horizontal_alignment = 1

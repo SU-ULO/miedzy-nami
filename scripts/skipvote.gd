@@ -12,6 +12,8 @@ func _on_S_pressed():
 func set_vote(color):
 	totalvotes += 1
 	var instance = vote.instantiate()
-	instance.get_theme_stylebox("panel", "").bg_color = Color(color)
+	var vote_sb = instance.get_theme_stylebox("panel", "").duplicate()
+	vote_sb.bg_color = Color(color)
+	instance.add_theme_stylebox_override("panel", vote_sb)
 	get_node("SH").add_child(instance)
 	get_owner().toggle_confirm_buttons()

@@ -1,27 +1,27 @@
-[gd_scene load_steps=18 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://fonts/PottaOne-Regular.tres" type="FontFile" id=1]
-[ext_resource path="res://textures/character color buttons/c11.png" type="Texture2D" id=2]
-[ext_resource path="res://textures/character color buttons/c13.png" type="Texture2D" id=3]
-[ext_resource path="res://textures/character color buttons/c9.png" type="Texture2D" id=4]
-[ext_resource path="res://textures/character color buttons/c3.png" type="Texture2D" id=5]
-[ext_resource path="res://textures/character color buttons/c1.png" type="Texture2D" id=6]
-[ext_resource path="res://textures/character color buttons/c5.png" type="Texture2D" id=7]
-[ext_resource path="res://textures/character color buttons/c6.png" type="Texture2D" id=8]
-[ext_resource path="res://textures/character color buttons/c2.png" type="Texture2D" id=9]
-[ext_resource path="res://textures/character color buttons/c8.png" type="Texture2D" id=10]
-[ext_resource path="res://textures/character color buttons/c12.png" type="Texture2D" id=11]
-[ext_resource path="res://textures/character color buttons/c14.png" type="Texture2D" id=12]
-[ext_resource path="res://textures/character color buttons/c10.png" type="Texture2D" id=13]
-[ext_resource path="res://textures/character color buttons/c4.png" type="Texture2D" id=14]
-[ext_resource path="res://textures/character color buttons/c7.png" type="Texture2D" id=15]
-[ext_resource path="res://scripts/color-settings.gd" type="Script" id=16]
-[ext_resource path="res://textures/bald.png" type="Texture2D" id=17]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular.tres" id="1"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c11.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c13.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c9.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c3.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c1.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c5.png" id="7"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c6.png" id="8"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c2.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c8.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c12.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c14.png" id="12"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c10.png" id="13"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c4.png" id="14"]
+[ext_resource type="Texture2D" path="res://textures/character color buttons/c7.png" id="15"]
+[ext_resource type="Script" path="res://scripts/color-settings.gd" id="16"]
+[ext_resource type="Texture2D" path="res://textures/bald.png" id="17"]
 
 [node name="color settings" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 16 )
+script = ExtResource("16")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -29,7 +29,7 @@ __meta__ = {
 [node name="Label" type="Label" parent="."]
 offset_right = 40.0
 offset_bottom = 14.0
-theme_override_fonts/font = ExtResource( 1 )
+theme_override_fonts/font = ExtResource("1")
 theme_override_font_sizes/font_size = 54
 text = "Przyciski do zmiany koloru"
 
@@ -38,7 +38,7 @@ offset_left = 47.5684
 offset_top = 111.785
 offset_right = 2019.57
 offset_bottom = 2083.79
-scale = Vector2( 0.45, 0.45 )
+scale = Vector2(0.45, 0.45)
 theme_override_constants/v_separation = 20
 theme_override_constants/h_separation = 20
 columns = 4
@@ -50,35 +50,35 @@ __meta__ = {
 stretch_mode = 0
 offset_right = 490.0
 offset_bottom = 490.0
-texture_normal = ExtResource( 6 )
+texture_normal = ExtResource("6")
 
 [node name="2" type="TextureButton" parent="buttons"]
 stretch_mode = 0
 offset_left = 510.0
 offset_right = 1000.0
 offset_bottom = 490.0
-texture_normal = ExtResource( 9 )
+texture_normal = ExtResource("9")
 
 [node name="3" type="TextureButton" parent="buttons"]
 stretch_mode = 0
 offset_left = 1020.0
 offset_right = 1510.0
 offset_bottom = 490.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="4" type="TextureButton" parent="buttons"]
 stretch_mode = 0
 offset_left = 1530.0
 offset_right = 2020.0
 offset_bottom = 490.0
-texture_normal = ExtResource( 14 )
+texture_normal = ExtResource("14")
 
 [node name="5" type="TextureButton" parent="buttons"]
 stretch_mode = 0
 offset_top = 510.0
 offset_right = 490.0
 offset_bottom = 1000.0
-texture_normal = ExtResource( 7 )
+texture_normal = ExtResource("7")
 
 [node name="6" type="TextureButton" parent="buttons"]
 stretch_mode = 0
@@ -86,7 +86,7 @@ offset_left = 510.0
 offset_top = 510.0
 offset_right = 1000.0
 offset_bottom = 1000.0
-texture_normal = ExtResource( 8 )
+texture_normal = ExtResource("8")
 
 [node name="7" type="TextureButton" parent="buttons"]
 stretch_mode = 0
@@ -94,7 +94,7 @@ offset_left = 1020.0
 offset_top = 510.0
 offset_right = 1510.0
 offset_bottom = 1000.0
-texture_normal = ExtResource( 15 )
+texture_normal = ExtResource("15")
 
 [node name="8" type="TextureButton" parent="buttons"]
 stretch_mode = 0
@@ -102,14 +102,14 @@ offset_left = 1530.0
 offset_top = 510.0
 offset_right = 2020.0
 offset_bottom = 1000.0
-texture_normal = ExtResource( 10 )
+texture_normal = ExtResource("10")
 
 [node name="9" type="TextureButton" parent="buttons"]
 stretch_mode = 0
 offset_top = 1020.0
 offset_right = 490.0
 offset_bottom = 1510.0
-texture_normal = ExtResource( 4 )
+texture_normal = ExtResource("4")
 
 [node name="10" type="TextureButton" parent="buttons"]
 stretch_mode = 0
@@ -117,7 +117,7 @@ offset_left = 510.0
 offset_top = 1020.0
 offset_right = 1000.0
 offset_bottom = 1510.0
-texture_normal = ExtResource( 13 )
+texture_normal = ExtResource("13")
 
 [node name="11" type="TextureButton" parent="buttons"]
 stretch_mode = 0
@@ -125,7 +125,7 @@ offset_left = 1020.0
 offset_top = 1020.0
 offset_right = 1510.0
 offset_bottom = 1510.0
-texture_normal = ExtResource( 2 )
+texture_normal = ExtResource("2")
 
 [node name="12" type="TextureButton" parent="buttons"]
 stretch_mode = 0
@@ -133,14 +133,14 @@ offset_left = 1530.0
 offset_top = 1020.0
 offset_right = 2020.0
 offset_bottom = 1510.0
-texture_normal = ExtResource( 11 )
+texture_normal = ExtResource("11")
 
 [node name="13" type="TextureButton" parent="buttons"]
 stretch_mode = 0
 offset_top = 1530.0
 offset_right = 490.0
 offset_bottom = 2020.0
-texture_normal = ExtResource( 3 )
+texture_normal = ExtResource("3")
 
 [node name="14" type="TextureButton" parent="buttons"]
 stretch_mode = 0
@@ -148,14 +148,14 @@ offset_left = 510.0
 offset_top = 1530.0
 offset_right = 1000.0
 offset_bottom = 2020.0
-texture_normal = ExtResource( 12 )
+texture_normal = ExtResource("12")
 
 [node name="iksy" type="GridContainer" parent="."]
 offset_left = 59.397
 offset_top = 121.622
 offset_right = 2199.4
 offset_bottom = 2261.62
-scale = Vector2( 0.370807, 0.370807 )
+scale = Vector2(0.370807, 0.370807)
 mouse_filter = 2
 theme_override_constants/v_separation = 91
 theme_override_constants/h_separation = 88
@@ -168,35 +168,35 @@ __meta__ = {
 offset_right = 532.0
 offset_bottom = 532.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="2" type="TextureRect" parent="iksy"]
 offset_left = 620.0
 offset_right = 1152.0
 offset_bottom = 532.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="3" type="TextureRect" parent="iksy"]
 offset_left = 1240.0
 offset_right = 1772.0
 offset_bottom = 532.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="4" type="TextureRect" parent="iksy"]
 offset_left = 1860.0
 offset_right = 2392.0
 offset_bottom = 532.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="5" type="TextureRect" parent="iksy"]
 offset_top = 623.0
 offset_right = 532.0
 offset_bottom = 1155.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="6" type="TextureRect" parent="iksy"]
 offset_left = 620.0
@@ -204,7 +204,7 @@ offset_top = 623.0
 offset_right = 1152.0
 offset_bottom = 1155.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="7" type="TextureRect" parent="iksy"]
 offset_left = 1240.0
@@ -212,7 +212,7 @@ offset_top = 623.0
 offset_right = 1772.0
 offset_bottom = 1155.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="8" type="TextureRect" parent="iksy"]
 offset_left = 1860.0
@@ -220,14 +220,14 @@ offset_top = 623.0
 offset_right = 2392.0
 offset_bottom = 1155.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="9" type="TextureRect" parent="iksy"]
 offset_top = 1246.0
 offset_right = 532.0
 offset_bottom = 1778.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="10" type="TextureRect" parent="iksy"]
 offset_left = 620.0
@@ -235,7 +235,7 @@ offset_top = 1246.0
 offset_right = 1152.0
 offset_bottom = 1778.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="11" type="TextureRect" parent="iksy"]
 offset_left = 1240.0
@@ -243,7 +243,7 @@ offset_top = 1246.0
 offset_right = 1772.0
 offset_bottom = 1778.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="12" type="TextureRect" parent="iksy"]
 offset_left = 1860.0
@@ -251,14 +251,14 @@ offset_top = 1246.0
 offset_right = 2392.0
 offset_bottom = 1778.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="13" type="TextureRect" parent="iksy"]
 offset_top = 1869.0
 offset_right = 532.0
 offset_bottom = 2401.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")
 
 [node name="14" type="TextureRect" parent="iksy"]
 offset_left = 620.0
@@ -266,4 +266,4 @@ offset_top = 1869.0
 offset_right = 1152.0
 offset_bottom = 2401.0
 mouse_filter = 2
-texture = ExtResource( 17 )
+texture = ExtResource("17")

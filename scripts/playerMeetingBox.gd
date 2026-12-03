@@ -14,7 +14,9 @@ func _on_Control_pressed():
 
 func set_color(col):
 	color = Color(col)
-	get_node("Button/C").get_theme_stylebox("panel", "").bg_color = color
+	var panel_sb = get_node("Button/C").get_theme_stylebox("panel", "").duplicate()
+	panel_sb.bg_color = color
+	get_node("Button/C").add_theme_stylebox_override("panel", panel_sb)
 
 func set_vote(col):
 	var path
@@ -22,7 +24,9 @@ func set_vote(col):
 	else: path = "Button/V/H2"
 	totalvotes += 1
 	var instance = vote.instantiate()
-	instance.get_theme_stylebox("panel", "").bg_color = Color(col)
+	var vote_sb = instance.get_theme_stylebox("panel", "").duplicate()
+	vote_sb.bg_color = Color(col)
+	instance.add_theme_stylebox_override("panel", vote_sb)
 	get_node(path).add_child(instance)
 
 func set_vote_visibility(state):

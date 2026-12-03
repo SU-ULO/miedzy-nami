@@ -1,7 +1,7 @@
-[gd_scene load_steps=3 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/map/mini/map-mini.svg" type="Texture2D" id=1]
-[ext_resource path="res://gui/commsoff.tscn" type="PackedScene" id=2]
+[ext_resource type="Texture2D" path="res://textures/map/mini/map-mini.svg" id="1"]
+[ext_resource type="PackedScene" path="res://gui/commsoff.tscn" id="2"]
 
 [node name="top" type="Control"]
 anchor_right = 1.0
@@ -19,13 +19,13 @@ offset_left = -547.0
 offset_top = -452.5
 offset_right = 547.0
 offset_bottom = 452.5
-texture = ExtResource( 1 )
+texture = ExtResource("1")
 __meta__ = {
 "_edit_lock_": true
 }
 
 [node name="rooms" type="Control" parent="map"]
-pivot_offset = Vector2( 0.2, 0.2 )
+pivot_offset = Vector2(0.2, 0.2)
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -35,7 +35,7 @@ offset_left = 208.0
 offset_top = 59.0
 offset_right = 670.0
 offset_bottom = 187.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_vertical = 3
 alignment = 1
 __meta__ = {
@@ -47,7 +47,7 @@ offset_left = 270.0
 offset_top = 247.0
 offset_right = 1074.0
 offset_bottom = 375.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -60,7 +60,7 @@ offset_left = 430.0
 offset_top = 246.0
 offset_right = 1249.0
 offset_bottom = 374.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -73,7 +73,7 @@ offset_left = 655.0
 offset_top = 243.0
 offset_right = 1487.0
 offset_bottom = 371.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -86,7 +86,7 @@ offset_left = 270.0
 offset_top = 430.0
 offset_right = 1090.0
 offset_bottom = 558.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -99,7 +99,7 @@ offset_left = 432.0
 offset_top = 430.0
 offset_right = 1241.0
 offset_bottom = 558.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -112,7 +112,7 @@ offset_left = 655.0
 offset_top = 429.0
 offset_right = 1461.0
 offset_bottom = 557.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -125,7 +125,7 @@ offset_left = 979.0
 offset_top = 538.0
 offset_right = 1569.0
 offset_bottom = 666.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -137,7 +137,7 @@ __meta__ = {
 offset_top = 716.0
 offset_right = 1028.0
 offset_bottom = 844.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -150,7 +150,7 @@ offset_left = 273.0
 offset_top = 615.0
 offset_right = 1071.0
 offset_bottom = 743.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -163,7 +163,7 @@ offset_left = 434.0
 offset_top = 620.0
 offset_right = 1242.0
 offset_bottom = 748.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -176,7 +176,7 @@ offset_left = 656.0
 offset_top = 615.0
 offset_right = 1468.0
 offset_bottom = 743.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -189,7 +189,7 @@ offset_left = 590.0
 offset_top = 800.0
 offset_right = 1354.0
 offset_bottom = 928.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -202,7 +202,7 @@ offset_left = 885.0
 offset_top = 818.0
 offset_right = 1640.0
 offset_bottom = 946.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -210,4 +210,4 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="off" parent="." instance=ExtResource( 2 )]
+[node name="off" parent="." instance=ExtResource("2")]

@@ -1,101 +1,101 @@
-[gd_scene load_steps=37 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://entities/character-customisation/part-control.gd" type="Script" id=1]
-[ext_resource path="res://textures/character/accessories/frame1/acc4.png" type="Texture2D" id=2]
-[ext_resource path="res://textures/character/accessories/frame1/acc3.png" type="Texture2D" id=3]
-[ext_resource path="res://textures/character/accessories/frame1/acc2.png" type="Texture2D" id=4]
-[ext_resource path="res://textures/character/accessories/frame1/acc1.png" type="Texture2D" id=5]
-[ext_resource path="res://textures/character/accessories/frame1/acc20.png" type="Texture2D" id=6]
-[ext_resource path="res://textures/bald.png" type="Texture2D" id=7]
-[ext_resource path="res://textures/character/accessories/frame1/acc27.png" type="Texture2D" id=8]
-[ext_resource path="res://textures/character/accessories/frame1/acc18.png" type="Texture2D" id=9]
-[ext_resource path="res://textures/character/accessories/frame1/acc16.png" type="Texture2D" id=10]
-[ext_resource path="res://textures/character/accessories/frame1/acc6.png" type="Texture2D" id=11]
-[ext_resource path="res://textures/character/accessories/frame1/acc17.png" type="Texture2D" id=12]
-[ext_resource path="res://textures/character/accessories/frame1/acc25.png" type="Texture2D" id=13]
-[ext_resource path="res://textures/character/accessories/frame1/acc7.png" type="Texture2D" id=14]
-[ext_resource path="res://textures/character/accessories/frame1/acc10.png" type="Texture2D" id=15]
-[ext_resource path="res://textures/character/accessories/frame1/acc22.png" type="Texture2D" id=16]
-[ext_resource path="res://textures/character/accessories/frame1/acc9.png" type="Texture2D" id=17]
-[ext_resource path="res://textures/character/accessories/frame1/acc14.png" type="Texture2D" id=18]
-[ext_resource path="res://textures/character/accessories/frame1/acc15.png" type="Texture2D" id=19]
-[ext_resource path="res://textures/character/accessories/frame1/acc26.png" type="Texture2D" id=20]
-[ext_resource path="res://textures/character/accessories/frame1/acc5.png" type="Texture2D" id=21]
-[ext_resource path="res://textures/character/accessories/frame1/acc8.png" type="Texture2D" id=22]
-[ext_resource path="res://textures/character/accessories/frame1/acc23.png" type="Texture2D" id=23]
-[ext_resource path="res://textures/character/accessories/frame1/acc28.png" type="Texture2D" id=24]
-[ext_resource path="res://textures/character/accessories/frame1/acc12.png" type="Texture2D" id=25]
-[ext_resource path="res://textures/character/accessories/frame1/acc11.png" type="Texture2D" id=26]
-[ext_resource path="res://textures/character/accessories/frame1/acc21.png" type="Texture2D" id=27]
-[ext_resource path="res://textures/character/accessories/frame1/acc19.png" type="Texture2D" id=28]
-[ext_resource path="res://textures/character/accessories/frame1/acc13.png" type="Texture2D" id=29]
-[ext_resource path="res://textures/character/accessories/frame1/acc24.png" type="Texture2D" id=30]
-[ext_resource path="res://textures/character/accessories/frame1/acc30.png" type="Texture2D" id=31]
-[ext_resource path="res://textures/character/accessories/frame1/acc31.png" type="Texture2D" id=32]
-[ext_resource path="res://textures/character/accessories/frame1/acc29.png" type="Texture2D" id=33]
-[ext_resource path="res://textures/character/accessories/frame1/acc32.png" type="Texture2D" id=34]
-[ext_resource path="res://textures/character/accessories/frame1/acc33.png" type="Texture2D" id=35]
-[ext_resource path="res://textures/character/accessories/frame1/acc34.png" type="Texture2D" id=36]
+[ext_resource type="Script" path="res://entities/character-customisation/part-control.gd" id="1"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc4.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc3.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc2.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc1.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc20.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/bald.png" id="7"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc27.png" id="8"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc18.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc16.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc6.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc17.png" id="12"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc25.png" id="13"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc7.png" id="14"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc10.png" id="15"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc22.png" id="16"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc9.png" id="17"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc14.png" id="18"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc15.png" id="19"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc26.png" id="20"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc5.png" id="21"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc8.png" id="22"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc23.png" id="23"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc28.png" id="24"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc12.png" id="25"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc11.png" id="26"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc21.png" id="27"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc19.png" id="28"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc13.png" id="29"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc24.png" id="30"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc30.png" id="31"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc31.png" id="32"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc29.png" id="33"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc32.png" id="34"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc33.png" id="35"]
+[ext_resource type="Texture2D" path="res://textures/character/accessories/frame1/acc34.png" id="36"]
 
 [node name="acc-control" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 1 )
+script = ExtResource("1")
 part_name = "acc"
 
 [node name="GridContainer" type="GridContainer" parent="."]
 offset_right = 570.0
 offset_bottom = 569.0
-scale = Vector2( 0.25, 0.25 )
+scale = Vector2(0.25, 0.25)
 columns = 6
 
 [node name="acc1" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_right = 712.0
 offset_bottom = 573.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="acc2" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 716.0
 offset_right = 1428.0
 offset_bottom = 573.0
-texture_normal = ExtResource( 4 )
+texture_normal = ExtResource("4")
 
 [node name="acc3" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 1432.0
 offset_right = 2144.0
 offset_bottom = 573.0
-texture_normal = ExtResource( 3 )
+texture_normal = ExtResource("3")
 
 [node name="acc4" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 2148.0
 offset_right = 2860.0
 offset_bottom = 573.0
-texture_normal = ExtResource( 2 )
+texture_normal = ExtResource("2")
 
 [node name="acc5" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 2864.0
 offset_right = 3576.0
 offset_bottom = 573.0
-texture_normal = ExtResource( 21 )
+texture_normal = ExtResource("21")
 
 [node name="acc6" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 3580.0
 offset_right = 4292.0
 offset_bottom = 573.0
-texture_normal = ExtResource( 11 )
+texture_normal = ExtResource("11")
 
 [node name="acc7" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 577.0
 offset_right = 712.0
 offset_bottom = 1162.0
-texture_normal = ExtResource( 14 )
+texture_normal = ExtResource("14")
 
 [node name="acc8" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -103,7 +103,7 @@ offset_left = 716.0
 offset_top = 577.0
 offset_right = 1428.0
 offset_bottom = 1162.0
-texture_normal = ExtResource( 22 )
+texture_normal = ExtResource("22")
 
 [node name="acc9" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -111,7 +111,7 @@ offset_left = 1432.0
 offset_top = 577.0
 offset_right = 2144.0
 offset_bottom = 1162.0
-texture_normal = ExtResource( 17 )
+texture_normal = ExtResource("17")
 
 [node name="acc10" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -119,7 +119,7 @@ offset_left = 2148.0
 offset_top = 577.0
 offset_right = 2860.0
 offset_bottom = 1162.0
-texture_normal = ExtResource( 15 )
+texture_normal = ExtResource("15")
 
 [node name="acc11" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -127,7 +127,7 @@ offset_left = 2864.0
 offset_top = 577.0
 offset_right = 3576.0
 offset_bottom = 1162.0
-texture_normal = ExtResource( 26 )
+texture_normal = ExtResource("26")
 
 [node name="acc12" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -135,14 +135,14 @@ offset_left = 3580.0
 offset_top = 577.0
 offset_right = 4292.0
 offset_bottom = 1162.0
-texture_normal = ExtResource( 25 )
+texture_normal = ExtResource("25")
 
 [node name="acc13" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 1166.0
 offset_right = 712.0
 offset_bottom = 1739.0
-texture_normal = ExtResource( 29 )
+texture_normal = ExtResource("29")
 
 [node name="acc14" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -150,7 +150,7 @@ offset_left = 716.0
 offset_top = 1166.0
 offset_right = 1428.0
 offset_bottom = 1739.0
-texture_normal = ExtResource( 18 )
+texture_normal = ExtResource("18")
 
 [node name="acc15" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -158,7 +158,7 @@ offset_left = 1432.0
 offset_top = 1166.0
 offset_right = 2144.0
 offset_bottom = 1739.0
-texture_normal = ExtResource( 19 )
+texture_normal = ExtResource("19")
 
 [node name="acc16" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -166,7 +166,7 @@ offset_left = 2148.0
 offset_top = 1166.0
 offset_right = 2860.0
 offset_bottom = 1739.0
-texture_normal = ExtResource( 10 )
+texture_normal = ExtResource("10")
 
 [node name="acc17" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -174,7 +174,7 @@ offset_left = 2864.0
 offset_top = 1166.0
 offset_right = 3576.0
 offset_bottom = 1739.0
-texture_normal = ExtResource( 12 )
+texture_normal = ExtResource("12")
 
 [node name="acc18" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -182,14 +182,14 @@ offset_left = 3580.0
 offset_top = 1166.0
 offset_right = 4292.0
 offset_bottom = 1739.0
-texture_normal = ExtResource( 9 )
+texture_normal = ExtResource("9")
 
 [node name="acc19" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 1743.0
 offset_right = 712.0
 offset_bottom = 2316.0
-texture_normal = ExtResource( 28 )
+texture_normal = ExtResource("28")
 
 [node name="acc20" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -197,7 +197,7 @@ offset_left = 716.0
 offset_top = 1743.0
 offset_right = 1428.0
 offset_bottom = 2316.0
-texture_normal = ExtResource( 6 )
+texture_normal = ExtResource("6")
 
 [node name="acc21" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -205,7 +205,7 @@ offset_left = 1432.0
 offset_top = 1743.0
 offset_right = 2144.0
 offset_bottom = 2316.0
-texture_normal = ExtResource( 27 )
+texture_normal = ExtResource("27")
 
 [node name="acc22" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -213,7 +213,7 @@ offset_left = 2148.0
 offset_top = 1743.0
 offset_right = 2860.0
 offset_bottom = 2316.0
-texture_normal = ExtResource( 16 )
+texture_normal = ExtResource("16")
 
 [node name="acc23" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -221,7 +221,7 @@ offset_left = 2864.0
 offset_top = 1743.0
 offset_right = 3576.0
 offset_bottom = 2316.0
-texture_normal = ExtResource( 23 )
+texture_normal = ExtResource("23")
 
 [node name="acc24" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -229,14 +229,14 @@ offset_left = 3580.0
 offset_top = 1743.0
 offset_right = 4292.0
 offset_bottom = 2316.0
-texture_normal = ExtResource( 30 )
+texture_normal = ExtResource("30")
 
 [node name="acc25" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 2320.0
 offset_right = 712.0
 offset_bottom = 3023.0
-texture_normal = ExtResource( 13 )
+texture_normal = ExtResource("13")
 
 [node name="acc26" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -244,7 +244,7 @@ offset_left = 716.0
 offset_top = 2320.0
 offset_right = 1428.0
 offset_bottom = 3023.0
-texture_normal = ExtResource( 20 )
+texture_normal = ExtResource("20")
 
 [node name="acc27" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -252,7 +252,7 @@ offset_left = 1432.0
 offset_top = 2320.0
 offset_right = 2144.0
 offset_bottom = 3023.0
-texture_normal = ExtResource( 8 )
+texture_normal = ExtResource("8")
 
 [node name="acc28" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -260,7 +260,7 @@ offset_left = 2148.0
 offset_top = 2320.0
 offset_right = 2860.0
 offset_bottom = 3023.0
-texture_normal = ExtResource( 24 )
+texture_normal = ExtResource("24")
 
 [node name="acc29" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -268,7 +268,7 @@ offset_left = 2864.0
 offset_top = 2320.0
 offset_right = 3576.0
 offset_bottom = 3023.0
-texture_normal = ExtResource( 33 )
+texture_normal = ExtResource("33")
 
 [node name="acc30" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -276,14 +276,14 @@ offset_left = 3580.0
 offset_top = 2320.0
 offset_right = 4292.0
 offset_bottom = 3023.0
-texture_normal = ExtResource( 31 )
+texture_normal = ExtResource("31")
 
 [node name="acc31" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 3027.0
 offset_right = 712.0
 offset_bottom = 3730.0
-texture_normal = ExtResource( 32 )
+texture_normal = ExtResource("32")
 
 [node name="acc32" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -291,7 +291,7 @@ offset_left = 716.0
 offset_top = 3027.0
 offset_right = 1428.0
 offset_bottom = 3730.0
-texture_normal = ExtResource( 34 )
+texture_normal = ExtResource("34")
 
 [node name="acc33" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -299,7 +299,7 @@ offset_left = 1432.0
 offset_top = 3027.0
 offset_right = 2144.0
 offset_bottom = 3730.0
-texture_normal = ExtResource( 35 )
+texture_normal = ExtResource("35")
 
 [node name="acc34" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -307,7 +307,7 @@ offset_left = 2148.0
 offset_top = 3027.0
 offset_right = 2860.0
 offset_bottom = 3730.0
-texture_normal = ExtResource( 36 )
+texture_normal = ExtResource("36")
 
 [node name="acc0" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -315,4 +315,4 @@ offset_left = 2864.0
 offset_top = 3027.0
 offset_right = 3576.0
 offset_bottom = 3730.0
-texture_normal = ExtResource( 7 )
+texture_normal = ExtResource("7")

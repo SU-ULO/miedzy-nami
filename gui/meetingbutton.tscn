@@ -1,28 +1,28 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://fonts/PottaOne-Regular.tres" type="FontFile" id=1]
-[ext_resource path="res://scripts/meetingbutton.gd" type="Script" id=2]
-[ext_resource path="res://textures/awaria_guzik.png" type="Texture2D" id=3]
-[ext_resource path="res://textures/awaria_guzik_w.png" type="Texture2D" id=4]
-[ext_resource path="res://fonts/PottaOne-Regular3.tres" type="FontFile" id=5]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/meetingbutton.gd" id="2"]
+[ext_resource type="Texture2D" path="res://textures/awaria_guzik.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/awaria_guzik_w.png" id="4"]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular3.tres" id="5"]
 
 [node name="meetingbutton" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 2 )
+script = ExtResource("2")
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Button" type="TextureButton" parent="."]
 stretch_mode = 0
-modulate = Color( 0.180392, 0.180392, 0.180392, 1 )
+modulate = Color(0.180392, 0.180392, 0.180392, 1)
 offset_left = 661.085
 offset_top = 244.095
 offset_right = 1357.08
 offset_bottom = 650.095
-texture_normal = ExtResource( 3 )
-texture_pressed = ExtResource( 4 )
+texture_normal = ExtResource("3")
+texture_pressed = ExtResource("4")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -35,7 +35,7 @@ offset_left = 57.9293
 offset_top = 736.0
 offset_right = 1868.93
 offset_bottom = 843.0
-theme_override_fonts/font = ExtResource( 1 )
+theme_override_fonts/font = ExtResource("1")
 theme_override_font_sizes/font_size = 54
 horizontal_alignment = 1
 
@@ -44,7 +44,7 @@ offset_left = 88.7043
 offset_top = 856.888
 offset_right = 1839.7
 offset_bottom = 963.888
-theme_override_fonts/font = ExtResource( 1 )
+theme_override_fonts/font = ExtResource("1")
 theme_override_font_sizes/font_size = 54
 horizontal_alignment = 1
 
@@ -53,7 +53,8 @@ offset_left = 637.558
 offset_top = 112.246
 offset_right = 1252.56
 offset_bottom = 200.246
-theme_override_fonts/font = ExtResource( 5 )
+theme_override_fonts/font = ExtResource("5")
 theme_override_font_sizes/font_size = 60
 text = "ZWOŁAJ ZEBRANIE"
+
 [connection signal="pressed" from="Button" to="." method="_on_Button_pressed"]

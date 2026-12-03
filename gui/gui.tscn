@@ -1,17 +1,17 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://scripts/tasks/taskbutton/GuiButton.cs" type="Script" id=1]
+[ext_resource type="Script" path="res://scripts/tasks/taskbutton/GuiButton.cs" id="1"]
 
-[sub_resource type="StyleBoxFlat" id=1]
-bg_color = Color( 0.00784314, 0, 1, 1 )
+[sub_resource type="StyleBoxFlat" id="1"]
+bg_color = Color(0.00784314, 0, 1, 1)
 
-[sub_resource type="StyleBoxFlat" id=2]
-bg_color = Color( 0.0705882, 0.411765, 0.870588, 1 )
+[sub_resource type="StyleBoxFlat" id="2"]
+bg_color = Color(0.0705882, 0.411765, 0.870588, 1)
 
-[sub_resource type="StyleBoxFlat" id=3]
+[sub_resource type="StyleBoxFlat" id="3"]
 
-[sub_resource type="StyleBoxFlat" id=4]
-bg_color = Color( 0.188235, 0.513726, 0.933333, 1 )
+[sub_resource type="StyleBoxFlat" id="4"]
+bg_color = Color(0.188235, 0.513726, 0.933333, 1)
 
 [node name="Control" type="Control"]
 anchor_right = 1.0
@@ -25,13 +25,14 @@ offset_left = 271.223
 offset_top = 233.082
 offset_right = 1571.22
 offset_bottom = 844.082
-theme_override_styles/pressed = SubResource( 1 )
-theme_override_styles/focus = SubResource( 2 )
-theme_override_styles/disabled = SubResource( 3 )
-theme_override_styles/normal = SubResource( 4 )
+theme_override_styles/pressed = SubResource("1")
+theme_override_styles/focus = SubResource("2")
+theme_override_styles/disabled = SubResource("3")
+theme_override_styles/normal = SubResource("4")
 text = "duzy niebieski guzik"
-script = ExtResource( 1 )
+script = ExtResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
+
 [connection signal="button_down" from="Button" to="Button" method="OnButtonClicked"]

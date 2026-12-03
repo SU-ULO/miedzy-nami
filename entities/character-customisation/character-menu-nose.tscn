@@ -1,26 +1,26 @@
-[gd_scene load_steps=17 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/small plump nose.png" type="Texture2D" id=1]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/neutral nose.png" type="Texture2D" id=2]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/long thin nose.png" type="Texture2D" id=3]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/triangular short nose.png" type="Texture2D" id=4]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/wide nose.png" type="Texture2D" id=5]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/wide plump nose.png" type="Texture2D" id=6]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/long nose.png" type="Texture2D" id=7]
-[ext_resource path="res://entities/character-customisation/part-control.gd" type="Script" id=8]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/triangular plump nose.png" type="Texture2D" id=9]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/wide round plump nose.png" type="Texture2D" id=10]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/triangular long nose.png" type="Texture2D" id=11]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/square nose.png" type="Texture2D" id=12]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/nostril nose.png" type="Texture2D" id=13]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/triangular long plump nose.png" type="Texture2D" id=14]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/long plump nose.png" type="Texture2D" id=15]
-[ext_resource path="res://textures/character/face parts/noses/noses cropped/wide nostril nose.png" type="Texture2D" id=16]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/small plump nose.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/neutral nose.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/long thin nose.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/triangular short nose.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/wide nose.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/wide plump nose.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/long nose.png" id="7"]
+[ext_resource type="Script" path="res://entities/character-customisation/part-control.gd" id="8"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/triangular plump nose.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/wide round plump nose.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/triangular long nose.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/square nose.png" id="12"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/nostril nose.png" id="13"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/triangular long plump nose.png" id="14"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/long plump nose.png" id="15"]
+[ext_resource type="Texture2D" path="res://textures/character/face parts/noses/noses cropped/wide nostril nose.png" id="16"]
 
 [node name="nose-control" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 8 )
+script = ExtResource("8")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -38,42 +38,42 @@ __meta__ = {
 stretch_mode = 0
 offset_right = 128.0
 offset_bottom = 128.0
-texture_normal = ExtResource( 7 )
+texture_normal = ExtResource("7")
 
 [node name="long plump nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 132.0
 offset_right = 260.0
 offset_bottom = 128.0
-texture_normal = ExtResource( 15 )
+texture_normal = ExtResource("15")
 
 [node name="long thin nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 264.0
 offset_right = 392.0
 offset_bottom = 128.0
-texture_normal = ExtResource( 3 )
+texture_normal = ExtResource("3")
 
 [node name="neutral nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 396.0
 offset_right = 524.0
 offset_bottom = 128.0
-texture_normal = ExtResource( 2 )
+texture_normal = ExtResource("2")
 
 [node name="nostril nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_left = 528.0
 offset_right = 656.0
 offset_bottom = 128.0
-texture_normal = ExtResource( 13 )
+texture_normal = ExtResource("13")
 
 [node name="small plump nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 132.0
 offset_right = 128.0
 offset_bottom = 260.0
-texture_normal = ExtResource( 1 )
+texture_normal = ExtResource("1")
 
 [node name="square nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -81,7 +81,7 @@ offset_left = 132.0
 offset_top = 132.0
 offset_right = 260.0
 offset_bottom = 260.0
-texture_normal = ExtResource( 12 )
+texture_normal = ExtResource("12")
 
 [node name="triangular long nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -89,7 +89,7 @@ offset_left = 264.0
 offset_top = 132.0
 offset_right = 392.0
 offset_bottom = 260.0
-texture_normal = ExtResource( 11 )
+texture_normal = ExtResource("11")
 
 [node name="triangular long plump nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -97,7 +97,7 @@ offset_left = 396.0
 offset_top = 132.0
 offset_right = 524.0
 offset_bottom = 260.0
-texture_normal = ExtResource( 14 )
+texture_normal = ExtResource("14")
 
 [node name="triangular plump nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -105,14 +105,14 @@ offset_left = 528.0
 offset_top = 132.0
 offset_right = 656.0
 offset_bottom = 260.0
-texture_normal = ExtResource( 9 )
+texture_normal = ExtResource("9")
 
 [node name="triangular short nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 264.0
 offset_right = 128.0
 offset_bottom = 392.0
-texture_normal = ExtResource( 4 )
+texture_normal = ExtResource("4")
 
 [node name="wide nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -120,7 +120,7 @@ offset_left = 132.0
 offset_top = 264.0
 offset_right = 260.0
 offset_bottom = 392.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="wide nostril nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -128,7 +128,7 @@ offset_left = 264.0
 offset_top = 264.0
 offset_right = 392.0
 offset_bottom = 392.0
-texture_normal = ExtResource( 16 )
+texture_normal = ExtResource("16")
 
 [node name="wide plump nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -136,7 +136,7 @@ offset_left = 396.0
 offset_top = 264.0
 offset_right = 524.0
 offset_bottom = 392.0
-texture_normal = ExtResource( 6 )
+texture_normal = ExtResource("6")
 
 [node name="wide round plump nose" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
@@ -144,4 +144,4 @@ offset_left = 528.0
 offset_top = 264.0
 offset_right = 656.0
 offset_bottom = 392.0
-texture_normal = ExtResource( 10 )
+texture_normal = ExtResource("10")

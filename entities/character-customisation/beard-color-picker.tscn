@@ -1,28 +1,28 @@
-[gd_scene load_steps=13 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/hair color buttons/4.png" type="Texture2D" id=1]
-[ext_resource path="res://textures/hair color buttons/2.png" type="Texture2D" id=2]
-[ext_resource path="res://textures/hair color buttons/5.png" type="Texture2D" id=3]
-[ext_resource path="res://textures/hair color buttons/8.png" type="Texture2D" id=4]
-[ext_resource path="res://textures/hair color buttons/6.png" type="Texture2D" id=5]
-[ext_resource path="res://textures/hair color buttons/3.png" type="Texture2D" id=6]
-[ext_resource path="res://entities/character-customisation/part-control.gd" type="Script" id=7]
-[ext_resource path="res://textures/hair color buttons/1.png" type="Texture2D" id=8]
-[ext_resource path="res://textures/hair color buttons/7.png" type="Texture2D" id=9]
-[ext_resource path="res://textures/hair color buttons/10.png" type="Texture2D" id=10]
-[ext_resource path="res://textures/hair color buttons/11.png" type="Texture2D" id=11]
-[ext_resource path="res://textures/hair color buttons/9.png" type="Texture2D" id=12]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/4.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/2.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/5.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/8.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/6.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/3.png" id="6"]
+[ext_resource type="Script" path="res://entities/character-customisation/part-control.gd" id="7"]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/1.png" id="8"]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/7.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/10.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/11.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/hair color buttons/9.png" id="12"]
 
 [node name="hair-color" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 7 )
+script = ExtResource("7")
 part_name = "hairColor"
 
 [node name="GridContainer" type="GridContainer" parent="."]
 offset_right = 40.0
 offset_bottom = 40.0
-scale = Vector2( 0.45, 0.45 )
+scale = Vector2(0.45, 0.45)
 theme_override_constants/v_separation = 43
 __meta__ = {
 "_edit_use_anchors_": false
@@ -32,74 +32,74 @@ __meta__ = {
 stretch_mode = 0
 offset_right = 200.0
 offset_bottom = 200.0
-texture_normal = ExtResource( 8 )
+texture_normal = ExtResource("8")
 
 [node name="dark_brown" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 243.0
 offset_right = 200.0
 offset_bottom = 443.0
-texture_normal = ExtResource( 2 )
+texture_normal = ExtResource("2")
 
 [node name="light_brown" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 486.0
 offset_right = 200.0
 offset_bottom = 686.0
-texture_normal = ExtResource( 6 )
+texture_normal = ExtResource("6")
 
 [node name="light_blonde" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 729.0
 offset_right = 200.0
 offset_bottom = 929.0
-texture_normal = ExtResource( 1 )
+texture_normal = ExtResource("1")
 
 [node name="dark_blonde" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 972.0
 offset_right = 200.0
 offset_bottom = 1172.0
-texture_normal = ExtResource( 3 )
+texture_normal = ExtResource("3")
 
 [node name="red-orange" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 1215.0
 offset_right = 200.0
 offset_bottom = 1415.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="green" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 1458.0
 offset_right = 200.0
 offset_bottom = 1658.0
-texture_normal = ExtResource( 9 )
+texture_normal = ExtResource("9")
 
 [node name="blue" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 1701.0
 offset_right = 200.0
 offset_bottom = 1901.0
-texture_normal = ExtResource( 4 )
+texture_normal = ExtResource("4")
 
 [node name="pink" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 1944.0
 offset_right = 200.0
 offset_bottom = 2144.0
-texture_normal = ExtResource( 12 )
+texture_normal = ExtResource("12")
 
 [node name="white" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 2187.0
 offset_right = 200.0
 offset_bottom = 2387.0
-texture_normal = ExtResource( 10 )
+texture_normal = ExtResource("10")
 
 [node name="red" type="TextureButton" parent="GridContainer"]
 stretch_mode = 0
 offset_top = 2430.0
 offset_right = 200.0
 offset_bottom = 2630.0
-texture_normal = ExtResource( 11 )
+texture_normal = ExtResource("11")

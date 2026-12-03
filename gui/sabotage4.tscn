@@ -1,13 +1,13 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/sabotage4.png" type="Texture2D" id=1]
-[ext_resource path="res://fonts/PottaOne-Regular3.tres" type="FontFile" id=2]
-[ext_resource path="res://scripts/sabotage4gui.cs" type="Script" id=4]
+[ext_resource type="Texture2D" path="res://textures/sabotage4.png" id="1"]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular3.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/sabotage4gui.cs" id="4"]
 
 [node name="sabotage4" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 4 )
+script = ExtResource("4")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -17,7 +17,7 @@ offset_left = 348.123
 offset_top = 126.449
 offset_right = 1633.12
 offset_bottom = 889.449
-color = Color( 0.384314, 0.384314, 0.384314, 1 )
+color = Color(0.384314, 0.384314, 0.384314, 1)
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -29,8 +29,8 @@ offset_top = 113.44
 offset_right = 823.392
 offset_bottom = 677.44
 toggle_mode = true
-texture_normal = ExtResource( 1 )
-texture_pressed = ExtResource( 1 )
+texture_normal = ExtResource("1")
+texture_pressed = ExtResource("1")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
@@ -41,12 +41,13 @@ offset_left = 32.0
 offset_top = 38.0
 offset_right = 1253.0
 offset_bottom = 126.0
-theme_override_fonts/font = ExtResource( 2 )
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 60
 text = "Wciśnij znak zapytania!"
 horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
+
 [connection signal="button_down" from="ColorRect/switch1" to="." method="OnSwitchDown"]
 [connection signal="button_up" from="ColorRect/switch1" to="." method="OnSwitchUp"]

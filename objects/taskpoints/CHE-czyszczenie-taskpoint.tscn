@@ -1,10 +1,10 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://scripts/tasks/CHEczyszczenie.cs" type="Script" id=1]
-[ext_resource path="res://textures/czyscik.png" type="Texture2D" id=2]
-[ext_resource path="res://textures/dekoracje/sto1.png" type="Texture2D" id=3]
+[ext_resource type="Script" path="res://scripts/tasks/CHEczyszczenie.cs" id="1"]
+[ext_resource type="Texture2D" path="res://textures/czyscik.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/dekoracje/sto1.png" id="3"]
 
-[sub_resource type="Shader" id=1]
+[sub_resource type="Shader" id="1"]
 code = "shader_type canvas_item;
 render_mode blend_premul_alpha;
 
@@ -42,38 +42,38 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id=2]
-shader = SubResource( 1 )
+[sub_resource type="ShaderMaterial" id="2"]
+shader = SubResource("1")
 shader_parameter/aura_width = 0.0
-shader_parameter/aura_color = Color( 0.909804, 1, 0.478431, 0.552941 )
+shader_parameter/aura_color = Color(0.909804, 1, 0.478431, 0.552941)
 
-[sub_resource type="CapsuleShape2D" id=3]
+[sub_resource type="CapsuleShape2D" id="3"]
 radius = 17.5626
 height = 172.298
 
 [node name="CHE-czyszczenie" type="StaticBody2D"]
-material = SubResource( 2 )
+material = SubResource("2")
 collision_layer = 5
 collision_mask = 3
-script = ExtResource( 1 )
+script = ExtResource("1")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2( 13.4861, 114.112 )
-scale = Vector2( 0.314802, 0.314802 )
-texture = ExtResource( 3 )
+position = Vector2(13.4861, 114.112)
+scale = Vector2(0.314802, 0.314802)
+texture = ExtResource("3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2( -94.7736, -4.00452 )
+position = Vector2(-94.7736, -4.00452)
 rotation = -1.57079
-shape = SubResource( 3 )
+shape = SubResource("3")
 
 [node name="czyscik" type="Sprite2D" parent="."]
 use_parent_material = true
-position = Vector2( 16.2277, -6.2681 )
-scale = Vector2( 0.555698, 0.555698 )
-texture = ExtResource( 2 )
+position = Vector2(16.2277, -6.2681)
+scale = Vector2(0.555698, 0.555698)
+texture = ExtResource("2")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-position = Vector2( 4.59946, 23.4689 )
-scale = Vector2( 0.314802, 0.314802 )
-polygon = PackedVector2Array( -869.066, 724.122, -872.231, 87.9488, -593.707, -260.206, 511.2, -263.302, 521.26, 330.222, 340.184, 749.378 )
+position = Vector2(4.59946, 23.4689)
+scale = Vector2(0.314802, 0.314802)
+polygon = PackedVector2Array(-869.066, 724.122, -872.231, 87.9488, -593.707, -260.206, 511.2, -263.302, 521.26, 330.222, 340.184, 749.378)

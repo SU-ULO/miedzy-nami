@@ -196,7 +196,9 @@ func start_meeting(_caller: int, _dead: int):
 		
 		gui.get_node("BG/H/V" + str(iter%2 + 1)).add_child(box)
 		# also different color cause they are dead
-		box.get_node("Button").get_theme_stylebox("disabled", "").bg_color = Color("#5C93CD")
+		var disabled_sb = box.get_node("Button").get_theme_stylebox("disabled", "").duplicate()
+		disabled_sb.bg_color = Color("#5C93CD")
+		box.get_node("Button").add_theme_stylebox_override("disabled", disabled_sb)
 		iter += 1
 	
 	# now we disable all buttons because no one can vote in discussion time
@@ -375,7 +377,7 @@ func kill(dead: int, pos: Vector2, spawnbody: bool=true, killer: int = -1):
 					own_player.collision_layer = 0
 					own_player.collision_mask = 0b10000000000000000000
 					own_player.sight_range = 200000000
-					own_player.get_node("Light3D").shadow_enabled = false
+					own_player.get_node("PointLight2D").shadow_enabled = false
 				elif c.dead:
 					c.modulate = Color(1, 1, 1, 0.2)
 

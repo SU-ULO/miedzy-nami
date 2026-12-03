@@ -1,16 +1,16 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/przelacznik_2.png" type="Texture2D" id=1]
-[ext_resource path="res://textures/przelacznik_1.png" type="Texture2D" id=2]
-[ext_resource path="res://textures/swiata_zar_wyaczona.png" type="Texture2D" id=3]
-[ext_resource path="res://scripts/tasks/electrical.gd" type="Script" id=4]
-[ext_resource path="res://textures/electricaloff.png" type="Texture2D" id=5]
-[ext_resource path="res://textures/electricalon.png" type="Texture2D" id=6]
+[ext_resource type="Texture2D" path="res://textures/przelacznik_2.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/przelacznik_1.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/swiata_zar_wyaczona.png" id="3"]
+[ext_resource type="Script" path="res://scripts/tasks/electrical.gd" id="4"]
+[ext_resource type="Texture2D" path="res://textures/electricaloff.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/electricalon.png" id="6"]
 
 [node name="electrical" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 4 )
+script = ExtResource("4")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -20,7 +20,7 @@ offset_left = 348.123
 offset_top = 126.449
 offset_right = 1633.12
 offset_bottom = 889.449
-color = Color( 0.384314, 0.384314, 0.384314, 1 )
+color = Color(0.384314, 0.384314, 0.384314, 1)
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -41,8 +41,8 @@ stretch_mode = 0
 offset_right = 139.0
 offset_bottom = 287.0
 toggle_mode = true
-texture_normal = ExtResource( 2 )
-texture_pressed = ExtResource( 1 )
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -53,11 +53,11 @@ offset_left = 24.136
 offset_top = -50.1809
 offset_right = 529.136
 offset_bottom = 454.819
-scale = Vector2( 0.136081, 0.136081 )
+scale = Vector2(0.136081, 0.136081)
 mouse_filter = 2
 toggle_mode = true
-texture_normal = ExtResource( 6 )
-texture_pressed = ExtResource( 5 )
+texture_normal = ExtResource("6")
+texture_pressed = ExtResource("5")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -68,8 +68,8 @@ offset_left = 202.0
 offset_right = 341.0
 offset_bottom = 287.0
 toggle_mode = true
-texture_normal = ExtResource( 2 )
-texture_pressed = ExtResource( 1 )
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -80,11 +80,11 @@ offset_left = 28.9966
 offset_top = -50.1809
 offset_right = 533.997
 offset_bottom = 454.819
-scale = Vector2( 0.136081, 0.136081 )
+scale = Vector2(0.136081, 0.136081)
 mouse_filter = 2
 toggle_mode = true
-texture_normal = ExtResource( 6 )
-texture_pressed = ExtResource( 5 )
+texture_normal = ExtResource("6")
+texture_pressed = ExtResource("5")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -95,8 +95,8 @@ offset_left = 404.0
 offset_right = 543.0
 offset_bottom = 287.0
 toggle_mode = true
-texture_normal = ExtResource( 2 )
-texture_pressed = ExtResource( 1 )
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -107,11 +107,11 @@ offset_left = 25.448
 offset_top = -50.1809
 offset_right = 530.448
 offset_bottom = 454.819
-scale = Vector2( 0.136081, 0.136081 )
+scale = Vector2(0.136081, 0.136081)
 mouse_filter = 2
 toggle_mode = true
-texture_normal = ExtResource( 6 )
-texture_pressed = ExtResource( 5 )
+texture_normal = ExtResource("6")
+texture_pressed = ExtResource("5")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -122,8 +122,8 @@ offset_left = 606.0
 offset_right = 745.0
 offset_bottom = 287.0
 toggle_mode = true
-texture_normal = ExtResource( 2 )
-texture_pressed = ExtResource( 1 )
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -134,11 +134,11 @@ offset_left = 28.6267
 offset_top = -50.1809
 offset_right = 533.627
 offset_bottom = 454.819
-scale = Vector2( 0.136081, 0.136081 )
+scale = Vector2(0.136081, 0.136081)
 mouse_filter = 2
 toggle_mode = true
-texture_normal = ExtResource( 6 )
-texture_pressed = ExtResource( 5 )
+texture_normal = ExtResource("6")
+texture_pressed = ExtResource("5")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -149,8 +149,8 @@ offset_left = 808.0
 offset_right = 947.0
 offset_bottom = 287.0
 toggle_mode = true
-texture_normal = ExtResource( 2 )
-texture_pressed = ExtResource( 1 )
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -161,11 +161,11 @@ offset_left = 25.0784
 offset_top = -50.1809
 offset_right = 530.078
 offset_bottom = 454.819
-scale = Vector2( 0.136081, 0.136081 )
+scale = Vector2(0.136081, 0.136081)
 mouse_filter = 2
 toggle_mode = true
-texture_normal = ExtResource( 6 )
-texture_pressed = ExtResource( 5 )
+texture_normal = ExtResource("6")
+texture_pressed = ExtResource("5")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -175,7 +175,7 @@ offset_left = 782.034
 offset_top = 95.8622
 offset_right = 1196.03
 offset_bottom = 504.862
-texture = ExtResource( 3 )
+texture = ExtResource("3")
 __meta__ = {
 "_edit_use_anchors_": false
 }

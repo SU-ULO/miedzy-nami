@@ -1,8 +1,8 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://gui/podsceny/BIO-obracanie.gd" type="Script" id=1]
-[ext_resource path="res://textures/guzik_pokreta.png" type="Texture2D" id=2]
-[ext_resource path="res://textures/pokreto.png" type="Texture2D" id=3]
+[ext_resource type="Script" path="res://gui/podsceny/BIO-obracanie.gd" id="1"]
+[ext_resource type="Texture2D" path="res://textures/guzik_pokreta.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/pokreto.png" id="3"]
 
 [node name="Scene" type="Node2D"]
 
@@ -12,9 +12,9 @@ offset_left = -161.665
 offset_top = -101.026
 offset_right = 193.335
 offset_bottom = 268.974
-pivot_offset = Vector2( 177, 185 )
-texture_normal = ExtResource( 3 )
-script = ExtResource( 1 )
+pivot_offset = Vector2(177, 185)
+texture_normal = ExtResource("3")
+script = ExtResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -28,12 +28,13 @@ offset_left = 86.0338
 offset_top = -14.1395
 offset_right = 119.289
 offset_bottom = 12.1705
-texture = ExtResource( 2 )
+texture = ExtResource("2")
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Middle" type="Marker2D" parent="Knob"]
-position = Vector2( 160, 108 )
+position = Vector2(160, 108)
+
 [connection signal="mouse_entered" from="Knob" to="Knob" method="_on_Control_mouse_entered"]
 [connection signal="mouse_exited" from="Knob" to="Knob" method="_on_Control_mouse_exited"]

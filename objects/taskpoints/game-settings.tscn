@@ -1,18 +1,18 @@
-[gd_scene load_steps=3 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/gamesettingsstation.png" type="Texture2D" id=1]
-[ext_resource path="res://objects/taskpoints/game-settings-station.gd" type="Script" id=2]
+[ext_resource type="Texture2D" path="res://textures/gamesettingsstation.png" id="1"]
+[ext_resource type="Script" path="res://objects/taskpoints/game-settings-station.gd" id="2"]
 
 [node name="game-settings-station" type="StaticBody2D"]
 collision_layer = 3
-script = ExtResource( 2 )
+script = ExtResource("2")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2( 11.6604, 4.96429 )
-scale = Vector2( 0.432922, 0.432922 )
-texture = ExtResource( 1 )
+position = Vector2(11.6604, 4.96429)
+scale = Vector2(0.432922, 0.432922)
+texture = ExtResource("1")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-position = Vector2( 885.277, 581.699 )
-scale = Vector2( 0.756032, 0.756032 )
-polygon = PackedVector2Array( -1513.21, -8.41498, -1150.43, -8.41498, -869.413, -8.41498, -859.194, -90.1666, -808.099, -105.495, -823.428, -509.143, -823.428, -779.945, -818.318, -1296, -828.537, -1362.43, -905.179, -1520.82, -1472.33, -1520.82, -1564.3, -1357.32, -1569.41, -115.714, -1513.21, -110.604 )
+position = Vector2(885.277, 581.699)
+scale = Vector2(0.756032, 0.756032)
+polygon = PackedVector2Array(-1513.21, -8.41498, -1150.43, -8.41498, -869.413, -8.41498, -859.194, -90.1666, -808.099, -105.495, -823.428, -509.143, -823.428, -779.945, -818.318, -1296, -828.537, -1362.43, -905.179, -1520.82, -1472.33, -1520.82, -1564.3, -1357.32, -1569.41, -115.714, -1513.21, -110.604)

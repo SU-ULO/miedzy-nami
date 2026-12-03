@@ -1,25 +1,25 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://fonts/PottaOne-Regular.tres" type="FontFile" id=1]
-[ext_resource path="res://textures/sticky.svg" type="Texture2D" id=2]
-[ext_resource path="res://fonts/PottaOne-Regular3.tres" type="FontFile" id=3]
-[ext_resource path="res://haslo.gd" type="Script" id=4]
-[ext_resource path="res://textures/przycisk-blank.png" type="Texture2D" id=5]
-[ext_resource path="res://textures/przycisk_8.png" type="Texture2D" id=6]
-[ext_resource path="res://textures/komputer.png" type="Texture2D" id=7]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular.tres" id="1"]
+[ext_resource type="Texture2D" path="res://textures/sticky.svg" id="2"]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular3.tres" id="3"]
+[ext_resource type="Script" path="res://haslo.gd" id="4"]
+[ext_resource type="Texture2D" path="res://textures/przycisk-blank.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_8.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/komputer.png" id="7"]
 
 [node name="haslo" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 4 )
+script = ExtResource("4")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 offset_left = 3.8147e-06
 offset_top = 25.4272
 offset_right = 991.0
 offset_bottom = 746.427
-scale = Vector2( 1.10417, 1.10417 )
-texture = ExtResource( 7 )
+scale = Vector2(1.10417, 1.10417)
+texture = ExtResource("7")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -29,7 +29,7 @@ offset_left = 1140.51
 offset_top = 521.348
 offset_right = 1402.51
 offset_bottom = 783.348
-scale = Vector2( 0.578024, 0.578024 )
+scale = Vector2(0.578024, 0.578024)
 theme_override_constants/v_separation = 12
 theme_override_constants/h_separation = 12
 columns = 3
@@ -41,28 +41,28 @@ __meta__ = {
 stretch_mode = 0
 offset_right = 262.0
 offset_bottom = 262.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="O" type="TextureButton" parent="przyciski"]
 stretch_mode = 0
 offset_left = 274.0
 offset_right = 536.0
 offset_bottom = 262.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="2" type="TextureButton" parent="przyciski"]
 stretch_mode = 0
 offset_left = 548.0
 offset_right = 810.0
 offset_bottom = 262.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="3" type="TextureButton" parent="przyciski"]
 stretch_mode = 0
 offset_top = 274.0
 offset_right = 262.0
 offset_bottom = 536.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="L" type="TextureButton" parent="przyciski"]
 stretch_mode = 0
@@ -70,7 +70,7 @@ offset_left = 274.0
 offset_top = 274.0
 offset_right = 536.0
 offset_bottom = 536.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="0" type="TextureButton" parent="przyciski"]
 stretch_mode = 0
@@ -78,14 +78,14 @@ offset_left = 548.0
 offset_top = 274.0
 offset_right = 810.0
 offset_bottom = 536.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="o" type="TextureButton" parent="przyciski"]
 stretch_mode = 0
 offset_top = 548.0
 offset_right = 262.0
 offset_bottom = 810.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="U" type="TextureButton" parent="przyciski"]
 stretch_mode = 0
@@ -93,7 +93,7 @@ offset_left = 274.0
 offset_top = 548.0
 offset_right = 536.0
 offset_bottom = 810.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="l" type="TextureButton" parent="przyciski"]
 stretch_mode = 0
@@ -101,14 +101,14 @@ offset_left = 548.0
 offset_top = 548.0
 offset_right = 810.0
 offset_bottom = 810.0
-texture_normal = ExtResource( 5 )
+texture_normal = ExtResource("5")
 
 [node name="GridContainer2" type="GridContainer" parent="."]
 offset_left = 1189.82
 offset_top = 548.083
 offset_right = 1534.82
 offset_bottom = 870.083
-scale = Vector2( 1.1, 1.1 )
+scale = Vector2(1.1, 1.1)
 mouse_filter = 2
 theme_override_constants/v_separation = 56
 theme_override_constants/h_separation = 108
@@ -120,8 +120,8 @@ __meta__ = {
 [node name="u" type="Label" parent="GridContainer2"]
 offset_right = 39.0
 offset_bottom = 88.0
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_fonts/font = ExtResource( 3 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 60
 text = "u"
 __meta__ = {
@@ -132,8 +132,8 @@ __meta__ = {
 offset_left = 147.0
 offset_right = 198.0
 offset_bottom = 88.0
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_fonts/font = ExtResource( 3 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 60
 text = "O"
 __meta__ = {
@@ -144,8 +144,8 @@ __meta__ = {
 offset_left = 306.0
 offset_right = 345.0
 offset_bottom = 88.0
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_fonts/font = ExtResource( 3 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 60
 text = "2"
 __meta__ = {
@@ -156,8 +156,8 @@ __meta__ = {
 offset_top = 144.0
 offset_right = 39.0
 offset_bottom = 232.0
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_fonts/font = ExtResource( 3 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 60
 text = "3"
 __meta__ = {
@@ -169,8 +169,8 @@ offset_left = 147.0
 offset_top = 144.0
 offset_right = 198.0
 offset_bottom = 232.0
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_fonts/font = ExtResource( 3 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 60
 text = "L"
 __meta__ = {
@@ -182,8 +182,8 @@ offset_left = 306.0
 offset_top = 144.0
 offset_right = 345.0
 offset_bottom = 232.0
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_fonts/font = ExtResource( 3 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 60
 text = "0"
 __meta__ = {
@@ -194,8 +194,8 @@ __meta__ = {
 offset_top = 288.0
 offset_right = 39.0
 offset_bottom = 376.0
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_fonts/font = ExtResource( 3 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 60
 text = "o"
 __meta__ = {
@@ -207,8 +207,8 @@ offset_left = 147.0
 offset_top = 288.0
 offset_right = 198.0
 offset_bottom = 376.0
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_fonts/font = ExtResource( 3 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 60
 text = "U"
 __meta__ = {
@@ -220,8 +220,8 @@ offset_left = 306.0
 offset_top = 288.0
 offset_right = 345.0
 offset_bottom = 376.0
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_fonts/font = ExtResource( 3 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 60
 text = "l"
 __meta__ = {
@@ -234,7 +234,7 @@ offset_left = 1134.61
 offset_top = 361.927
 offset_right = 1361.61
 offset_bottom = 508.927
-texture_normal = ExtResource( 6 )
+texture_normal = ExtResource("6")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -244,15 +244,15 @@ offset_left = 1528.79
 offset_top = 56.1231
 offset_right = 1820.79
 offset_bottom = 347.123
-texture = ExtResource( 2 )
+texture = ExtResource("2")
 
 [node name="Label" type="Label" parent="pass"]
 offset_left = 21.3816
 offset_top = 18.7089
 offset_right = 61.3816
 offset_bottom = 93.7089
-theme_override_colors/font_color = Color( 0.556863, 0.333333, 0.694118, 1 )
-theme_override_fonts/font = ExtResource( 1 )
+theme_override_colors/font_color = Color(0.556863, 0.333333, 0.694118, 1)
+theme_override_fonts/font = ExtResource("1")
 theme_override_font_sizes/font_size = 54
 __meta__ = {
 "_edit_use_anchors_": false
@@ -269,9 +269,9 @@ offset_left = 10.7094
 offset_top = -6.29959
 offset_right = 76.7094
 offset_bottom = 168.7
-scale = Vector2( 0.690387, 0.690387 )
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_fonts/font = ExtResource( 3 )
+scale = Vector2(0.690387, 0.690387)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 60
 __meta__ = {
 "_edit_use_anchors_": false

@@ -1,18 +1,18 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/sabotage_icon1.png" type="Texture2D" id=1]
-[ext_resource path="res://scripts/sabotagemap.gd" type="Script" id=2]
-[ext_resource path="res://textures/map/mini/map-mini-red.svg" type="Texture2D" id=3]
-[ext_resource path="res://gui/podsceny/CloseButton.tscn" type="PackedScene" id=4]
-[ext_resource path="res://textures/sabotage_icon3.png" type="Texture2D" id=5]
-[ext_resource path="res://textures/sabotage_icon2.png" type="Texture2D" id=6]
-[ext_resource path="res://textures/sabotage_icon4.png" type="Texture2D" id=7]
+[ext_resource type="Texture2D" path="res://textures/sabotage_icon1.png" id="1"]
+[ext_resource type="Script" path="res://scripts/sabotagemap.gd" id="2"]
+[ext_resource type="Texture2D" path="res://textures/map/mini/map-mini-red.svg" id="3"]
+[ext_resource type="PackedScene" path="res://gui/podsceny/CloseButton.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://textures/sabotage_icon3.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/sabotage_icon2.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/sabotage_icon4.png" id="7"]
 
-[sub_resource type="StyleBoxFlat" id=1]
-bg_color = Color( 0, 0, 0, 0.752941 )
+[sub_resource type="StyleBoxFlat" id="1"]
+bg_color = Color(0, 0, 0, 0.752941)
 
-[sub_resource type="StyleBoxFlat" id=2]
-bg_color = Color( 0, 0, 0, 0 )
+[sub_resource type="StyleBoxFlat" id="2"]
+bg_color = Color(0, 0, 0, 0)
 
 [node name="map" type="TextureRect"]
 anchor_left = 0.5
@@ -23,8 +23,8 @@ offset_left = -547.0
 offset_top = -452.5
 offset_right = 547.0
 offset_bottom = 452.5
-texture = ExtResource( 3 )
-script = ExtResource( 2 )
+texture = ExtResource("3")
+script = ExtResource("2")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -32,7 +32,7 @@ __meta__ = {
 [node name="Control" type="Control" parent="."]
 offset_right = 40.0
 offset_bottom = 40.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -43,8 +43,8 @@ offset_left = 3437.31
 offset_top = 2471.3
 offset_right = 3949.31
 offset_bottom = 2983.3
-scale = Vector2( 1.00082, 1.00082 )
-texture_normal = ExtResource( 6 )
+scale = Vector2(1.00082, 1.00082)
+texture_normal = ExtResource("6")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -56,8 +56,8 @@ offset_right = 441.0
 offset_bottom = 1005.0
 rotation = -1.57079
 mouse_filter = 2
-theme_override_styles/fg = SubResource( 1 )
-theme_override_styles/bg = SubResource( 2 )
+theme_override_styles/fg = SubResource("1")
+theme_override_styles/bg = SubResource("2")
 show_percentage = false
 __meta__ = {
 "_edit_use_anchors_": false
@@ -69,8 +69,8 @@ offset_left = 4947.84
 offset_top = 2498.12
 offset_right = 5459.84
 offset_bottom = 3010.12
-scale = Vector2( 0.932331, 0.932331 )
-texture_normal = ExtResource( 7 )
+scale = Vector2(0.932331, 0.932331)
+texture_normal = ExtResource("7")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -82,8 +82,8 @@ offset_right = 483.0
 offset_bottom = 969.0
 rotation = -1.57079
 mouse_filter = 2
-theme_override_styles/fg = SubResource( 1 )
-theme_override_styles/bg = SubResource( 2 )
+theme_override_styles/fg = SubResource("1")
+theme_override_styles/bg = SubResource("2")
 show_percentage = false
 __meta__ = {
 "_edit_use_anchors_": false
@@ -95,8 +95,8 @@ offset_left = 2350.69
 offset_top = 1045.32
 offset_right = 2862.69
 offset_bottom = 1557.32
-scale = Vector2( 0.956836, 0.956836 )
-texture_normal = ExtResource( 5 )
+scale = Vector2(0.956836, 0.956836)
+texture_normal = ExtResource("5")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -108,8 +108,8 @@ offset_right = 494.0
 offset_bottom = 945.0
 rotation = -1.57079
 mouse_filter = 2
-theme_override_styles/fg = SubResource( 1 )
-theme_override_styles/bg = SubResource( 2 )
+theme_override_styles/fg = SubResource("1")
+theme_override_styles/bg = SubResource("2")
 show_percentage = false
 __meta__ = {
 "_edit_use_anchors_": false
@@ -121,8 +121,8 @@ offset_left = 2313.69
 offset_top = 2951.09
 offset_right = 2825.69
 offset_bottom = 3463.09
-scale = Vector2( 0.950508, 0.950508 )
-texture_normal = ExtResource( 1 )
+scale = Vector2(0.950508, 0.950508)
+texture_normal = ExtResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -134,14 +134,14 @@ offset_right = 472.0
 offset_bottom = 969.0
 rotation = -1.57079
 mouse_filter = 2
-theme_override_styles/fg = SubResource( 1 )
-theme_override_styles/bg = SubResource( 2 )
+theme_override_styles/fg = SubResource("1")
+theme_override_styles/bg = SubResource("2")
 show_percentage = false
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="TextureButton" parent="." instance=ExtResource( 4 )]
+[node name="TextureButton" parent="." instance=ExtResource("4")]
 offset_left = 944.0
 offset_top = 240.0
 offset_right = 1040.0
@@ -150,4 +150,5 @@ offset_bottom = 336.0
 [node name="Timer" type="Timer" parent="."]
 wait_time = 10000.0
 one_shot = true
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_exit_pressed"]

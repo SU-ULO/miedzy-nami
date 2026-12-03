@@ -1,18 +1,18 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/dekoracje/szafka.png" type="Texture2D" id=1]
+[ext_resource type="Texture2D" path="res://textures/dekoracje/szafka.png" id="1"]
 
 [node name="szafka" type="Node2D"]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
-position = Vector2( 786.477, 498.313 )
-scale = Vector2( 0.709287, 0.709287 )
+position = Vector2(786.477, 498.313)
+scale = Vector2(0.709287, 0.709287)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
-position = Vector2( -28.2292, -287.938 )
-polygon = PackedVector2Array( -803.273, -35.2815, -799.919, 833.209, 514.553, 856.682, 531.319, -48.6945 )
+position = Vector2(-28.2292, -287.938)
+polygon = PackedVector2Array(-803.273, -35.2815, -799.919, 833.209, 514.553, 856.682, 531.319, -48.6945)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2( 786.477, 498.313 )
-scale = Vector2( 2.127, 2.127 )
-texture = ExtResource( 1 )
+position = Vector2(786.477, 498.313)
+scale = Vector2(2.127, 2.127)
+texture = ExtResource("1")

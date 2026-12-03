@@ -1,53 +1,60 @@
-[gd_scene load_steps=27 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/przycisk_2.png" type="Texture2D" id=1]
-[ext_resource path="res://textures/drzwiczki_do_automatu.png" type="Texture2D" id=2]
-[ext_resource path="res://textures/przycisk_1.png" type="Texture2D" id=3]
-[ext_resource path="res://textures/automat.png" type="Texture2D" id=4]
-[ext_resource path="res://textures/przycisk_7.png" type="Texture2D" id=5]
-[ext_resource path="res://textures/przycisk_4.png" type="Texture2D" id=6]
-[ext_resource path="res://textures/przycisk_3.png" type="Texture2D" id=7]
-[ext_resource path="res://textures/przycisk_5.png" type="Texture2D" id=8]
-[ext_resource path="res://textures/przycisk_6.png" type="Texture2D" id=9]
-[ext_resource path="res://textures/przycisk_1_wcisniety.png" type="Texture2D" id=10]
-[ext_resource path="res://textures/przycisk_6_wcisniety.png" type="Texture2D" id=11]
-[ext_resource path="res://textures/przycisk_2_wcisniety.png" type="Texture2D" id=12]
-[ext_resource path="res://textures/przycisk_3_wcisniety.png" type="Texture2D" id=13]
-[ext_resource path="res://textures/przycisk_7_wcisniety.png" type="Texture2D" id=14]
-[ext_resource path="res://textures/przycisk_4_wcisniety.png" type="Texture2D" id=15]
-[ext_resource path="res://textures/przycisk_9.png" type="Texture2D" id=16]
-[ext_resource path="res://textures/przycisk_5_wcisniety.png" type="Texture2D" id=17]
-[ext_resource path="res://textures/przycisk_9_wcisniety.png" type="Texture2D" id=18]
-[ext_resource path="res://gui/podsceny/kawa.tres" type="ButtonGroup" id=19]
-[ext_resource path="res://gui/podsceny/cukier.tres" type="ButtonGroup" id=20]
-[ext_resource path="res://gui/podsceny/rozmiar.tres" type="ButtonGroup" id=21]
-[ext_resource path="res://scripts/tasks/automat.gd" type="Script" id=22]
-[ext_resource path="res://textures/kawa.png" type="Texture2D" id=23]
-[ext_resource path="res://fonts/PottaOne-Regular2.tres" type="FontFile" id=24]
-[ext_resource path="res://textures/sticky.svg" type="Texture2D" id=25]
+[ext_resource type="Texture2D" path="res://textures/przycisk_2.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/drzwiczki_do_automatu.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_1.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/automat.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_7.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_4.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_3.png" id="7"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_5.png" id="8"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_6.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_1_wcisniety.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_6_wcisniety.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_2_wcisniety.png" id="12"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_3_wcisniety.png" id="13"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_7_wcisniety.png" id="14"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_4_wcisniety.png" id="15"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_9.png" id="16"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_5_wcisniety.png" id="17"]
+[ext_resource type="Texture2D" path="res://textures/przycisk_9_wcisniety.png" id="18"]
+[ext_resource type="ButtonGroup" path="res://gui/podsceny/kawa.tres" id="19"]
+[ext_resource type="ButtonGroup" path="res://gui/podsceny/cukier.tres" id="20"]
+[ext_resource type="ButtonGroup" path="res://gui/podsceny/rozmiar.tres" id="21"]
+[ext_resource type="Script" path="res://scripts/tasks/automat.gd" id="22"]
+[ext_resource type="Texture2D" path="res://textures/kawa.png" id="23"]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular2.tres" id="24"]
+[ext_resource type="Texture2D" path="res://textures/sticky.svg" id="25"]
 
-[sub_resource type="Animation" id=1]
+[sub_resource type="Animation" id="1"]
 resource_name = "open"
 length = 1.5
 tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("AnimationPlayer/main/drzwiczki:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"points": PackedFloat32Array( 70.5451, -0.25, 0, 0.25, 0, 71.6374, -0.25, 0, 0.25, 0 ),
-"times": PackedFloat32Array( 0, 1.3 )
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(70.5451, -0.25, 0, 0.25, 0, 71.6374, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1.3)
 }
 tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("AnimationPlayer/main/drzwiczki:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
 tracks/1/keys = {
-"points": PackedFloat32Array( 131.077, -0.25, 0, 0.25, 0, -44.2401, -0.55, 8.68926, 0.25, 0 ),
-"times": PackedFloat32Array( 0, 1.3 )
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(131.077, -0.25, 0, 0.25, 0, -44.2401, -0.55, 8.68926, 0.25, 0),
+"times": PackedFloat32Array(0, 1.3)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_Migrated_1"]
+_data = {
+&"open": SubResource("1"),
 }
 
 [node name="automat" type="Control"]
@@ -57,22 +64,24 @@ offset_left = -2.1189
 offset_top = -2.6875
 offset_right = -2.1189
 offset_bottom = -2.6875
-script = ExtResource( 22 )
+script = ExtResource("22")
 __meta__ = {
 "_edit_use_anchors_": false,
-"_edit_vertical_guides_": [  ]
+"_edit_vertical_guides_": []
 }
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-anims/open = SubResource( 1 )
 
+libraries = {
+"": SubResource("AnimationLibrary_Migrated_1")
+}
 [node name="main" type="TextureRect" parent="AnimationPlayer"]
 offset_left = 496.725
 offset_top = 113.471
 offset_right = 1024.73
 offset_bottom = 560.471
-scale = Vector2( 1.83097, 1.83097 )
-texture = ExtResource( 4 )
+scale = Vector2(1.83097, 1.83097)
+texture = ExtResource("4")
 expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
@@ -83,7 +92,7 @@ offset_left = 133.76
 offset_top = 89.5833
 offset_right = 213.76
 offset_bottom = 103.583
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -96,7 +105,7 @@ offset_left = 106.019
 offset_top = 229.955
 offset_right = 240.019
 offset_bottom = 409.955
-texture_normal = ExtResource( 23 )
+texture_normal = ExtResource("23")
 ignore_texture_size = true
 
 [node name="kawakubek" type="TextureButton" parent="AnimationPlayer/main"]
@@ -107,7 +116,7 @@ offset_left = 106.019
 offset_top = 229.955
 offset_right = 240.019
 offset_bottom = 409.955
-texture_normal = ExtResource( 23 )
+texture_normal = ExtResource("23")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
@@ -119,7 +128,7 @@ offset_left = 70.5451
 offset_top = 131.077
 offset_right = 257.545
 offset_bottom = 426.077
-texture = ExtResource( 2 )
+texture = ExtResource("2")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -132,9 +141,9 @@ offset_right = 412.564
 offset_bottom = 126.541
 toggle_mode = true
 button_pressed = true
-button_group = ExtResource( 19 )
-texture_normal = ExtResource( 3 )
-texture_pressed = ExtResource( 10 )
+button_group = ExtResource("19")
+texture_normal = ExtResource("3")
+texture_pressed = ExtResource("10")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
@@ -147,9 +156,9 @@ offset_top = 82.541
 offset_right = 485.234
 offset_bottom = 126.541
 toggle_mode = true
-button_group = ExtResource( 19 )
-texture_normal = ExtResource( 1 )
-texture_pressed = ExtResource( 12 )
+button_group = ExtResource("19")
+texture_normal = ExtResource("1")
+texture_pressed = ExtResource("12")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
@@ -162,9 +171,9 @@ offset_top = 129.735
 offset_right = 485.234
 offset_bottom = 173.735
 toggle_mode = true
-button_group = ExtResource( 21 )
-texture_normal = ExtResource( 6 )
-texture_pressed = ExtResource( 15 )
+button_group = ExtResource("21")
+texture_normal = ExtResource("6")
+texture_pressed = ExtResource("15")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
@@ -178,9 +187,9 @@ offset_right = 412.564
 offset_bottom = 173.735
 toggle_mode = true
 button_pressed = true
-button_group = ExtResource( 21 )
-texture_normal = ExtResource( 7 )
-texture_pressed = ExtResource( 13 )
+button_group = ExtResource("21")
+texture_normal = ExtResource("7")
+texture_pressed = ExtResource("13")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
@@ -194,9 +203,9 @@ offset_right = 388.164
 offset_bottom = 217.291
 toggle_mode = true
 button_pressed = true
-button_group = ExtResource( 20 )
-texture_normal = ExtResource( 8 )
-texture_pressed = ExtResource( 17 )
+button_group = ExtResource("20")
+texture_normal = ExtResource("8")
+texture_pressed = ExtResource("17")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
@@ -209,9 +218,9 @@ offset_top = 175.291
 offset_right = 436.164
 offset_bottom = 217.291
 toggle_mode = true
-button_group = ExtResource( 20 )
-texture_normal = ExtResource( 9 )
-texture_pressed = ExtResource( 11 )
+button_group = ExtResource("20")
+texture_normal = ExtResource("9")
+texture_pressed = ExtResource("11")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
@@ -224,9 +233,9 @@ offset_top = 175.291
 offset_right = 484.504
 offset_bottom = 217.291
 toggle_mode = true
-button_group = ExtResource( 20 )
-texture_normal = ExtResource( 5 )
-texture_pressed = ExtResource( 14 )
+button_group = ExtResource("20")
+texture_normal = ExtResource("5")
+texture_pressed = ExtResource("14")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
@@ -238,8 +247,8 @@ offset_left = 365.909
 offset_top = 220.23
 offset_right = 465.909
 offset_bottom = 284.23
-texture_normal = ExtResource( 16 )
-texture_pressed = ExtResource( 18 )
+texture_normal = ExtResource("16")
+texture_pressed = ExtResource("18")
 ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
@@ -251,7 +260,7 @@ offset_left = 371.868
 offset_top = 325.929
 offset_right = 470.868
 offset_bottom = 424.929
-texture = ExtResource( 25 )
+texture = ExtResource("25")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="AnimationPlayer/main/notka"]
@@ -259,13 +268,14 @@ offset_left = 6.0
 offset_top = 6.0
 offset_right = 98.0
 offset_bottom = 66.0
-scale = Vector2( 0.6, 0.6 )
-theme_override_fonts/font = ExtResource( 24 )
+scale = Vector2(0.6, 0.6)
+theme_override_fonts/font = ExtResource("24")
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Timer" type="Timer" parent="."]
+
 [connection signal="pressed" from="AnimationPlayer/main/herbatakubek" to="." method="_on_kubek_pressed"]
 [connection signal="pressed" from="AnimationPlayer/main/kawakubek" to="." method="_on_kubek_pressed"]
 [connection signal="pressed" from="AnimationPlayer/main/ready" to="." method="_on_ready_pressed"]

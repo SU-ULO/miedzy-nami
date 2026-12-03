@@ -1,41 +1,41 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/yay.png" type="Texture2D" id=1]
+[ext_resource type="Texture2D" path="res://textures/yay.png" id="1"]
 
-[sub_resource type="StyleBoxFlat" id=2]
+[sub_resource type="StyleBoxFlat" id="2"]
 content_margin_bottom = 10.0
-bg_color = Color( 0.34902, 0.72549, 0.403922, 1 )
+bg_color = Color(0.34902, 0.72549, 0.403922, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+border_color = Color(0.443137, 0.34902, 0.301961, 1)
 
-[sub_resource type="StyleBoxFlat" id=3]
+[sub_resource type="StyleBoxFlat" id="3"]
 content_margin_bottom = 10.0
-bg_color = Color( 0.34902, 0.72549, 0.403922, 1 )
+bg_color = Color(0.34902, 0.72549, 0.403922, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+border_color = Color(0.443137, 0.34902, 0.301961, 1)
 
-[sub_resource type="StyleBoxFlat" id=1]
+[sub_resource type="StyleBoxFlat" id="1"]
 content_margin_bottom = 10.0
-bg_color = Color( 0.196078, 0.572549, 0.25098, 1 )
+bg_color = Color(0.196078, 0.572549, 0.25098, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+border_color = Color(0.443137, 0.34902, 0.301961, 1)
 
 [node name="Button" type="Button"]
 offset_right = 64.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2( 64, 64 )
-theme_override_styles/hover = SubResource( 2 )
-theme_override_styles/pressed = SubResource( 3 )
-theme_override_styles/normal = SubResource( 1 )
+custom_minimum_size = Vector2(64, 64)
+theme_override_styles/hover = SubResource("2")
+theme_override_styles/pressed = SubResource("3")
+theme_override_styles/normal = SubResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -48,8 +48,8 @@ offset_left = 7.84251
 offset_top = 8.0
 offset_right = 3.84251
 offset_bottom = 4.0
-scale = Vector2( 0.8, 0.8 )
-texture = ExtResource( 1 )
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1")
 __meta__ = {
 "_edit_use_anchors_": false
 }

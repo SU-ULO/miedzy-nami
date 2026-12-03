@@ -1,10 +1,10 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://textures/map/mini/map-mini.svg" type="Texture2D" id=1]
-[ext_resource path="res://fonts/PottaOne-Regular.tres" type="FontFile" id=2]
-[ext_resource path="res://scripts/minimap.gd" type="Script" id=3]
-[ext_resource path="res://fonts/PottaOne-Regular3.tres" type="FontFile" id=4]
-[ext_resource path="res://gui/podsceny/CloseButton.tscn" type="PackedScene" id=5]
+[ext_resource type="Texture2D" path="res://textures/map/mini/map-mini.svg" id="1"]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/minimap.gd" id="3"]
+[ext_resource type="FontFile" path="res://fonts/PottaOne-Regular3.tres" id="4"]
+[ext_resource type="PackedScene" path="res://gui/podsceny/CloseButton.tscn" id="5"]
 
 [node name="map" type="TextureRect"]
 anchor_left = 0.5
@@ -15,8 +15,8 @@ offset_left = -548.0
 offset_top = -453.6
 offset_right = 546.0
 offset_bottom = 451.4
-texture = ExtResource( 1 )
-script = ExtResource( 3 )
+texture = ExtResource("1")
+script = ExtResource("3")
 __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
@@ -25,7 +25,7 @@ __meta__ = {
 [node name="Labels" type="Control" parent="."]
 offset_right = 40.0
 offset_bottom = 40.0
-scale = Vector2( 0.2, 0.2 )
+scale = Vector2(0.2, 0.2)
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -35,8 +35,8 @@ offset_left = 4927.52
 offset_top = 2591.3
 offset_right = 5354.52
 offset_bottom = 2744.3
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "SUPERTAJNA
 SERWEROWNIA"
@@ -49,8 +49,8 @@ offset_left = 4480.32
 offset_top = 4108.8
 offset_right = 4812.32
 offset_bottom = 4183.8
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "BIBLIOTEKA"
 __meta__ = {
@@ -62,8 +62,8 @@ offset_left = 2999.02
 offset_top = 4046.32
 offset_right = 3341.02
 offset_bottom = 4121.32
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "PORTIERNIA"
 __meta__ = {
@@ -75,8 +75,8 @@ offset_left = 3370.32
 offset_top = 3008.9
 offset_right = 3694.32
 offset_bottom = 3161.9
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "SALA
 CHEMICZNA"
@@ -89,8 +89,8 @@ offset_left = 2225.26
 offset_top = 3008.78
 offset_right = 2571.26
 offset_bottom = 3161.78
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "GABINET
 DYREKTORA"
@@ -103,8 +103,8 @@ offset_left = 1463.24
 offset_top = 3013.17
 offset_right = 1932.24
 offset_bottom = 3166.17
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "SALA 
 JĘZYKOWA"
@@ -117,8 +117,8 @@ offset_left = 309.186
 offset_top = 3646.7
 offset_right = 482.186
 offset_bottom = 3734.7
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 4 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("4")
 theme_override_font_sizes/font_size = 60
 text = "AULA"
 __meta__ = {
@@ -130,8 +130,8 @@ offset_left = 3315.32
 offset_top = 2068.96
 offset_right = 3697.32
 offset_bottom = 2221.96
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "SALA
 BIOLOGICZNA"
@@ -144,8 +144,8 @@ offset_left = 2198.94
 offset_top = 1938.92
 offset_right = 2632.94
 offset_bottom = 2169.92
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "SALA 
 GEOGRAFICZNA"
@@ -158,8 +158,8 @@ offset_left = 1456.7
 offset_top = 2163.45
 offset_right = 1928.7
 offset_bottom = 2316.45
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "SALA 
 MATEMATYCZNA"
@@ -172,8 +172,8 @@ offset_left = 3430.29
 offset_top = 1146.62
 offset_right = 3701.29
 offset_bottom = 1299.62
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "SALA 
 FIZYCZNA"
@@ -186,8 +186,8 @@ offset_left = 2185.7
 offset_top = 1101.82
 offset_right = 2560.7
 offset_bottom = 1176.82
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "RADIOWĘZĘŁ"
 __meta__ = {
@@ -199,8 +199,8 @@ offset_left = 1416.76
 offset_top = 1175.14
 offset_right = 1901.76
 offset_bottom = 1328.14
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "SALA 
 INFORMATYCZNA"
@@ -213,8 +213,8 @@ offset_left = 992.553
 offset_top = 183.977
 offset_right = 1303.55
 offset_bottom = 336.977
-scale = Vector2( 2, 2 )
-theme_override_fonts/font = ExtResource( 2 )
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "GABINET
 PEDAGOGA"
@@ -223,9 +223,9 @@ __meta__ = {
 }
 
 [node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2( 547, 452.5 )
+position = Vector2(547, 452.5)
 
-[node name="close" parent="." instance=ExtResource( 5 )]
+[node name="close" parent="." instance=ExtResource("5")]
 offset_left = 944.0
 offset_top = 240.0
 offset_right = 1040.0
@@ -237,4 +237,5 @@ offset_bottom = 40.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
+
 [connection signal="pressed" from="close" to="." method="_close"]

@@ -270,4 +270,4 @@ func _process(delta):
 	else:
 		moveX=0
 		moveY=0
-	set_player_velocity()
+	super._process(delta)
