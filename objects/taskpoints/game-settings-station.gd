@@ -11,7 +11,7 @@ func _ready():
 	add_to_group("interactable")
 	
 func Interact(body):
-	menu = load("res://gui/game settings/game customisation menu.tscn").instance()
+	menu = load("res://gui/game settings/game customisation menu.tscn").instantiate()
 	
 	body.get_node("GUI").add_to_canvas(menu)
 	menu.player = body

@@ -5,7 +5,7 @@ var bees = []
 var bees_momentum = []
 var bees_angle = []
 
-onready var resource = preload("res://menu/bee.tscn")
+@onready var resource = preload("res://menu/bee.tscn")
 var sprites = ["res://textures/pszczola_1.png", "res://textures/pszczola_2.png", "res://textures/pszczola_3.png"]
 
 func space_evenly(bee_number):
@@ -18,14 +18,14 @@ func space_evenly(bee_number):
 
 func _ready():
 	for iter in range(bees_count):
-		var bee = resource.instance()
-		bee.get_node("Sprite").set_texture(load(sprites[randi() % sprites.size()]))
+		var bee = resource.instantiate()
+		bee.get_node("Sprite2D").set_texture(load(sprites[randi() % sprites.size()]))
 		
 		if(iter < 6): bee.position = space_evenly(iter)
-		else: bee.position = Vector2(rand_range(100.0, 1820.0), rand_range(100.0, 980.0))
+		else: bee.position = Vector2(randf_range(100.0, 1820.0), randf_range(100.0, 980.0))
 		
-		bees_momentum.append(Vector2(rand_range(-1.0, 1.0), rand_range(-1.0, 1.0)))
-		bees_angle.append(rand_range(-0.01, 0.01))
+		bees_momentum.append(Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)))
+		bees_angle.append(randf_range(-0.01, 0.01))
 		
 		bees.append(bee); self.add_child(bee)
 

@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class TablicaMainTask : Task
+public partial class TablicaMainTask : Task
 {
     protected static bool debug = false;
     

@@ -1,17 +1,17 @@
 [gd_scene load_steps=16 format=2]
 
-[ext_resource path="res://textures/menubackground.png" type="Texture" id=1]
-[ext_resource path="res://fonts/PottaOne-Regular3.tres" type="DynamicFont" id=2]
+[ext_resource path="res://textures/menubackground.png" type="Texture2D" id=1]
+[ext_resource path="res://fonts/PottaOne-Regular3.tres" type="FontFile" id=2]
 [ext_resource path="res://gui/podsceny/CloseButton.tscn" type="PackedScene" id=3]
-[ext_resource path="res://fonts/PottaOne-Regular.ttf" type="DynamicFontData" id=4]
+[ext_resource path="res://fonts/PottaOne-Regular.ttf" type="FontFile" id=4]
 [ext_resource path="res://gui/menumenu.gd" type="Script" id=5]
 
-[sub_resource type="DynamicFont" id=1]
-size = 32
+[sub_resource type="FontFile" id=1]
+fixed_size = 32
 font_data = ExtResource( 4 )
 
-[sub_resource type="DynamicFont" id=5]
-size = 32
+[sub_resource type="FontFile" id=5]
+fixed_size = 32
 font_data = ExtResource( 4 )
 
 [sub_resource type="StyleBoxFlat" id=2]
@@ -72,17 +72,16 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="DynamicFont" id=8]
-size = 32
-use_filter = true
+[sub_resource type="FontFile" id=8]
+fixed_size = 32
 font_data = ExtResource( 4 )
 
-[sub_resource type="DynamicFont" id=9]
-size = 32
+[sub_resource type="FontFile" id=9]
+fixed_size = 32
 font_data = ExtResource( 4 )
 
-[sub_resource type="DynamicFont" id=10]
-size = 32
+[sub_resource type="FontFile" id=10]
+fixed_size = 32
 font_data = ExtResource( 4 )
 
 [node name="menu" type="Control"]
@@ -92,66 +91,68 @@ mouse_filter = 2
 script = ExtResource( 5 )
 
 [node name="BG" type="TextureRect" parent="."]
-margin_left = 518.0
-margin_top = 144.0
-margin_right = 1518.0
-margin_bottom = 953.0
-rect_scale = Vector2( 0.891854, 0.891854 )
+offset_left = 518.0
+offset_top = 144.0
+offset_right = 1518.0
+offset_bottom = 953.0
+scale = Vector2( 0.891854, 0.891854 )
 texture = ExtResource( 1 )
 
 [node name="C" parent="." instance=ExtResource( 3 )]
-margin_left = 1420.0
-margin_top = 156.0
-margin_right = 1516.0
-margin_bottom = 252.0
+offset_left = 1420.0
+offset_top = 156.0
+offset_right = 1516.0
+offset_bottom = 252.0
 
 [node name="main" type="Control" parent="."]
-margin_right = 40.0
-margin_bottom = 40.0
+offset_right = 40.0
+offset_bottom = 40.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="HBoxContainer" type="HBoxContainer" parent="main"]
-margin_left = 599.363
-margin_top = 307.066
-margin_right = 1315.36
-margin_bottom = 387.066
+offset_left = 599.363
+offset_top = 307.066
+offset_right = 1315.36
+offset_bottom = 387.066
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="main/HBoxContainer"]
-margin_top = 16.0
-margin_right = 412.0
-margin_bottom = 64.0
-custom_colors/font_color = Color( 0, 0, 0, 1 )
-custom_fonts/font = SubResource( 1 )
+offset_top = 16.0
+offset_right = 412.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = SubResource( 1 )
+theme_override_font_sizes/font_size = 32
 text = "skróty klawiszowe:      "
 
 [node name="Button" type="Button" parent="main/HBoxContainer"]
-margin_left = 416.0
-margin_right = 716.0
-margin_bottom = 80.0
-rect_min_size = Vector2( 300, 80 )
-custom_fonts/font = SubResource( 5 )
-custom_styles/hover = SubResource( 2 )
-custom_styles/pressed = SubResource( 3 )
-custom_styles/normal = SubResource( 4 )
+offset_left = 416.0
+offset_right = 716.0
+offset_bottom = 80.0
+custom_minimum_size = Vector2( 300, 80 )
+theme_override_fonts/font = SubResource( 5 )
+theme_override_font_sizes/font_size = 32
+theme_override_styles/hover = SubResource( 2 )
+theme_override_styles/pressed = SubResource( 3 )
+theme_override_styles/normal = SubResource( 4 )
 text = "sprawdź"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="E" type="Button" parent="main"]
-margin_left = 775.0
-margin_top = 701.0
-margin_right = 1275.0
-margin_bottom = 841.0
-rect_scale = Vector2( 0.791857, 0.791857 )
-custom_styles/hover = SubResource( 6 )
-custom_styles/pressed = SubResource( 6 )
-custom_styles/normal = SubResource( 7 )
+offset_left = 775.0
+offset_top = 701.0
+offset_right = 1275.0
+offset_bottom = 841.0
+scale = Vector2( 0.791857, 0.791857 )
+theme_override_styles/hover = SubResource( 6 )
+theme_override_styles/pressed = SubResource( 6 )
+theme_override_styles/normal = SubResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -161,45 +162,47 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -213.16
-margin_top = -42.7373
-margin_right = 230.84
-margin_bottom = 45.2629
-rect_scale = Vector2( 0.95701, 0.95701 )
-custom_fonts/font = ExtResource( 2 )
+offset_left = -213.16
+offset_top = -42.7373
+offset_right = 230.84
+offset_bottom = 45.2629
+scale = Vector2( 0.95701, 0.95701 )
+theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 60
 text = "WYJDŹ Z GRY"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="kick1" type="VBoxContainer" parent="main"]
-margin_left = 610.0
-margin_top = 435.0
-margin_right = 1255.0
-margin_bottom = 1040.0
-rect_scale = Vector2( 0.43024, 0.43024 )
+offset_left = 610.0
+offset_top = 435.0
+offset_right = 1255.0
+offset_bottom = 1040.0
+scale = Vector2( 0.43024, 0.43024 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="kick2" type="VBoxContainer" parent="main"]
-margin_left = 1035.0
-margin_top = 435.0
-margin_right = 1680.0
-margin_bottom = 1040.0
-rect_scale = Vector2( 0.43024, 0.43024 )
+offset_left = 1035.0
+offset_top = 435.0
+offset_right = 1680.0
+offset_bottom = 1040.0
+scale = Vector2( 0.43024, 0.43024 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="main"]
 visible = false
-margin_left = 599.675
-margin_top = 387.119
-margin_right = 729.675
-margin_bottom = 435.119
-custom_colors/font_color = Color( 0, 0, 0, 1 )
-custom_fonts/font = SubResource( 8 )
+offset_left = 599.675
+offset_top = 387.119
+offset_right = 729.675
+offset_bottom = 435.119
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = SubResource( 8 )
+theme_override_font_sizes/font_size = 32
 text = "wyrzuć:"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -209,28 +212,30 @@ __meta__ = {
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -1.49832
-margin_right = -1.49829
+offset_left = -1.49832
+offset_right = -1.49829
 mouse_filter = 2
 
 [node name="Title" type="Label" parent="keybinds"]
 anchor_left = 0.5
 anchor_right = 0.5
-margin_left = -167.0
-margin_top = 187.0
-margin_right = 167.0
-margin_bottom = 235.0
-custom_colors/font_color = Color( 0, 0, 0, 1 )
-custom_fonts/font = SubResource( 9 )
+offset_left = -167.0
+offset_top = 187.0
+offset_right = 167.0
+offset_bottom = 235.0
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = SubResource( 9 )
+theme_override_font_sizes/font_size = 32
 text = "skróty klawiszowe:"
 
 [node name="list" type="Label" parent="keybinds"]
-margin_left = 601.0
-margin_top = 239.0
-margin_right = 1028.0
-margin_bottom = 650.0
-custom_colors/font_color = Color( 0, 0, 0, 1 )
-custom_fonts/font = SubResource( 10 )
+offset_left = 601.0
+offset_top = 239.0
+offset_right = 1028.0
+offset_bottom = 650.0
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = SubResource( 10 )
+theme_override_font_sizes/font_size = 32
 text = "wszyscy:
  chodzenie: W/S/A/D
  lub strzałki
@@ -246,12 +251,13 @@ __meta__ = {
 }
 
 [node name="list2" type="Label" parent="keybinds"]
-margin_left = 1060.0
-margin_top = 241.0
-margin_right = 1361.0
-margin_bottom = 663.0
-custom_colors/font_color = Color( 0, 0, 0, 1 )
-custom_fonts/font = SubResource( 10 )
+offset_left = 1060.0
+offset_top = 241.0
+offset_right = 1361.0
+offset_bottom = 663.0
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = SubResource( 10 )
+theme_override_font_sizes/font_size = 32
 text = "impostor:
  uśpij: Q
  sabotaże: Z
@@ -270,15 +276,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -150.0
-margin_top = 201.0
-margin_right = 150.0
-margin_bottom = 281.0
-rect_min_size = Vector2( 300, 80 )
-custom_fonts/font = SubResource( 5 )
-custom_styles/hover = SubResource( 2 )
-custom_styles/pressed = SubResource( 3 )
-custom_styles/normal = SubResource( 4 )
+offset_left = -150.0
+offset_top = 201.0
+offset_right = 150.0
+offset_bottom = 281.0
+custom_minimum_size = Vector2( 300, 80 )
+theme_override_fonts/font = SubResource( 5 )
+theme_override_font_sizes/font_size = 32
+theme_override_styles/hover = SubResource( 2 )
+theme_override_styles/pressed = SubResource( 3 )
+theme_override_styles/normal = SubResource( 4 )
 text = "powrót"
 __meta__ = {
 "_edit_use_anchors_": false

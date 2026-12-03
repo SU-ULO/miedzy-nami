@@ -11,14 +11,14 @@ func _ready():
 	correct = passwords.front()
 	$pass/Label.text = correct
 	for i in $przyciski.get_children():
-		i.connect("pressed", self, "addToBuffer", [i.name])
+		i.connect("pressed", Callable(self, "addToBuffer").bind(i.name))
 		
 func addToBuffer(x):
 	buffer = buffer + x
 	$input/Label.text = $input/Label.text + "*"
 	if buffer == correct:
 		$Timer.start()
-		yield($Timer, "timeout")
+		await $Timer.timeout
 		TaskWithGUI.TaskWithGUICompleteTask(self)
 
 

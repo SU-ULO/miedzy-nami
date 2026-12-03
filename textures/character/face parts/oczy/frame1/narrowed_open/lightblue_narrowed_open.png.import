@@ -1,8 +1,9 @@
 [remap]
 
 importer="texture"
-type="StreamTexture"
-path="res://.import/lightblue_narrowed_open.png-e532a9791af35fd23c7e2456f8511eda.stex"
+type="CompressedTexture2D"
+uid="uid://bwe5674o22lyj"
+path="res://.godot/imported/lightblue_narrowed_open.png-e532a9791af35fd23c7e2456f8511eda.ctex"
 metadata={
 "vram_texture": false
 }
@@ -10,26 +11,30 @@ metadata={
 [deps]
 
 source_file="res://textures/character/face parts/oczy/frame1/narrowed_open/lightblue_narrowed_open.png"
-dest_files=[ "res://.import/lightblue_narrowed_open.png-e532a9791af35fd23c7e2456f8511eda.stex" ]
+dest_files=["res://.godot/imported/lightblue_narrowed_open.png-e532a9791af35fd23c7e2456f8511eda.ctex"]
 
 [params]
 
 compress/mode=1
+compress/high_quality=false
 compress/lossy_quality=0.1
-compress/hdr_mode=0
-compress/bptc_ldr=0
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
 compress/normal_map=2
-flags/repeat=0
-flags/filter=true
-flags/mipmaps=false
-flags/anisotropic=false
-flags/srgb=2
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
 process/fix_alpha_border=true
 process/premult_alpha=false
-process/HDR_as_SRGB=false
-process/invert_color=false
 process/normal_map_invert_y=false
-stream=false
-size_limit=0
-detect_3d=false
-svg/scale=1.0
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

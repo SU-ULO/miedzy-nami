@@ -19,14 +19,16 @@ signal invisible(id, val)
 signal vote(voter, voted)
 signal taskschange(tasksdone, tasksassigned)
 
-func _init(conf: Dictionary).(conf):
+func _init(conf: Dictionary):
+	super(conf)
 	pass
 
 func _ready():
+	super._ready()
 	peer.create_offer()
 
 func leave():
-	.leave()
+	super.leave()
 
 func spawn_player():
 	pass

@@ -3,7 +3,7 @@ extends Node2D
 var toDrag = []
 var dragged = null
 
-export var connected = []
+@export var connected = []
 var connectedStates = []
 var totalValid = 0
  

@@ -9,5 +9,5 @@ func imDone():
 	count -= 1
 	if count == 0:
 		$Timer.start()
-		yield($Timer, "timeout")
+		await $Timer.timeout
 		TaskWithGUI.TaskWithGUICompleteTask(self)

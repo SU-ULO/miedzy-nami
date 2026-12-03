@@ -29,7 +29,9 @@ func _ready():
 	$Main/Username.text = usersettings["username"]
 	$Options.toggle_borderless()
 	# match physics process with refresh rate to avoid jitter while walking
-	Engine.iterations_per_second = int(OS.get_screen_refresh_rate())
+	var refresh = int(DisplayServer.screen_get_refresh_rate())
+	if refresh > 0:
+		Engine.physics_ticks_per_second = refresh
 
 func close_everything():
 	for n in get_children():
@@ -77,17 +79,17 @@ func open_credits():
 	$Credits.visible = true
 	$background.visible=true
 
-func request_start_server():
+func _on_start_server_requested():
 	open_joining()
 	emit_signal("request_start_server", serversettings)
 
-func request_join_server(key: String):
+func _on_request_join_server_requested(key: String):
 	$'Joining'.joining_key=""
 	open_joining()
 	$'Joining'.joining_key=key
 	emit_signal("request_join_server", key)
 
-func request_refresh_servers():
+func _on_request_refresh_servers_requested():
 	emit_signal("request_refresh_servers")
 
 func update_servers(list: Array):
@@ -97,7 +99,7 @@ func update_servers(list: Array):
 func end():
 	open_main()
 
-func request_end():
+func _on_request_end_requested():
 	emit_signal("request_end")
 
 func _on_OptionsButton_pressed():

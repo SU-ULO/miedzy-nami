@@ -10,7 +10,7 @@ func _ready():
 
 func Interact(body):
 	player = body
-	gui = load("res://gui/electrical.tscn").instance()
+	gui = load("res://gui/electrical.tscn").instantiate()
 	gui.switches = body.electrical_switches
 	gui.good = body.electrical_good
 	body.get_node("GUI").add_to_canvas(gui)
@@ -30,6 +30,6 @@ func check_off(type):
 			self.remove_from_group("interactable")
 		
 		$Timer.start()
-		yield($Timer, "timeout")
+		await $Timer.timeout
 		if player != null:
 			player.ui_canceled()

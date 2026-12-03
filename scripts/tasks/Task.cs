@@ -4,7 +4,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using System.IO;
 
-public abstract class Task : Godot.Node2D
+public partial class Task : Godot.Node2D
 {
     public static bool anyDirty = false;
     
@@ -225,8 +225,9 @@ public abstract class Task : Godot.Node2D
         set 
         {
             Godot.GD.Print("Setting task "+taskID+" state to "+value+" out of "+maxState);
+            int delta = value - _state;
             _state = value;
-            TaskOnProgress(value - _state);
+            TaskOnProgress(delta);
             if(value >= maxState)
             {
                 if (this.local)
@@ -268,7 +269,7 @@ public abstract class Task : Godot.Node2D
         }
     }
     
-    public class TaskCategory
+    public partial class TaskCategory
     {
         // You can (un)define categories here
         // The number of tasks of given category per player is specified in perPlayer and can be changed
@@ -302,7 +303,7 @@ public abstract class Task : Godot.Node2D
     public virtual void TaskOnProgress(int progress){}
     public virtual void TaskOnCompleted(){}
     
-    public virtual string ToString()
+    public override string ToString()
     {
         return this.GetType().Name + " ["+state+"/"+maxState+"]";
     }

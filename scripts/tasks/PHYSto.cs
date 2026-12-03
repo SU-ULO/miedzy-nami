@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class PHYSto : TaskWithGUI
+public partial class PHYSto : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

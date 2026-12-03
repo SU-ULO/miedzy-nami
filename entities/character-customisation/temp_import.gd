@@ -1,4 +1,4 @@
-tool
+@tool
 extends EditorScript
 
 func _run():
@@ -13,8 +13,8 @@ func _run():
 
 func dir_contents(path):
 	var filenames = []
-	var dir = Directory.new()
-	if dir.open(path) == OK:
+	var dir = DirAccess.open(path)
+	if dir != null:
 		dir.list_dir_begin()
 		var file_name = dir.get_next()
 		while file_name != "":

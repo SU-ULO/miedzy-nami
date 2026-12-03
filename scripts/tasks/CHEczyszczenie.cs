@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class CHEczyszczenie : TaskWithGUI
+public partial class CHEczyszczenie : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

@@ -17,15 +17,15 @@ func update_servers(list: Array):
 		if !(s.key is String):
 			clean_list()
 			return
-		var bbb = load("res://gui/podsceny/MenuButton.tscn").instance()
+		var bbb = load("res://gui/podsceny/MenuButton.tscn").instantiate()
 		var b = bbb.get_node("TextureButton")
-		b.connect("mouse_entered", self, "hover_enter", [b])
-		b.connect("mouse_exited", self, "hover_exit", [b])
+		b.connect("mouse_entered", Callable(self, "hover_enter").bind(b))
+		b.connect("mouse_exited", Callable(self, "hover_exit").bind(b))
 		var l = b.get_node("Label")
 		b.get_node("code").text = s.key
 		b.name = s.key
-		l.text = s.name+' '+String(s.players)+'/10 '+("gra trwa" if s.gameinprogress else "")
-		b.connect("pressed", get_parent(), 'request_join_server', [s.key])
+		l.text = s.name+' '+str(s.players)+'/10 '+("gra trwa" if s.gameinprogress else "")
+		b.connect("pressed", Callable(get_parent(), '_on_request_join_server_requested').bind(s.key))
 		if(s.has('verified') and s['verified']):
 			pass #stuff to do with verified servers
 			serverlist_veryfied.add_child(bbb)
@@ -33,13 +33,13 @@ func update_servers(list: Array):
 			serverlist_rest.add_child(bbb)
 
 func _on_Refresh_pressed():
-	get_parent().request_refresh_servers()
+	get_parent()._on_request_refresh_servers_requested()
 
 func _on_Exit_pressed():
-	get_parent().request_end()
+	get_parent()._on_request_end_requested()
 
 func _on_TextureButton_pressed():
-	get_parent().request_join_server($JoinedKey/JoinedKeyField.text.to_upper())
+	get_parent()._on_request_join_server_requested($JoinedKey/JoinedKeyField.text.to_upper())
 
 func _on_Button_pressed(): #super invisible button for mobile fix
 	$JoinedKey/JoinedKeyField.grab_focus()

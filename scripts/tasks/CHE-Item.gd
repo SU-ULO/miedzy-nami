@@ -9,11 +9,11 @@ var main
 
 func _ready():
 	# warning-ignore:return_value_discarded
-	connect("area_entered", self, "isInBox")
+	connect("area_entered", Callable(self, "isInBox"))
 	# warning-ignore:return_value_discarded
-	connect("area_exited", self, "notInBox")
+	connect("area_exited", Callable(self, "notInBox"))
 	# warning-ignore:return_value_discarded
-	connect("input_event", self, "inputEvent")
+	connect("input_event", Callable(self, "inputEvent"))
 	get_parent().z_index = -1
 	main = get_owner()
 

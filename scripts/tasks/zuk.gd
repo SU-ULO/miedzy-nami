@@ -1,4 +1,4 @@
-extends AnimatedSprite
+extends AnimatedSprite2D
 
 var velocity = Vector2(600, 600)
 var rng = RandomNumberGenerator.new()
@@ -11,9 +11,9 @@ func _physics_process(delta):
 	velocity = velocity.rotated(xxx)
 	position += velocity * delta
 	rotation = velocity.angle() + 90
-	if get_parent().get_node("Position2D").position.x > position.x:
+	if get_parent().get_node("Marker2D").position.x > position.x:
 		velocity.x = abs(velocity.x)
-	if get_parent().get_node("Position2D").position.y > position.y:
+	if get_parent().get_node("Marker2D").position.y > position.y:
 		velocity.y = abs(velocity.y)
 	if get_parent().get_node("Position2D2").position.x < position.x:
 		velocity.x = -abs(velocity.x)

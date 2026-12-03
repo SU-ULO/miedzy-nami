@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=2]
 
-[ext_resource path="res://textures/dekoracje/sto.png" type="Texture" id=1]
+[ext_resource path="res://textures/dekoracje/sto.png" type="Texture2D" id=1]
 
 [node name="stolik" type="Node2D"]
 
@@ -12,9 +12,9 @@ collision_mask = 5
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
 position = Vector2( -28.2292, -287.938 )
-polygon = PoolVector2Array( -869.066, 724.122, -872.231, 87.9488, -593.707, -260.206, 511.2, -263.302, 521.26, 330.222, 340.184, 749.378 )
+polygon = PackedVector2Array( -869.066, 724.122, -872.231, 87.9488, -593.707, -260.206, 511.2, -263.302, 521.26, 330.222, 340.184, 749.378 )
 
-[node name="Sprite" type="Sprite" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2( 786.477, 498.313 )
 scale = Vector2( 2.127, 2.127 )
 texture = ExtResource( 1 )

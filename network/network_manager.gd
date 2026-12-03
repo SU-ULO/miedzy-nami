@@ -101,16 +101,16 @@ func create_world(config):
 	currentconfig=config
 	server_key = config.key
 	cleanup_tasks()
-	world = preloadedmap.instance()
+	world = preloadedmap.instantiate()
 	add_child(world)
 # warning-ignore:return_value_discarded
-	connect("sabotage", world.get_node("Mapa/YSort/telewizorek"), "check_on")
+	connect("sabotage", Callable(world.get_node("Mapa/Node2D/telewizorek"), "check_on"))
 # warning-ignore:return_value_discarded
-	connect("sabotage_end", world.get_node("Mapa/YSort/telewizorek"), "check_off")
+	connect("sabotage_end", Callable(world.get_node("Mapa/Node2D/telewizorek"), "check_off"))
 # warning-ignore:return_value_discarded
-	connect("sabotage", world.get_node("Mapa/YSort/electrical"), "check_on")
+	connect("sabotage", Callable(world.get_node("Mapa/Node2D/electrical"), "check_on"))
 # warning-ignore:return_value_discarded
-	connect("sabotage_end", world.get_node("Mapa/YSort/electrical"), "check_off")
+	connect("sabotage_end", Callable(world.get_node("Mapa/Node2D/electrical"), "check_off"))
 
 func recreate_world():
 	taken_colors=0
@@ -156,7 +156,7 @@ func start_meeting(_caller: int, _dead: int):
 	if gamesettings["taskbar-updates"] == 1:
 		own_player.get_node("GUI/PlayerCanvas/playerGUI").refresh_task_bar()
 	own_player.position = get_spawn_position(own_id)
-	var gui = load("res://gui/meeting/meetingGUI.tscn").instance()
+	var gui = load("res://gui/meeting/meetingGUI.tscn").instantiate()
 	gui.show_imps = gamesettings["comfirm-ejects"]
 	var playerbox = load("res://gui/meeting/PlayerMeetingBox.tscn")
 	meeting_gui = gui
@@ -167,36 +167,36 @@ func start_meeting(_caller: int, _dead: int):
 		if player_characters[player].is_in_group("rip"):
 			rips.push_back(player) # if dead then handle later
 		else:
-			var box = playerbox.instance() # create instance of a box with the player name in the meeting gui
+			var box = playerbox.instantiate() # create instance of a box with the player name in the meeting gui
 			
 			# set box atributes
-			box.connect("chosen", self, "set_chosen")
+			box.connect("chosen", Callable(self, "set_chosen"))
 			box.id = player
 			box.color = Color(colors[player_characters[player].color])
 			box.get_node("Button/L").text = player_characters[player].username
 			
 			if player_characters[player].is_in_group("impostors") and own_player.is_in_group("impostors"):
-				box.get_node("Button/L").set("custom_colors/font_color", Color("#DE2323"))
+				box.get_node("Button/L").set("theme_override_colors/font_color", Color("#DE2323"))
 			
 			# put it in the right place
-			gui.get_node("BG/H/V" + String(iter%2 + 1)).add_child(box)
+			gui.get_node("BG/H/V" + str(iter%2 + 1)).add_child(box)
 			
 			iter += 1
 	
 	for rip in rips: # now same for rips because we want them last on the list
-		var box = playerbox.instance()
+		var box = playerbox.instantiate()
 
-		box.connect("chosen", self, "set_chosen")
+		box.connect("chosen", Callable(self, "set_chosen"))
 		box.id = rip
 		box.color =  Color(colors[player_characters[rip].color])
 		box.get_node("Button/L").text = player_characters[rip].username
 		
 		if player_characters[rip].is_in_group("impostors") and own_player.is_in_group("impostors"):
-			box.get_node("Button/L").set("custom_colors/font_color", Color("#DE2323"))
+			box.get_node("Button/L").set("theme_override_colors/font_color", Color("#DE2323"))
 		
-		gui.get_node("BG/H/V" + String(iter%2 + 1)).add_child(box)
+		gui.get_node("BG/H/V" + str(iter%2 + 1)).add_child(box)
 		# also different color cause they are dead
-		box.get_node("Button").get_stylebox("disabled", "").bg_color = Color("#5C93CD")
+		box.get_node("Button").get_theme_stylebox("disabled", "").bg_color = Color("#5C93CD")
 		iter += 1
 	
 	# now we disable all buttons because no one can vote in discussion time
@@ -205,8 +205,8 @@ func start_meeting(_caller: int, _dead: int):
 	var skip = gui.get_node("BG/S")
 	
 	# connect "click" signal to skip button and signal to change meeting state to voting time
-	skip.connect("chosen", self, "set_chosen")
-	gui.connect("meeting_state_changed", self, "set_meeting_state")
+	skip.connect("chosen", Callable(self, "set_chosen"))
+	gui.connect("meeting_state_changed", Callable(self, "set_meeting_state"))
 	
 	# show gui on screen
 	own_player.get_node("GUI").add_to_canvas(gui, false)
@@ -289,7 +289,7 @@ func end_meeting():
 	own_player.get_node("GUI/CloseButton/ChatPanel").show(false)
 	own_player.get_node("GUI/CloseButton/ChatPanel/bg").visible = false
 	
-	world.get_node("Mapa/YSort/meeting-table/Timer").start(gamesettings["emergency-cooldown"])
+	world.get_node("Mapa/Node2D/meeting-table/Timer").start(gamesettings["emergency-cooldown"])
 	own_player.disabled_movement = false # enable player movement
 	current_votes.clear() # clear votes
 	if own_player.is_in_group("impostors"): # set cooldown for impostors
@@ -346,7 +346,7 @@ func recalculate_pos():
 		if !player_characters[player].is_in_group("rip"):
 			alive += 1
 	
-	var spawn = world.get_node("Mapa/YSort/meeting-table/spawnpositions")
+	var spawn = world.get_node("Mapa/Node2D/meeting-table/spawnpositions")
 	var angle = 2*PI/alive
 	var a = 0
 	var pos = spawn.position
@@ -375,7 +375,7 @@ func kill(dead: int, pos: Vector2, spawnbody: bool=true, killer: int = -1):
 					own_player.collision_layer = 0
 					own_player.collision_mask = 0b10000000000000000000
 					own_player.sight_range = 200000000
-					own_player.get_node("Light").shadow_enabled = false
+					own_player.get_node("Light3D").shadow_enabled = false
 				elif c.dead:
 					c.modulate = Color(1, 1, 1, 0.2)
 
@@ -384,7 +384,7 @@ func get_spawn_position(id: int) -> Vector2:
 		if gamestate==LOBBY:
 			return world.get_node("lobby-position").global_position
 		else:
-			return world.get_node("Mapa/YSort/meeting-table/spawnpositions/%s" % id).global_position
+			return world.get_node("Mapa/Node2D/meeting-table/spawnpositions/%s" % id).global_position
 	return Vector2(0, 0)
 
 func game_start(params, taskstuff):
@@ -398,11 +398,11 @@ func game_start(params, taskstuff):
 	for i in world.get_tree().get_nodes_in_group("tasks"):
 		if i.material != null:
 			if i.material is ShaderMaterial:
-				i.material.set_shader_param("aura_width", 0)
+				i.material.set_shader_parameter("aura_width", 0)
 	if world.get_node("Mapa/vent1").material != null:
 			if world.get_node("Mapa/vent1").material is ShaderMaterial:
-				world.get_node("Mapa/vent1").material.set_shader_param("aura_width", 0)
-	world.get_node("Mapa/YSort/meeting-table/Timer").start(gamesettings["emergency-cooldown"])
+				world.get_node("Mapa/vent1").material.set_shader_parameter("aura_width", 0)
+	world.get_node("Mapa/Node2D/meeting-table/Timer").start(gamesettings["emergency-cooldown"])
 	own_player.get_node("KillCooldown").wait_time = gamesettings["kill-cooldown"]
 	own_player.get_node("SabotageCooldown").start(own_player.sabotageCooldown/3)
 	recalculate_pos()
@@ -489,7 +489,7 @@ func set_invisible(id, val: bool):
 
 var endscreen = null
 func end_game(crew_win: bool):
-	var end_screen = load("res://gui/meeting/verdict.tscn").instance()
+	var end_screen = load("res://gui/meeting/verdict.tscn").instantiate()
 	
 	if crew_win:
 		end_screen.get_node("Control/message").text = "Uczniowe wygrali!"

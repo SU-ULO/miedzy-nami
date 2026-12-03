@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class MATtablica : TaskWithGUI
+public partial class MATtablica : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

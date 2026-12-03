@@ -1,14 +1,14 @@
 using Godot;
 using System;
 
-public class ChatPanel : Control
+public partial class ChatPanel : Control
 {
     private bool originalMovement = true;
     
     public override void _Ready()
     {
         Node network = (Node)GetTree().GetRoot().GetNode("Start").Get("network");
-        network.Connect("gui_sync", this, "HandleGUISync");
+        network.Connect("gui_sync", new Callable(this, "HandleGUISync"));
     }
     
     private void SetMovement(bool m)
@@ -30,7 +30,7 @@ public class ChatPanel : Control
         if(state)
         {
             GetNode("ChatContainer/Input").Call("grab_focus");
-            GetNode("ChatContainer/Input").Set("readonly", !state);
+            GetNode("ChatContainer/Input").Set("editable", state);
             originalMovement = GetMovement();
             SetMovement(false);
         }
@@ -43,7 +43,7 @@ public class ChatPanel : Control
         GUI.Call("set_visibility", "PC", "CommunicationButtons/chat/new", 0);
     }
     
-    void HandleGUISync(string guiName, Godot.Collections.Dictionary<string, object> data)
+    void HandleGUISync(string guiName, Godot.Collections.Dictionary<string, Variant> data)
     {
         Node network = (Node)GetTree().GetRoot().GetNode("Start").Get("network");
         Node2D player = ((Node2D)network.Get("own_player"));
@@ -82,7 +82,7 @@ public class ChatPanel : Control
         if(input.Text != "")
         {
             network.Call(
-                "request_gui_sync", "chat", new Godot.Collections.Dictionary<string, object>()
+                "request_gui_sync", "chat", new Godot.Collections.Dictionary<string, Variant>()
                 {
                     ["append"]="\n["+(string)((Node2D)network.Get("own_player")).Get("username")+"]: "+input.Text,
                     ["dead"]=(bool)((Node2D)network.Get("own_player")).Get("dead")
@@ -101,7 +101,7 @@ public class ChatPanel : Control
         if (e is InputEventKey)
         {
             InputEventKey key = (InputEventKey) e;
-            if (key.Pressed && key.Scancode == (int)KeyList.Enter)
+            if (key.Pressed && key.Keycode == Key.Enter)
             {
                 OnSendPressed();
                 input.Text = "";

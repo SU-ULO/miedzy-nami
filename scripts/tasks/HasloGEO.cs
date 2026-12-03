@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class HasloGEO : TaskWithGUI
+public partial class HasloGEO : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

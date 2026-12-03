@@ -1,4 +1,6 @@
 
+.godot/
+
 # Godot-specific ignores
 .import/
 export.cfg
@@ -13,7 +15,5 @@ mono_crash*
 *.exe
 *.64
 *x86_64
-*.sln
-*.csproj
 
 .vs

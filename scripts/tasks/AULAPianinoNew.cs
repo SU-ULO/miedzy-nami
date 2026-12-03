@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public class AULAPianinoNew : Control
+public partial class AULAPianinoNew : Control
 {
     public List<Control> PianoParts = new List<Control>();
     public Dictionary<string, Control> KeyControlMapping = new Dictionary<string, Control>();
@@ -20,12 +20,12 @@ public class AULAPianinoNew : Control
 
     public Vector2 DisplaySize 
     {
-        get { return this.RectSize; }
+        get { return this.Size; }
     }
     
     private float NoteLength
     {
-        get { return DisplaySize.y / 2.0f; }
+        get { return DisplaySize.Y / 2.0f; }
     }
     
     private float NotesPerSecondsLength
@@ -52,21 +52,21 @@ public class AULAPianinoNew : Control
             foreach (Control key in c.GetNode("Keys").GetChildren())
             {
                 KeyControlMapping.Add(c.Name + "" + key.Name, key);
-                key.Connect("pressed", this, "ButtonPressed", new Godot.Collections.Array(){c.Name + "" + key.Name});
+                key.Connect("pressed", Callable.From(() => ButtonPressed(c.Name + "" + key.Name)));
             }
         }
         
         this.Retry();
     }
     
-    public override void _PhysicsProcess(float timeDelta)
+    public override void _PhysicsProcess(double timeDelta)
     {
         if (NotesPanel == null)
             return;
         
-        NotesPanel.RectPosition = new Vector2(
-            NotesPanel.RectPosition.x, 
-            NotesPanel.RectPosition.y + NotesPerSecondsLength * timeDelta
+        NotesPanel.Position = new Vector2(
+            NotesPanel.Position.X, 
+            NotesPanel.Position.Y + NotesPerSecondsLength * (float)timeDelta
         );
     }
     
@@ -105,7 +105,7 @@ public class AULAPianinoNew : Control
                     Rect2 globalRect = pianoNote.GetGlobalRect();
                     
                     /* a matching tile is found  */
-                    if (globalRect.Position.y + globalRect.Size.y > this.GetNode<Panel>("Panel").GetGlobalRect().Position.y)
+                    if (globalRect.Position.Y + globalRect.Size.Y > this.GetNode<Panel>("Panel").GetGlobalRect().Position.Y)
                     {
                         PlayKeyAnimation(c, "good", 5);
                         pianoNote.note.Play(GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream, this);
@@ -158,7 +158,7 @@ public class AULAPianinoNew : Control
             
             AudioStreamPlayer player = new AudioStreamPlayer();
             parent.AddChild(player);
-            player.Connect("finished", parent, "KillAudioStreamPlayer", new Godot.Collections.Array(){player});
+            player.Connect("finished", Callable.From(() => ((AULAPianinoNew)parent).KillAudioStreamPlayer(player)));
             
             player.Stream = stream;
             player.PitchScale = (float)Math.Pow(2.0f, (octave * 12.0f + (float)noteIndex) / 12.0f);
@@ -190,7 +190,7 @@ public class AULAPianinoNew : Control
         return result;
     }
 
-    class PianoNote : Panel
+    partial class PianoNote : Panel
     {
         public delegate void OnFailure(int part, string keyName);
         public OnFailure onFailureHandler;
@@ -207,11 +207,11 @@ public class AULAPianinoNew : Control
         
         internal PianoNote(){}
     
-        public override void _PhysicsProcess(float delta)
+        public override void _PhysicsProcess(double delta)
         {
             Rect2 globalRect = this.GetGlobalRect();
             
-            if (globalRect.Position.y > piano.DisplaySize.y - piano.GetNode<Panel>("Panel").GetGlobalRect().Size.y)
+            if (globalRect.Position.Y > piano.DisplaySize.Y - piano.GetNode<Panel>("Panel").GetGlobalRect().Size.Y)
             {
                 onFailureHandler(note.PianoPart, note.KeyName);
                 this.QueueFree();
@@ -219,18 +219,18 @@ public class AULAPianinoNew : Control
         }
     }
     
-    class EndPianoNote : PianoNote
+    partial class EndPianoNote : PianoNote
     {        
         public EndPianoNote(AULAPianinoNew piano)
         {
             this.piano = piano;
         }
         
-        public override void _PhysicsProcess(float delta)
+        public override void _PhysicsProcess(double delta)
         {
             Rect2 globalRect = this.GetGlobalRect();
             
-            if (globalRect.Position.y > piano.DisplaySize.y * 0.5f - piano.GetNode<Panel>("Panel").GetGlobalRect().Size.y)
+            if (globalRect.Position.Y > piano.DisplaySize.Y * 0.5f - piano.GetNode<Panel>("Panel").GetGlobalRect().Size.Y)
             {
                 onFailureHandler(0, "end");
                 this.QueueFree();
@@ -307,7 +307,7 @@ public class AULAPianinoNew : Control
         animation.ClearQueue();
         
         /* play the selected animation */
-        animation.PlaybackSpeed = speed;
+        animation.SpeedScale = speed;
         animation.Play(animationName);
         
     }
@@ -332,9 +332,9 @@ public class AULAPianinoNew : Control
         float notesSize = NoteLength * layers.Count;
         
         NotesPanel = new Panel();
-        NotesPanel.RectSize = new Vector2(DisplaySize.x, notesSize);
-        NotesPanel.RectPosition = new Vector2(0, -notesSize);
-        NotesPanel.AddStyleboxOverride("panel", backgroundSbf);
+        NotesPanel.Size = new Vector2(DisplaySize.X, notesSize);
+        NotesPanel.Position = new Vector2(0, -notesSize);
+        NotesPanel.AddThemeStyleboxOverride("panel", backgroundSbf);
         NotesPanel.MouseFilter = Control.MouseFilterEnum.Ignore;
         
         int currentLayer = 0;
@@ -348,13 +348,13 @@ public class AULAPianinoNew : Control
                 Vector2[] rectData = GetKeyRectGuidlineFromNote(note);
                 
                 PianoNote notePanel = new PianoNote(note, this);
-                notePanel.RectSize = new Vector2(rectData[0].x, NoteLength * note.Length);
-                notePanel.RectPosition = new Vector2(rectData[1].x, currentYPosition);
+                notePanel.Size = new Vector2(rectData[0].X, NoteLength * note.Length);
+                notePanel.Position = new Vector2(rectData[1].X, currentYPosition);
                 notePanel.onFailureHandler = this.OnKeyFailure;
                 notePanel.MouseFilter = Control.MouseFilterEnum.Ignore;
                 notePanel.Name = note.PianoPart + note.KeyName;
                 
-                notePanel.AddStyleboxOverride("panel", noteSbf);
+                notePanel.AddThemeStyleboxOverride("panel", noteSbf);
                 
                 NotesPanel.AddChild(notePanel);
             }
@@ -363,12 +363,12 @@ public class AULAPianinoNew : Control
         }
 
         EndPianoNote endNote = new EndPianoNote(this);
-        endNote.RectSize = new Vector2(0, NoteLength);
-        endNote.RectPosition = new Vector2(0, -NoteLength);
+        endNote.Size = new Vector2(0, NoteLength);
+        endNote.Position = new Vector2(0, -NoteLength);
         endNote.onFailureHandler = this.WinHandler;
         endNote.MouseFilter = Control.MouseFilterEnum.Ignore;
         endNote.Name = "end";
-        endNote.AddStyleboxOverride("panel", endNoteSbf);
+        endNote.AddThemeStyleboxOverride("panel", endNoteSbf);
         NotesPanel.AddChild(endNote);
         
         background.AddChild(NotesPanel);

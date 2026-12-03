@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class JEZzwierzaki : TaskWithGUI
+public partial class JEZzwierzaki : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

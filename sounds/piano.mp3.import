@@ -2,14 +2,18 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-path="res://.import/piano.mp3-24def741c73b314fc41d89b2a609e559.mp3str"
+uid="uid://ci5kaae37bv0o"
+path="res://.godot/imported/piano.mp3-24def741c73b314fc41d89b2a609e559.mp3str"
 
 [deps]
 
 source_file="res://sounds/piano.mp3"
-dest_files=[ "res://.import/piano.mp3-24def741c73b314fc41d89b2a609e559.mp3str" ]
+dest_files=["res://.godot/imported/piano.mp3-24def741c73b314fc41d89b2a609e559.mp3str"]
 
 [params]
 
 loop=false
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

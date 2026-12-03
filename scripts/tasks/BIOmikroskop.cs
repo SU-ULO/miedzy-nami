@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class BIOmikroskop : TaskWithGUI
+public partial class BIOmikroskop : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

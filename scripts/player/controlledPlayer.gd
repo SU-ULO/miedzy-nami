@@ -9,11 +9,11 @@ var disabled_movement:bool = false
 var chat_focused:bool = false
 var joystickUsed = false
 var currentSabotage = 0
-export var killCooldown = 20
-export var sabotageCooldown = 40
-export var death_time = 60
-onready var mask_width = $Light.get_texture().get_width()
-onready var sight_range :float = default_sight_range
+@export var killCooldown = 20
+@export var sabotageCooldown = 40
+@export var death_time = 60
+@onready var mask_width = $Light3D.get_texture().get_width()
+@onready var sight_range :float = default_sight_range
 var sabotagearrow = null
 var sabotagepoint = null
 var sight_range_scale = 1
@@ -21,8 +21,8 @@ var meetings_left
 var network
 var bar_last = 0;
 
-export var default_camera_zoom = 2
-export var zoomed_camera_zoom = 0.5
+@export var default_camera_zoom = 0.5
+@export var zoomed_camera_zoom = 2
 var zoomed = false
 
 var electrical_switches = [0,0,0,0,0]
@@ -59,9 +59,9 @@ func handle_sabotage(type):
 		if type == 1:
 			if !is_in_group("impostors"):
 				sight_range = default_sight_range * sight_range_scale / 2
-			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/YSort/electrical")) && !is_in_group("rip"):
-				_on_interaction_area_enter(network.world.get_node("Mapa/YSort/electrical"))
-			sabotagepoint = network.world.get_node("Mapa/YSort/electrical")
+			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/Node2D/electrical")) && !is_in_group("rip"):
+				_on_interaction_area_enter(network.world.get_node("Mapa/Node2D/electrical"))
+			sabotagepoint = network.world.get_node("Mapa/Node2D/electrical")
 			sabotagearrow.visible = true
 		if type == 2:
 			network.world.get_node("Mapa/door").close_door()
@@ -70,22 +70,22 @@ func handle_sabotage(type):
 			network.world.get_node("Mapa/map-top-sprites/dynamic").z_index = 0
 		if type == 3:
 			network.comms_disabled = true
-			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/YSort/telewizorek")) && !is_in_group("rip"):
-				_on_interaction_area_enter(network.world.get_node("Mapa/YSort/telewizorek"))
-			sabotagepoint = network.world.get_node("Mapa/YSort/telewizorek")
+			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/Node2D/telewizorek")) && !is_in_group("rip"):
+				_on_interaction_area_enter(network.world.get_node("Mapa/Node2D/telewizorek"))
+			sabotagepoint = network.world.get_node("Mapa/Node2D/telewizorek")
 			sabotagearrow.visible = true
 			bar_last = get_node("GUI/PlayerCanvas/playerGUI/ProgressBar").value
 			get_node("GUI/PlayerCanvas/playerGUI/ProgressBar").value = 0
 		if type == 4:
 			$DeathTimer.start(death_time)
-			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/YSort/biorko-nauczyciela6")) && !is_in_group("rip"):
-				_on_interaction_area_enter(network.world.get_node("Mapa/YSort/biorko-nauczyciela6"))
-			sabotagepoint = network.world.get_node("Mapa/YSort/biorko-nauczyciela6")
+			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/Node2D/biorko-nauczyciela6")) && !is_in_group("rip"):
+				_on_interaction_area_enter(network.world.get_node("Mapa/Node2D/biorko-nauczyciela6"))
+			sabotagepoint = network.world.get_node("Mapa/Node2D/biorko-nauczyciela6")
 			sabotagearrow.visible = true
 		
 		emit_signal("sabotage_event", currentSabotage)
 		if sabotagepoint != null and sabotagepoint.material is ShaderMaterial:
-				sabotagepoint.material.set_shader_param("aura_width", 9)
+				sabotagepoint.material.set_shader_parameter("aura_width", 9)
 
 func handle_end_sabotage(type):
 	if not currentSabotage == 0:
@@ -98,8 +98,8 @@ func handle_end_sabotage(type):
 		if type == 1:
 			if !is_in_group("impostors"):
 				sight_range = default_sight_range * sight_range_scale
-			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/YSort/electrical")):
-				on_interaction_area_exit(network.world.get_node("Mapa/YSort/electrical"))
+			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/Node2D/electrical")):
+				on_interaction_area_exit(network.world.get_node("Mapa/Node2D/electrical"))
 		if type == 2:
 			network.world.get_node("Mapa/door").open_door()
 			network.world.get_node("Mapa/door2").open_door()
@@ -107,33 +107,35 @@ func handle_end_sabotage(type):
 			network.world.get_node("Mapa/map-top-sprites/dynamic").z_index = 100
 		if type == 3:
 			network.comms_disabled = false
-			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/YSort/telewizorek")):
-				on_interaction_area_exit(network.world.get_node("Mapa/YSort/telewizorek"))
+			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/Node2D/telewizorek")):
+				on_interaction_area_exit(network.world.get_node("Mapa/Node2D/telewizorek"))
 			if network.gamesettings["taskbar-updates"] == 1:
 				get_node("GUI/PlayerCanvas/playerGUI/ProgressBar").value = bar_last
 			if network.gamesettings["taskbar-updates"] == 2:
 				get_node("GUI/PlayerCanvas/playerGUI").refresh_task_bar()
 		if type == 4:
 			$DeathTimer.stop()
-			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/YSort/biorko-nauczyciela6")):
-				on_interaction_area_exit(network.world.get_node("Mapa/YSort/biorko-nauczyciela6"))
+			if $InteractionArea.overlaps_body(network.world.get_node("Mapa/Node2D/biorko-nauczyciela6")):
+				on_interaction_area_exit(network.world.get_node("Mapa/Node2D/biorko-nauczyciela6"))
 		
 		emit_signal("sabotage_event", 0)
 		if sabotagepoint != null and sabotagepoint.material is ShaderMaterial:
-			sabotagepoint.material.set_shader_param("aura_width", 0)
+			sabotagepoint.material.set_shader_parameter("aura_width", 0)
 		sabotagepoint = null
 		sabotagearrow.visible = false
 		
 
 func _ready():
+	super._ready()
+	$Camera3D.make_current()
 	$SightArea/AreaShape.shape.set_radius(default_sight_range)
-	$Light.set_texture_scale(default_sight_range/mask_width*2)
+	$Light3D.set_texture_scale(default_sight_range/mask_width*2)
 	$GUI/PlayerCanvas/playerGUI.updateTaskList()
 	$KillCooldown.wait_time = killCooldown
 	network = Globals.start.network
-	network.connect("sabotage", self, "handle_sabotage")
-	network.connect("sabotage_end", self, "handle_end_sabotage")
-	network.connect("gui_sync", self, "handle_gui_sync")
+	network.connect("sabotage", Callable(self, "handle_sabotage"))
+	network.connect("sabotage_end", Callable(self, "handle_end_sabotage"))
+	network.connect("gui_sync", Callable(self, "handle_gui_sync"))
 	meetings_left = network.gamesettings["meeting-count"]
 	var ls = Globals.read_file("user://ls.settings")
 	var looktoset = currLook.get_look()
@@ -146,9 +148,9 @@ func _ready():
 	sabotagearrow = get_node("arrow")
 	
 	# dirty fix for reused arrow
-	sabotagearrow.get_child(0).disconnect("button_down", sabotagearrow, "_on_arrow_button_down")
-	sabotagearrow.get_child(0).disconnect("mouse_entered", sabotagearrow,  "_on_arrow_mouse_entered")
-	sabotagearrow.get_child(0).disconnect("mouse_exited", sabotagearrow, "_on_arrow_mouse_exited")
+	sabotagearrow.get_child(0).disconnect("button_down", Callable(sabotagearrow, "_on_arrow_button_down"))
+	sabotagearrow.get_child(0).disconnect("mouse_entered", Callable(sabotagearrow, "_on_arrow_mouse_entered"))
+	sabotagearrow.get_child(0).disconnect("mouse_exited", Callable(sabotagearrow, "_on_arrow_mouse_exited"))
 
 func get_input():
 	moveX = 0; moveY = 0
@@ -192,13 +194,13 @@ func get_input():
 		if Input.is_action_just_pressed("zoom"):
 			if zoomed:
 				zoomed = false
-				$Camera.position = Vector2(0, 0)
-				$Camera.zoom = Vector2(default_camera_zoom, default_camera_zoom)
+				$Camera3D.position = Vector2(0, 0)
+				$Camera3D.zoom = Vector2(default_camera_zoom, default_camera_zoom)
 			else:
 				zoomed = true
-				$Camera.position = $sprites/face.position * $sprites.scale
-				print($Camera.position)
-				$Camera.zoom = Vector2(zoomed_camera_zoom, zoomed_camera_zoom)
+				$Camera3D.position = $sprites/face.position * $sprites.scale
+				print($Camera3D.position)
+				$Camera3D.zoom = Vector2(zoomed_camera_zoom, zoomed_camera_zoom)
 	
 	if Input.is_action_just_pressed("chat_send"): 
 		if chat_focused:
@@ -242,6 +244,7 @@ func update_arrows():
 func _process(delta):
 	scale_sight_range(delta)
 	get_input()
+	set_player_velocity()
 	check_line_of_sight()
 	check_interaction()
 	update_arrows()
@@ -249,31 +252,32 @@ func _process(delta):
 func scale_sight_range(delta):
 	var area = $SightArea/AreaShape.shape
 	var radius :float = area.get_radius()
-	var lightscale : float = $Light.get_texture_scale()
+	var lightscale : float = $Light3D.get_texture_scale()
 	var speed : float = default_scaling_speed
 	
 	if radius > sight_range:
 		area.set_radius(radius - 0.5*speed*delta)
-		$Light.set_texture_scale(lightscale - speed/mask_width*delta)
+		$Light3D.set_texture_scale(lightscale - speed/mask_width*delta)
 		radius = area.get_radius()
 		if radius < sight_range:
 			area.set_radius(sight_range)
-			$Light.set_texture_scale(sight_range/mask_width*2)
+			$Light3D.set_texture_scale(sight_range/mask_width*2)
 			
 	else: if radius < sight_range:
 		area.set_radius(radius + 0.5*speed*delta)
-		$Light.set_texture_scale(lightscale + speed/mask_width*delta)
+		$Light3D.set_texture_scale(lightscale + speed/mask_width*delta)
 		radius = area.get_radius()
 		if radius > sight_range:
 			area.set_radius(sight_range)
-			$Light.set_texture_scale(sight_range/mask_width*2)
+			$Light3D.set_texture_scale(sight_range/mask_width*2)
 
 func check_line_of_sight():
 	for item in in_sight_range:
 		var space_state = get_world_2d().direct_space_state
-		var sight_check = space_state.intersect_ray(self.position, item.position, [self, item], 1)
+		var query = PhysicsRayQueryParameters2D.create(self.position, item.position, 1, [self, item])
+		var sight_check = space_state.intersect_ray(query)
 			
-		if !sight_check.empty():
+		if !sight_check.is_empty():
 			if debug_mode: debug_pos_collided.append(sight_check.position)
 			if in_sight.has(item):
 				in_sight.erase(item);
@@ -337,10 +341,10 @@ func showMyTasks():
 			localTaskList.erase(i)
 			if i.material != null:
 				if i.material is ShaderMaterial:
-					i.material.set_shader_param("aura_width", 0)
+					i.material.set_shader_parameter("aura_width", 0)
 		elif i.material != null:
 			if i.material is ShaderMaterial:
-				i.material.set_shader_param("aura_width", 18)
+				i.material.set_shader_parameter("aura_width", 18)
 # interactions
 
 func ui_kill():
@@ -407,11 +411,11 @@ func ui_selected():
 			currentInteraction = currentBestItem
 
 func become_impostor():
-	.become_impostor()
+	super.become_impostor()
 	$GUI/PlayerCanvas/playerGUI.interactionGUIupdate()
 	if network.world.get_node("Mapa/vent1").material != null:
 			if network.world.get_node("Mapa/vent1").material is ShaderMaterial:
-				network.world.get_node("Mapa/vent1").material.set_shader_param("aura_width", 70)
+				network.world.get_node("Mapa/vent1").material.set_shader_parameter("aura_width", 70)
 
 func _on_DeathTimer_timeout():
 	if not is_in_group("impostors"):
@@ -428,5 +432,5 @@ func show_start():
 	popup.visible = true
 	var timer  = popup.get_node("Timer")
 	timer.start()
-	yield(timer, "timeout")
+	await timer.timeout
 	popup.visible = false

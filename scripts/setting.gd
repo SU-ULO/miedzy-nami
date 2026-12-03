@@ -5,14 +5,14 @@ extends HBoxContainer
 signal settingchanged()
 
 var value
-export var prefix := ""
-export var default_value := 0
-export var step := 1
-export var min_val := 0
-export var max_val := 10
-export var div = 1
-export var non_numeric_values := false
-export(Array, String) var values = [] #only used if non numeric values is true
+@export var prefix := ""
+@export var default_value := 0
+@export var step := 1
+@export var min_val := 0
+@export var max_val := 10
+@export var div = 1
+@export var non_numeric_values := false
+@export var values = [] #only used if non numeric values is true # (Array, String)
 
 func _ready():
 	value = default_value

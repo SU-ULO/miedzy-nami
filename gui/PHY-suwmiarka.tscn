@@ -1,14 +1,14 @@
 [gd_scene load_steps=11 format=2]
 
-[ext_resource path="res://textures/suwmiarka_stae.png" type="Texture" id=1]
-[ext_resource path="res://textures/suwmiarka_cz_ruchoma_2.png" type="Texture" id=2]
-[ext_resource path="res://textures/suwmiarka_cz_ruchoma_1.png" type="Texture" id=3]
-[ext_resource path="res://textures/bloczek.png" type="Texture" id=4]
+[ext_resource path="res://textures/suwmiarka_stae.png" type="Texture2D" id=1]
+[ext_resource path="res://textures/suwmiarka_cz_ruchoma_2.png" type="Texture2D" id=2]
+[ext_resource path="res://textures/suwmiarka_cz_ruchoma_1.png" type="Texture2D" id=3]
+[ext_resource path="res://textures/bloczek.png" type="Texture2D" id=4]
 [ext_resource path="res://scripts/tasks/PHY-suwmiarka.gd" type="Script" id=5]
 [ext_resource path="res://scripts/tasks/suwmiarka-ruchome.gd" type="Script" id=6]
 [ext_resource path="res://scripts/tasks/licznik.gd" type="Script" id=7]
-[ext_resource path="res://fonts/PottaOne-Regular.tres" type="DynamicFont" id=8]
-[ext_resource path="res://textures/arrow.png" type="Texture" id=9]
+[ext_resource path="res://fonts/PottaOne-Regular.tres" type="FontFile" id=8]
+[ext_resource path="res://textures/arrow.png" type="Texture2D" id=9]
 [ext_resource path="res://scripts/tasks/licznik1.gd" type="Script" id=10]
 
 [node name="PHY-suwmiarka" type="Control"]
@@ -20,142 +20,149 @@ __meta__ = {
 }
 
 [node name="ColorRect" type="ColorRect" parent="."]
-margin_left = 22.881
-margin_top = 810.141
-margin_right = 821.881
-margin_bottom = 999.141
+offset_left = 22.881
+offset_top = 810.141
+offset_right = 821.881
+offset_bottom = 999.141
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="bloczek" type="TextureRect" parent="."]
-margin_left = 168.457
-margin_top = 641.334
-margin_right = 276.457
-margin_bottom = 1040.33
-rect_rotation = 270.0
-rect_scale = Vector2( 2, 2 )
+offset_left = 168.457
+offset_top = 641.334
+offset_right = 276.457
+offset_bottom = 1040.33
+rotation = 4.71239
+scale = Vector2( 2, 2 )
 texture = ExtResource( 4 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="end" type="Position2D" parent="bloczek"]
+[node name="end" type="Marker2D" parent="bloczek"]
 position = Vector2( 56.1014, 395.365 )
 
 [node name="mainpart" type="TextureRect" parent="."]
-margin_left = 8.95355
-margin_top = 16.3806
-margin_right = 1203.95
-margin_bottom = 401.381
-rect_scale = Vector2( 1.59232, 1.59232 )
+offset_left = 8.95355
+offset_top = 16.3806
+offset_right = 1203.95
+offset_bottom = 401.381
+scale = Vector2( 1.59232, 1.59232 )
 texture = ExtResource( 1 )
-expand = true
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="0" type="Position2D" parent="mainpart"]
+[node name="0" type="Marker2D" parent="mainpart"]
 position = Vector2( 131.502, 174.17 )
 scale = Vector2( 0.628014, 0.628014 )
 
-[node name="150" type="Position2D" parent="mainpart"]
+[node name="150" type="Marker2D" parent="mainpart"]
 position = Vector2( 838.883, 165.417 )
 scale = Vector2( 0.628014, 0.628014 )
 
 [node name="ruchome1" type="TextureButton" parent="mainpart"]
-margin_left = 792.726
-margin_top = 158.011
-margin_right = 1073.73
-margin_bottom = 410.011
+stretch_mode = 0
+offset_left = 792.726
+offset_top = 158.011
+offset_right = 1073.73
+offset_bottom = 410.011
 texture_normal = ExtResource( 3 )
-expand = true
+ignore_texture_size = true
 script = ExtResource( 6 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="pozycja" type="Position2D" parent="mainpart/ruchome1"]
+[node name="pozycja" type="Marker2D" parent="mainpart/ruchome1"]
 position = Vector2( 9.13885, 16.8299 )
 
 [node name="ruchome2" type="TextureButton" parent="mainpart"]
-margin_left = 103.711
-margin_top = -2.87561
-margin_right = 468.711
-margin_bottom = 170.124
+stretch_mode = 0
+offset_left = 103.711
+offset_top = -2.87561
+offset_right = 468.711
+offset_bottom = 170.124
 texture_normal = ExtResource( 2 )
-expand = true
+ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="poczatek" type="Position2D" parent="."]
+[node name="poczatek" type="Marker2D" parent="."]
 position = Vector2( 168.457, 533.367 )
 
-[node name="koniec" type="Position2D" parent="."]
+[node name="koniec" type="Marker2D" parent="."]
 position = Vector2( 206.846, 534.116 )
 
 [node name="Label" type="Label" parent="."]
-margin_left = 103.842
-margin_top = 224.979
-margin_right = 709.842
-margin_bottom = 399.979
-rect_scale = Vector2( 0.9, 0.9 )
-custom_fonts/font = ExtResource( 8 )
-custom_colors/font_color = Color( 0.247059, 0.329412, 1, 1 )
+offset_left = 103.842
+offset_top = 224.979
+offset_right = 709.842
+offset_bottom = 399.979
+scale = Vector2( 0.9, 0.9 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
+theme_override_colors/font_color = Color( 0.247059, 0.329412, 1, 1 )
 text = "abc"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label2" type="Label" parent="."]
-margin_left = 31.9156
-margin_top = 863.922
-margin_right = 637.916
-margin_bottom = 1038.92
-rect_scale = Vector2( 0.9, 0.9 )
-custom_fonts/font = ExtResource( 8 )
-custom_colors/font_color = Color( 0, 0, 0, 1 )
+offset_left = 31.9156
+offset_top = 863.922
+offset_right = 637.916
+offset_bottom = 1038.92
+scale = Vector2( 0.9, 0.9 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 text = "Wprowadź wynik:"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="wynik" type="Label" parent="."]
-margin_left = 551.525
-margin_top = 855.083
-margin_right = 584.525
-margin_bottom = 930.083
-rect_scale = Vector2( 1.2, 1.2 )
-custom_fonts/font = ExtResource( 8 )
-custom_colors/font_color = Color( 0.533333, 0.741176, 1, 1 )
+offset_left = 551.525
+offset_top = 855.083
+offset_right = 584.525
+offset_bottom = 930.083
+scale = Vector2( 1.2, 1.2 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
+theme_override_colors/font_color = Color( 0.533333, 0.741176, 1, 1 )
 text = "0"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="arr_down" type="TextureButton" parent="."]
-margin_left = 795.552
-margin_top = 975.9
-margin_right = 1457.55
-margin_bottom = 1242.9
-rect_rotation = 180.0
-rect_scale = Vector2( 0.2, 0.2 )
+stretch_mode = 0
+offset_left = 795.552
+offset_top = 975.9
+offset_right = 1457.55
+offset_bottom = 1242.9
+rotation = 3.14159
+scale = Vector2( 0.2, 0.2 )
 texture_normal = ExtResource( 9 )
-expand = true
+ignore_texture_size = true
 script = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="arr_up" type="TextureButton" parent="."]
-margin_left = 663.853
-margin_top = 832.976
-margin_right = 1325.85
-margin_bottom = 1099.98
-rect_scale = Vector2( 0.2, 0.2 )
+stretch_mode = 0
+offset_left = 663.853
+offset_top = 832.976
+offset_right = 1325.85
+offset_bottom = 1099.98
+scale = Vector2( 0.2, 0.2 )
 texture_normal = ExtResource( 9 )
-expand = true
+ignore_texture_size = true
 script = ExtResource( 10 )
 __meta__ = {
 "_edit_use_anchors_": false

@@ -14,50 +14,50 @@ visible = false
 anchor_top = 0.635
 anchor_right = 1.0
 anchor_bottom = 1.004
-margin_left = -1000.0
-margin_top = 0.199951
-margin_right = 1000.0
-margin_bottom = -0.320068
+offset_left = -1000.0
+offset_top = 0.199951
+offset_right = 1000.0
+offset_bottom = -0.320068
 mouse_filter = 2
 
 [node name="1" parent="." instance=ExtResource( 1 )]
 anchor_top = 0.638
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = 85.0
-margin_top = -3.04004
-margin_right = -1397.24
-margin_bottom = -13.84
+offset_left = 85.0
+offset_top = -3.04004
+offset_right = -1397.24
+offset_bottom = -13.84
 grow_horizontal = 2
 
 [node name="2" parent="." instance=ExtResource( 1 )]
 anchor_top = 0.638
 anchor_right = 1.0
 anchor_bottom = 0.99
-margin_left = 512.0
-margin_top = -3.04004
-margin_right = -963.24
-margin_bottom = -3.04004
+offset_left = 512.0
+offset_top = -3.04004
+offset_right = -963.24
+offset_bottom = -3.04004
 grow_horizontal = 2
 
 [node name="3" parent="." instance=ExtResource( 1 )]
 anchor_top = 0.639
 anchor_right = 1.0
 anchor_bottom = 0.994
-margin_left = 939.0
-margin_top = -4.12
-margin_right = -533.24
-margin_bottom = -4.35986
+offset_left = 939.0
+offset_top = -4.12
+offset_right = -533.24
+offset_bottom = -4.35986
 grow_horizontal = 2
 
 [node name="4" parent="." instance=ExtResource( 1 )]
 anchor_top = 0.641
 anchor_right = 1.0
 anchor_bottom = 0.993
-margin_left = 1368.0
-margin_top = -6.27997
-margin_right = -117.0
-margin_bottom = -6.44006
+offset_left = 1368.0
+offset_top = -6.27997
+offset_right = -117.0
+offset_bottom = -6.44006
 grow_horizontal = 2
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

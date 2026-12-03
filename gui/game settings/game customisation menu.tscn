@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://game-customisation-menu.gd" type="Script" id=1]
-[ext_resource path="res://fonts/PottaOne-Regular.tres" type="DynamicFont" id=2]
+[ext_resource path="res://fonts/PottaOne-Regular.tres" type="FontFile" id=2]
 [ext_resource path="res://entities/character-customisation/Character-customisation.tscn" type="PackedScene" id=3]
 [ext_resource path="res://gui/game settings/color settings.tscn" type="PackedScene" id=4]
 [ext_resource path="res://gui/game settings/game settings.tscn" type="PackedScene" id=5]
@@ -15,63 +15,65 @@ __meta__ = {
 }
 
 [node name="TextureRect" type="ColorRect" parent="."]
-margin_left = -206.0
-margin_top = -105.0
-margin_right = 2195.0
-margin_bottom = 1240.0
+offset_left = -206.0
+offset_top = -105.0
+offset_right = 2195.0
+offset_bottom = 1240.0
 color = Color( 0.662745, 0.666667, 0.666667, 1 )
 
 [node name="menus" type="Control" parent="."]
-margin_right = 40.0
-margin_bottom = 40.0
+offset_right = 40.0
+offset_bottom = 40.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="color-menu" parent="menus" instance=ExtResource( 4 )]
 visible = false
-margin_left = 3.069
-margin_top = 3.19786
-margin_right = 3.06897
-margin_bottom = 3.19788
+offset_left = 3.069
+offset_top = 3.19786
+offset_right = 3.06897
+offset_bottom = 3.19788
 
 [node name="game-menu" parent="menus" instance=ExtResource( 5 )]
 visible = false
-margin_left = 1.53406
-margin_top = 3.54167
-margin_right = 1.53406
-margin_bottom = 3.54163
+offset_left = 1.53406
+offset_top = 3.54167
+offset_right = 1.53406
+offset_bottom = 3.54163
 
 [node name="look-menu" parent="menus" instance=ExtResource( 3 )]
-margin_left = 40.4925
-margin_top = 27.0484
-margin_right = 40.4924
-margin_bottom = 27.0485
-rect_scale = Vector2( 0.840592, 0.859657 )
+offset_left = 40.4925
+offset_top = 27.0484
+offset_right = 40.4924
+offset_bottom = 27.0485
+scale = Vector2( 0.840592, 0.859657 )
 
 [node name="buttons" type="HBoxContainer" parent="."]
-margin_left = 1403.83
-margin_top = 982.167
-margin_right = 1901.83
-margin_bottom = 1067.17
+offset_left = 1403.83
+offset_top = 982.167
+offset_right = 1901.83
+offset_bottom = 1067.17
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="color" type="Button" parent="buttons"]
-margin_right = 160.0
-margin_bottom = 85.0
-custom_fonts/font = ExtResource( 2 )
+offset_right = 160.0
+offset_bottom = 85.0
+theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 54
 text = "kolor"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="look" type="Button" parent="buttons"]
-margin_left = 164.0
-margin_right = 384.0
-margin_bottom = 85.0
-custom_fonts/font = ExtResource( 2 )
+offset_left = 164.0
+offset_right = 384.0
+offset_bottom = 85.0
+theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 54
 text = "wygląd"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -79,10 +81,11 @@ __meta__ = {
 
 [node name="game" type="Button" parent="buttons"]
 visible = false
-margin_left = 388.0
-margin_right = 498.0
-margin_bottom = 85.0
-custom_fonts/font = ExtResource( 2 )
+offset_left = 388.0
+offset_right = 498.0
+offset_bottom = 85.0
+theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 54
 text = "gra"
 __meta__ = {
 "_edit_use_anchors_": false

@@ -21,7 +21,7 @@ func check_off(type):
 
 func Interact(body):
 	bodyxx = body
-	gui = load("res://gui/comms.tscn").instance()
+	gui = load("res://gui/comms.tscn").instantiate()
 	body.get_node("GUI").add_to_canvas(gui)
 	print(gui)
 

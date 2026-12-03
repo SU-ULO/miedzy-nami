@@ -14,7 +14,7 @@ func _ready():
 
 func handle_game_settings(settings):
 	Globals.save_file("user://gs.settings", settings)
-	.handle_game_settings(settings)
+	super.handle_game_settings(settings)
 
 func set_game_settings(settings):
 	for c in player_characters:
@@ -23,13 +23,13 @@ func set_game_settings(settings):
 	handle_game_settings(settings)
 
 func create_world(config):
-	.create_world(config)
-	own_player = preload("res://entities/player.tscn").instance()
+	super.create_world(config)
+	own_player = preload("res://entities/player.tscn").instantiate()
 	own_player.username = get_parent().menu.usersettings["username"]
 	player_characters[own_id]=own_player
 	own_player.global_position = get_spawn_position(own_id)
 	own_player.color = randi()%14+1
-	world.get_node('Mapa/YSort').add_child(own_player)
+	world.get_node('Mapa/Node2D').add_child(own_player)
 	for npc in world.npcs:
 		player_characters[npc.owner_id]=npc
 	emit_signal("joined_room")
@@ -43,7 +43,7 @@ func recreate_world():
 	init_data["pos"]=get_spawn_position(own_player.owner_id)
 	init_data["imp"]=false
 	init_data["dead"]=false
-	.recreate_world()
+	super.recreate_world()
 	taken_colors=0
 	player_characters[0].set_init_data(init_data)
 	own_player.get_node("sprites").loadLook()

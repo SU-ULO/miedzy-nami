@@ -1,4 +1,4 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
 class_name Dummyplayer
 
@@ -7,9 +7,9 @@ var username := ""
 
 var dead := false
 
-export var default_speed := 900.0
-export var default_sight_range := 1500.0
-export var default_scaling_speed := 2000.0
+@export var default_speed := 900.0
+@export var default_sight_range := 1500.0
+@export var default_scaling_speed := 2000.0
 
 # debug mode for visibility checking
 var debug_mode := false
@@ -68,6 +68,7 @@ func set_sync_data(data: Dictionary):
 	position=data["pos"]
 
 func _ready():
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	player_speed = default_speed
 	add_to_group("players")
 	add_to_group("entities")
@@ -77,11 +78,13 @@ func _ready():
 # process functions
 
 func _process(_delta):
-	if debug_mode: update()
+	if debug_mode: queue_redraw()
 	set_player_velocity()
 
 func _physics_process(_delta):
-	player_velocity = move_and_slide(player_velocity)
+	set_velocity(player_velocity)
+	move_and_slide()
+	player_velocity = velocity
 
 func set_player_velocity():
 	player_velocity.x = moveX
@@ -174,7 +177,7 @@ func Interact(body): # player interaction with player = kill
 func turn_into_corpse(pos: Vector2, killer: int = -1):
 	dead = true
 	add_to_group("rip")
-	var instance = dead_body.instance()
+	var instance = dead_body.instantiate()
 	instance.position = pos
 	instance.lateOwner = owner_id
 	instance.get_node("sprites").currLook.set_look(currLook.get_look())
@@ -200,7 +203,7 @@ func turn_into_corpse(pos: Vector2, killer: int = -1):
 		popup.visible = true
 		var timer  = popup.get_node("Timer")
 		timer.start()
-		yield(timer, "timeout")
+		await timer.timeout
 		popup.visible = false
 
 func EndInteraction(_body):
@@ -225,7 +228,7 @@ func _draw():
 func become_impostor():
 	self.add_to_group("impostors")
 	if Globals.start.network.own_player.is_in_group("impostors"):
-		$Label.add_color_override("font_color", Color(1,0,0,1))
+		$Label.add_theme_color_override("font_color", Color(1,0,0,1))
 
 
 func _on_KillArea_body_entered(body):

@@ -1,12 +1,13 @@
 extends "res://scripts/dragable/dragableControl.gd"
 
 func _ready():
+	super._ready()
 	var karty = get_node("karty")
 	for child in karty.get_children():
 		# warning-ignore:return_value_discarded
-		child.get_child(0).connect("area_entered", self, "state_changed", [child, true])
+		child.get_child(0).connect("area_entered", Callable(self, "state_changed").bind(child, true))
 		# warning-ignore:return_value_discarded
-		child.get_child(0).connect("area_exited", self, "state_changed", [child, false])
+		child.get_child(0).connect("area_exited", Callable(self, "state_changed").bind(child, false))
 
 func is_valid(item):
 	if item.inBox > 0:
@@ -14,7 +15,7 @@ func is_valid(item):
 	return false
 
 func set_valid(item, state):
-	.set_valid(item, state)
+	super.set_valid(item, state)
 	
 	if state:
 		item.active = false
@@ -30,7 +31,7 @@ func check_correct():
 	if totalValid == connected.size():
 		print("ok")
 		$Timer.start()
-		yield($Timer, "timeout")
+		await $Timer.timeout
 		TaskWithGUI.TaskWithGUICompleteTask(self)
 	
 func state_changed(area, item, state):

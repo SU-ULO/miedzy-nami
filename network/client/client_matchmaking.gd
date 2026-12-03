@@ -10,14 +10,16 @@ signal server_join_error(reason)
 
 var clientsettings
 
-func _init(url, settings).(url):
+func _init(url, settings):
+	super(url)
 	clientsettings = settings
 
 func _ready():
+	super._ready()
 # warning-ignore:return_value_discarded
-	self.connect("matchmaking_connected", self, "client_hello")
+	self.connect("matchmaking_connected", Callable(self, "client_hello"))
 # warning-ignore:return_value_discarded
-	self.connect("matchmaking_received_message", self, "parse_matchmaking")
+	self.connect("matchmaking_received_message", Callable(self, "parse_matchmaking"))
 
 func parse_matchmaking(msg:  String):
 	if msg.begins_with("HELLO"):
@@ -27,19 +29,21 @@ func parse_matchmaking(msg:  String):
 	elif msg.begins_with("LIST:"):
 		var arr = msg.split(":", false, 1)
 		if arr.size()<2: return
-		var list = JSON.parse(arr[1])
-		if list.error!=OK: return
-		if list.result is Array:
-			emit_signal("room_list_updated", list.result)
+		var test_json_conv = JSON.new()
+		if test_json_conv.parse(arr[1]) != OK: return
+		var list = test_json_conv.get_data()
+		if list is Array:
+			emit_signal("room_list_updated", list)
 	elif msg=="LEAVE":
 		emit_signal("leave_room")
 	elif msg.begins_with("JOIN:"):
 		var arr = msg.split(":", false, 1)
 		if arr.size()<2: return
-		var pars = JSON.parse(arr[1])
-		if pars.error!=OK: return
-		if pars.result is Dictionary:
-			var conf: Dictionary = pars.result
+		var test_json_conv = JSON.new()
+		if test_json_conv.parse(arr[1]) != OK: return
+		var pars = test_json_conv.get_data()
+		if pars is Dictionary:
+			var conf: Dictionary = pars
 			if !conf.has('key') || !conf.has('webrtc'):
 # warning-ignore:return_value_discarded
 				send_message("LEAVE")
@@ -66,7 +70,7 @@ func parse_matchmaking(msg:  String):
 		return
 
 func client_hello():
-	send_message("CLIENT:"+JSON.print({
+	send_message("CLIENT:"+JSON.stringify({
 		"username": clientsettings.username, "game_version": Globals.version
 		}))
 

@@ -3,7 +3,7 @@ extends Dummyplayer
 class_name NPC
 
 #custom properties
-export var default_clothes := {
+@export var default_clothes := {
 	"skin": "skin1",
 	"mouth": "neutral closed",
 	"nose": "long nose",
@@ -17,10 +17,10 @@ export var default_clothes := {
 	"beard": "bald",
 	"beard_color": "black"
 }
-export var default_color := 0
-export var default_name := ""
-export var speed_multiplier: float = 1
-export(Array, NodePath) var wandering_nodepaths
+@export var default_color := 0
+@export var default_name := ""
+@export var speed_multiplier: float = 1
+@export var wandering_nodepaths = []
 
 #ai active
 var ai_active = false
@@ -33,12 +33,12 @@ var last_target_pos := Vector2()
 var last_target_num: int = 0
 
 #path stuff
-var tmp_navpath := PoolVector2Array()
+var tmp_navpath := PackedVector2Array()
 var tmp_target := Vector2()
 
 func clear_navpath():
-	if !tmp_navpath.empty():
-		tmp_navpath = PoolVector2Array()
+	if !tmp_navpath.is_empty():
+		tmp_navpath = PackedVector2Array()
 
 #talk stuff
 var talk_direction = NavPoint.LookDirection.RIGHT
@@ -70,7 +70,7 @@ func go_direct(target: Vector2):
 
 func set_next_target():
 	time_stuck=0
-	if potential_wandering_targets.empty():
+	if potential_wandering_targets.is_empty():
 		current_state=NpcState.WELTSCHMERZ
 		state_time_remaining=3600
 		return
@@ -95,16 +95,16 @@ func set_next_target():
 
 func set_navpath(target: Vector2):
 	stuck = false
-	var nav = Globals.start.network.world.get_node("NavNPC")
-	tmp_navpath = nav.get_simple_path(position, target)
+	var nav_map = get_world_2d().navigation_map
+	tmp_navpath = NavigationServer2D.map_get_path(nav_map, position, target, true)
 	return set_next_navpoint()
 
 func set_next_navpoint():
 	stuck = false
-	if tmp_navpath.empty():
+	if tmp_navpath.is_empty():
 		return false
 	tmp_target = tmp_navpath[0]
-	tmp_navpath.remove(0)
+	tmp_navpath.remove_at(0)
 	return true
 
 func start_idle():
@@ -198,6 +198,7 @@ func end_talk():
 	set_next_target()
 
 func _ready():
+	super._ready()
 	username = default_name
 	color = default_color
 	$Label.text = username
@@ -211,15 +212,16 @@ func npc_init():
 	ai_active = true
 
 func set_player_velocity():
-	.set_player_velocity()
+	super.set_player_velocity()
 	player_velocity = player_velocity * speed_multiplier
 
 func check_line_of_sight():
 	for item in in_sight_range:
 		var space_state = get_world_2d().direct_space_state
-		var sight_check = space_state.intersect_ray(self.position, item.position, [self, item], 1)
+		var query = PhysicsRayQueryParameters2D.create(self.position, item.position, 1, [self, item])
+		var sight_check = space_state.intersect_ray(query)
 			
-		if !sight_check.empty():
+		if !sight_check.is_empty():
 			if debug_mode: debug_pos_collided.append(sight_check.position)
 			if in_sight.has(item):
 				in_sight.erase(item);
@@ -268,3 +270,4 @@ func _process(delta):
 	else:
 		moveX=0
 		moveY=0
+	set_player_velocity()

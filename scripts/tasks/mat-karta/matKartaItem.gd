@@ -4,4 +4,4 @@ var inBox = 0
 var currentDesk = null
 
 func _ready():
-	pass
+	super._ready()

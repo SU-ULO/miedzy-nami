@@ -1,4 +1,4 @@
 extends "res://scripts/dragable/dragable.gd"
 
 func _ready():
-	pass
+	super._ready()

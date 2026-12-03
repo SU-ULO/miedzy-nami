@@ -15,11 +15,11 @@ border_color = Color( 0.443137, 0.34902, 0.301961, 1 )
 [node name="Vote" type="Panel"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_right = -1900.0
-margin_bottom = -1060.0
-rect_min_size = Vector2( 28, 28 )
+offset_right = -1900.0
+offset_bottom = -1060.0
+custom_minimum_size = Vector2( 28, 28 )
 theme = SubResource( 1 )
-custom_styles/panel = SubResource( 2 )
+theme_override_styles/panel = SubResource( 2 )
 __meta__ = {
 "_edit_use_anchors_": false
 }

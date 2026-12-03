@@ -1,9 +1,8 @@
-[gd_resource type="DynamicFont" load_steps=2 format=2]
+[gd_resource type="FontFile" load_steps=2 format=2]
 
-[sub_resource type="DynamicFontData" id=14]
+[sub_resource type="FontFile" id=14]
 font_path = "res://fonts/PottaOne-Regular.ttf"
 
 [resource]
-size = 60
-use_filter = true
+fixed_size = 60
 font_data = SubResource( 14 )

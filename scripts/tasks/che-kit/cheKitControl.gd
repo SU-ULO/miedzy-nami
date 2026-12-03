@@ -24,11 +24,12 @@ var userKit = []
 var labels
 
 func _ready():
+	super._ready()
 	for node_path in connected:
 		# warning-ignore:return_value_discarded
-		get_node(node_path).get_child(0).connect("area_entered", self, "state_changed", [get_node(node_path), true])
+		get_node(node_path).get_child(0).connect("area_entered", Callable(self, "state_changed").bind(get_node(node_path), true))
 		# warning-ignore:return_value_discarded
-		get_node(node_path).get_child(0).connect("area_exited", self, "state_changed", [get_node(node_path), false])
+		get_node(node_path).get_child(0).connect("area_exited", Callable(self, "state_changed").bind(get_node(node_path), false))
 	
 	# randomize a kit for task
 	taskKit = kits[randi() % kits.size()]
@@ -49,17 +50,17 @@ func is_valid(item):
 	return false
 
 func set_valid(item, state):
-	.set_valid(item, state)
+	super.set_valid(item, state)
 	if !labels: return
 	
 	for label in labels:
 		if label.name == item.name:
 			if state:
 				label.text = "0x " + str(names[item.name])
-				label.set("custom_colors/font_color", Color(0.19,0.19,0.19,0.5)) # dim gray
+				label.set("theme_override_colors/font_color", Color(0.19,0.19,0.19,0.5)) # dim gray
 			else:
 				label.text = "1x " + str(names[item.name])
-				label.set("custom_colors/font_color", Color(0.19,0.19,0.19,1)) # normal gray
+				label.set("theme_override_colors/font_color", Color(0.19,0.19,0.19,1)) # normal gray
 		if state:
 			if !userKit.has(item.name):
 				userKit.append(item.name)
@@ -73,7 +74,7 @@ func check_correct():
 	if taskKit == userKit:
 		print("ok")
 		$Timer.start()
-		yield($Timer, "timeout")
+		await $Timer.timeout
 		TaskWithGUI.TaskWithGUICompleteTask(self)
 
 func state_changed(area, item, state):

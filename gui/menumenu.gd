@@ -8,10 +8,10 @@ func onopen():
 		var x = 0
 		for i in Globals.start.network.player_characters.keys():
 			if i!=0:
-				var xx = kickbutton.instance()
+				var xx = kickbutton.instantiate()
 				xx.name = str(i)
 				xx.get_node("Label").text = Globals.start.network.player_characters[i].username
-				xx.connect("pressed", self, "kick_him", [str(i)])
+				xx.connect("pressed", Callable(self, "kick_him").bind(str(i)))
 				if x < 5:
 					$main/kick1.add_child(xx)
 				else:

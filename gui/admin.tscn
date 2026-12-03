@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=2]
 
-[ext_resource path="res://textures/map/mini/map-mini.svg" type="Texture" id=1]
+[ext_resource path="res://textures/map/mini/map-mini.svg" type="Texture2D" id=1]
 [ext_resource path="res://gui/commsoff.tscn" type="PackedScene" id=2]
 
 [node name="top" type="Control"]
@@ -15,27 +15,27 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -547.0
-margin_top = -452.5
-margin_right = 547.0
-margin_bottom = 452.5
+offset_left = -547.0
+offset_top = -452.5
+offset_right = 547.0
+offset_bottom = 452.5
 texture = ExtResource( 1 )
 __meta__ = {
 "_edit_lock_": true
 }
 
 [node name="rooms" type="Control" parent="map"]
-rect_pivot_offset = Vector2( 0.2, 0.2 )
+pivot_offset = Vector2( 0.2, 0.2 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="ped" type="HBoxContainer" parent="map/rooms"]
-margin_left = 208.0
-margin_top = 59.0
-margin_right = 670.0
-margin_bottom = 187.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 208.0
+offset_top = 59.0
+offset_right = 670.0
+offset_bottom = 187.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_vertical = 3
 alignment = 1
 __meta__ = {
@@ -43,11 +43,11 @@ __meta__ = {
 }
 
 [node name="inf" type="HBoxContainer" parent="map/rooms"]
-margin_left = 270.0
-margin_top = 247.0
-margin_right = 1074.0
-margin_bottom = 375.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 270.0
+offset_top = 247.0
+offset_right = 1074.0
+offset_bottom = 375.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -56,11 +56,11 @@ __meta__ = {
 }
 
 [node name="rad" type="HBoxContainer" parent="map/rooms"]
-margin_left = 430.0
-margin_top = 246.0
-margin_right = 1249.0
-margin_bottom = 374.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 430.0
+offset_top = 246.0
+offset_right = 1249.0
+offset_bottom = 374.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -69,11 +69,11 @@ __meta__ = {
 }
 
 [node name="fiz" type="HBoxContainer" parent="map/rooms"]
-margin_left = 655.0
-margin_top = 243.0
-margin_right = 1487.0
-margin_bottom = 371.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 655.0
+offset_top = 243.0
+offset_right = 1487.0
+offset_bottom = 371.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -82,11 +82,11 @@ __meta__ = {
 }
 
 [node name="mat" type="HBoxContainer" parent="map/rooms"]
-margin_left = 270.0
-margin_top = 430.0
-margin_right = 1090.0
-margin_bottom = 558.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 270.0
+offset_top = 430.0
+offset_right = 1090.0
+offset_bottom = 558.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -95,11 +95,11 @@ __meta__ = {
 }
 
 [node name="geo" type="HBoxContainer" parent="map/rooms"]
-margin_left = 432.0
-margin_top = 430.0
-margin_right = 1241.0
-margin_bottom = 558.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 432.0
+offset_top = 430.0
+offset_right = 1241.0
+offset_bottom = 558.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -108,11 +108,11 @@ __meta__ = {
 }
 
 [node name="bio" type="HBoxContainer" parent="map/rooms"]
-margin_left = 655.0
-margin_top = 429.0
-margin_right = 1461.0
-margin_bottom = 557.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 655.0
+offset_top = 429.0
+offset_right = 1461.0
+offset_bottom = 557.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -121,11 +121,11 @@ __meta__ = {
 }
 
 [node name="sup" type="HBoxContainer" parent="map/rooms"]
-margin_left = 979.0
-margin_top = 538.0
-margin_right = 1569.0
-margin_bottom = 666.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 979.0
+offset_top = 538.0
+offset_right = 1569.0
+offset_bottom = 666.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -134,10 +134,10 @@ __meta__ = {
 }
 
 [node name="aul" type="HBoxContainer" parent="map/rooms"]
-margin_top = 716.0
-margin_right = 1028.0
-margin_bottom = 844.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_top = 716.0
+offset_right = 1028.0
+offset_bottom = 844.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -146,11 +146,11 @@ __meta__ = {
 }
 
 [node name="jez" type="HBoxContainer" parent="map/rooms"]
-margin_left = 273.0
-margin_top = 615.0
-margin_right = 1071.0
-margin_bottom = 743.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 273.0
+offset_top = 615.0
+offset_right = 1071.0
+offset_bottom = 743.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -159,11 +159,11 @@ __meta__ = {
 }
 
 [node name="dyr" type="HBoxContainer" parent="map/rooms"]
-margin_left = 434.0
-margin_top = 620.0
-margin_right = 1242.0
-margin_bottom = 748.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 434.0
+offset_top = 620.0
+offset_right = 1242.0
+offset_bottom = 748.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -172,11 +172,11 @@ __meta__ = {
 }
 
 [node name="che" type="HBoxContainer" parent="map/rooms"]
-margin_left = 656.0
-margin_top = 615.0
-margin_right = 1468.0
-margin_bottom = 743.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 656.0
+offset_top = 615.0
+offset_right = 1468.0
+offset_bottom = 743.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -185,11 +185,11 @@ __meta__ = {
 }
 
 [node name="por" type="HBoxContainer" parent="map/rooms"]
-margin_left = 590.0
-margin_top = 800.0
-margin_right = 1354.0
-margin_bottom = 928.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 590.0
+offset_top = 800.0
+offset_right = 1354.0
+offset_bottom = 928.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
@@ -198,11 +198,11 @@ __meta__ = {
 }
 
 [node name="bib" type="HBoxContainer" parent="map/rooms"]
-margin_left = 885.0
-margin_top = 818.0
-margin_right = 1640.0
-margin_bottom = 946.0
-rect_scale = Vector2( 0.2, 0.2 )
+offset_left = 885.0
+offset_top = 818.0
+offset_right = 1640.0
+offset_bottom = 946.0
+scale = Vector2( 0.2, 0.2 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1

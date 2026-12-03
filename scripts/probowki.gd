@@ -4,7 +4,7 @@ var order:int = 0
 var prev_color
 var toggle:bool = true
 
-onready var anim_1 = $AP.get_animation("napelnij")
+@onready var anim_1 = $AP.get_animation("napelnij")
 var prob1 = false
 var prob2 = false
 var prob3 = false
@@ -47,7 +47,7 @@ func _on_button_down(color):
 			order -= 1
 		else:
 			toggle_buttons()
-			var track = anim_1.find_track("AP/Polygon2D:color")
+			var track = anim_1.find_track("AP/Polygon2D:color", Animation.TYPE_VALUE)
 			anim_1.track_set_key_value(track, 0, mix_colors(color, prev_color))
 			anim_1.track_set_key_value(track, 1, mix_colors(color, prev_color))
 			$AP.play("napelnij")

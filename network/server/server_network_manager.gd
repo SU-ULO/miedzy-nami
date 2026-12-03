@@ -6,9 +6,9 @@ var connected_clients := Dictionary()
 
 var debug:bool = false
 
-signal kick(id)
-signal send_session(id, sess)
-signal send_candidate(id, cand)
+signal kick_player(id)
+signal send_session_forward(id, sess)
+signal send_candidate_forward(id, cand)
 signal gameinprogresschange(inprogress)
 
 func _ready():
@@ -29,9 +29,9 @@ func get_non_taken_username(requested_name: String) -> String:
 	if !is_username_taken(requested_name):
 		return requested_name
 	var num=2
-	while is_username_taken(requested_name+String(num)):
+	while is_username_taken(requested_name+str(num)):
 		num+=1
-	return requested_name+String(num)
+	return requested_name+str(num)
 
 func create_client(config):
 	if !connected_clients.has(config.id) and \
@@ -39,21 +39,21 @@ func create_client(config):
 		config.username=get_non_taken_username(config.username)
 		var client = JoinedClient.new(config)
 		connected_clients[config.id] = client
-		client.connect("send_session", self, "send_session", [config.id])
-		client.connect("send_candidate", self, "send_candidate", [config.id])
-		client.connect("success", self, "spawn_player", [config.id])
-		client.connect("fail", self, "kick", [config.id])
-		client.connect("meeting_requested", self, "handle_meeting_request", [config.id])
-		client.connect("kill_requested", self, "handle_kill_request", [true, config.id])
-		client.connect("sabotage_requested", self, "handle_sabotage_request")
-		client.connect("end_sabotage_requested", self, "handle_end_sabotage_request")
-		client.connect("cameras_enable_requested", self, "handle_cameras_enable_request")
-		client.connect("tasks_done", self, "handle_tasks_done", [config.id])
-		client.connect("gui_sync_requested", self, "handle_gui_sync_request")
-		client.connect("color_update", self, "handle_color_change_request", [config.id])
-		client.connect("look_update", self, "handle_set_look", [config.id])
-		client.connect("set_invisible", self, "handle_set_invisible")
-		client.connect("vote", self, "handle_vote_request", [config.id])
+		client.connect("send_session", Callable(self, "send_session").bind(config.id))
+		client.connect("send_candidate", Callable(self, "send_candidate").bind(config.id))
+		client.connect("success", Callable(self, "spawn_player").bind(config.id))
+		client.connect("fail", Callable(self, "kick").bind(config.id))
+		client.connect("meeting_requested", Callable(self, "handle_meeting_request").bind(config.id))
+		client.connect("kill_requested", Callable(self, "handle_kill_request").bind(true, config.id))
+		client.connect("sabotage_requested", Callable(self, "handle_sabotage_request"))
+		client.connect("end_sabotage_requested", Callable(self, "handle_end_sabotage_request"))
+		client.connect("cameras_enable_requested", Callable(self, "handle_cameras_enable_request"))
+		client.connect("tasks_done", Callable(self, "handle_tasks_done").bind(config.id))
+		client.connect("gui_sync_requested", Callable(self, "handle_gui_sync_request"))
+		client.connect("color_update", Callable(self, "handle_color_change_request").bind(config.id))
+		client.connect("look_update", Callable(self, "handle_set_look").bind(config.id))
+		client.connect("set_invisible", Callable(self, "handle_set_invisible"))
+		client.connect("vote", Callable(self, "handle_vote_request").bind(config.id))
 		add_child(client)
 	else:
 		kick(config.id)
@@ -67,19 +67,19 @@ func set_candidate(id, cand):
 		connected_clients[id].set_candidate(cand)
 
 func send_session(sess: String, id: int):
-	emit_signal("send_session", id, sess)
+	emit_signal("send_session_forward", id, sess)
 
 func send_candidate(cand: String, id: int):
-	emit_signal("send_candidate", id, cand)
+	emit_signal("send_candidate_forward", id, cand)
 
 func create_world(config):
-	.create_world(config)
-	own_player = preload("res://entities/player.tscn").instance()
+	super.create_world(config)
+	own_player = preload("res://entities/player.tscn").instantiate()
 	own_player.username = get_parent().menu.usersettings["username"]
 	player_characters[own_id]=own_player
 	own_player.global_position = get_spawn_position(own_id)
 	own_player.color = get_free_color_and_set()
-	world.get_node('Mapa/YSort').add_child(own_player)
+	world.get_node('Mapa/Node2D').add_child(own_player)
 	emit_signal("joined_room")
 	set_game_settings(gamesettings)
 	world.get_node("Mapa/lobby/start").add_to_group("interactable")
@@ -92,7 +92,7 @@ func recreate_world():
 		init_dict[ch.owner_id]["pos"]=get_spawn_position(ch.owner_id)
 		init_dict[ch.owner_id]["imp"]=false
 		init_dict[ch.owner_id]["dead"]=false
-	.recreate_world()
+	super.recreate_world()
 	taken_colors=0
 	player_characters[0].set_init_data(init_dict[0])
 	set_color_taken(own_player.color)
@@ -105,9 +105,9 @@ func recreate_world():
 
 func spawn_player(id: int, init_data: Dictionary = {}):
 	if !connected_clients.has(id): return
-	var new_character = preload("res://entities/dummyplayer.tscn").instance()
+	var new_character = preload("res://entities/dummyplayer.tscn").instantiate()
 	new_character.owner_id = id
-	if init_data.empty():
+	if init_data.is_empty():
 		new_character.username = connected_clients[id].config.username
 		new_character.global_position = get_spawn_position(id)
 		new_character.color = get_free_color_and_set()
@@ -115,8 +115,8 @@ func spawn_player(id: int, init_data: Dictionary = {}):
 		new_character.set_init_data(init_data)
 		set_color_taken(new_character.color)
 	player_characters[id]=new_character
-	connected_clients[id].connect("player_character_sync", new_character, "set_sync_data")
-	world.get_node('Mapa/YSort').add_child(new_character)
+	connected_clients[id].connect("player_character_sync", Callable(new_character, "set_sync_data"))
+	world.get_node('Mapa/Node2D').add_child(new_character)
 	var joining_player_init_data = new_character.generate_init_data()
 	for cid in connected_clients:
 		var c = connected_clients[cid]
@@ -150,7 +150,7 @@ func kick(id: int):
 		player_characters[id].queue_free()
 # warning-ignore:return_value_discarded
 		player_characters.erase(id)
-	emit_signal("kick", id)
+	emit_signal("kick_player", id)
 	check_winning_conditions()
 
 func check_winning_conditions():
@@ -182,6 +182,7 @@ func check_winning_conditions():
 			end_game(gamestate_params)
 
 func _process(_delta):
+	super._process(_delta)
 	var sync_data := Dictionary()
 	for pc in player_characters.values():
 		sync_data[pc.owner_id]=pc.generate_sync_data()
@@ -190,7 +191,7 @@ func _process(_delta):
 			c.send_player_character_sync_data(sync_data)
 
 func kill(dead: int, pos: Vector2, spawnbody: bool=true, killer: int = -1):
-	.kill(dead, pos, spawnbody, killer)
+	super.kill(dead, pos, spawnbody, killer)
 	check_winning_conditions()
 
 func request_meeting(dead: int):
@@ -305,7 +306,7 @@ func handle_gui_sync_request(gui_name: String, gui_data):
 
 func handle_game_settings(settings):
 	Globals.save_file("user://gs.settings", settings)
-	.handle_game_settings(settings)
+	super.handle_game_settings(settings)
 
 func set_game_settings(settings):
 	for c in connected_clients.values():
@@ -363,7 +364,7 @@ func set_meeting_state(state):
 		sync_gamestate()
 		end_meeting()
 		handle_kill_request(votingwinnerid, false)
-	else: .set_meeting_state(state)
+	else: super.set_meeting_state(state)
 
 func request_end_game():
 	gamestate=LOBBY
@@ -374,11 +375,11 @@ func request_end_game():
 	recreate_world()
 
 func end_game(crew_win: bool):
-	.end_game(crew_win)
-	yield(get_tree().create_timer(1.0), "timeout")
+	super.end_game(crew_win)
+	await get_tree().create_timer(1.0).timeout
 	request_end_game()
 
 func tasksync(done: int, all: int):
 	for c in  connected_clients.values():
 		c.send_tasks_done(done, all)
-	.tasksync(done, all)
+	super.tasksync(done, all)

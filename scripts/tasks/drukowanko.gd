@@ -11,5 +11,5 @@ func _on_TextureButton_pressed():
 	$ColorRect2.visible = false
 	$AnimationPlayer/ProgressBar.visible = true
 	$AnimationPlayer.play("print")
-	yield($AnimationPlayer, "animation_finished")
+	await $AnimationPlayer.animation_finished
 	TaskWithGUI.TaskWithGUICompleteTask(self)

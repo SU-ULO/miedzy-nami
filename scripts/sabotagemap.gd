@@ -11,7 +11,7 @@ var bars
 
 func _ready():
 	for i in $Control.get_children():
-		i.connect("pressed", self, "sabotage_start", [i.name])
+		i.connect("pressed", Callable(self, "sabotage_start").bind(i.name))
 	bars = []
 	for i in $Control.get_children():
 		bars.push_back(i.get_child(0))

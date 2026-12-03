@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class GEOkamienie : TaskWithGUI
+public partial class GEOkamienie : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

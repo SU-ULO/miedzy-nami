@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://scripts/tasks/INF-Update.gd" type="Script" id=1]
-[ext_resource path="res://textures/monitor.svg" type="Texture" id=2]
-[ext_resource path="res://fonts/PottaOne-Regular2.tres" type="DynamicFont" id=3]
-[ext_resource path="res://fonts/PottaOne-Regular.tres" type="DynamicFont" id=4]
-[ext_resource path="res://textures/Tux-simple.svg" type="Texture" id=5]
+[ext_resource path="res://textures/monitor.svg" type="Texture2D" id=2]
+[ext_resource path="res://fonts/PottaOne-Regular2.tres" type="FontFile" id=3]
+[ext_resource path="res://fonts/PottaOne-Regular.tres" type="FontFile" id=4]
+[ext_resource path="res://textures/Tux-simple.svg" type="Texture2D" id=5]
 
 [sub_resource type="Animation" id=1]
 resource_name = "tux_scale"
@@ -16,8 +16,8 @@ tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0.15 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0.15 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 1,
 "values": [ true ]
 }
@@ -28,8 +28,8 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0.5, 10 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array( 0.5, 10 ),
+"transitions": PackedFloat32Array( 1, 1 ),
 "update": 0,
 "values": [ 0.0, 100.0 ]
 }
@@ -40,30 +40,30 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"points": PoolRealArray( 0, -0.25, 0, 4, 40, 99, -1, -13, 1, 0, 100, -7, -1, 0.25, 0 ),
-"times": PoolRealArray( 0.5, 7, 10 )
+"points": PackedFloat32Array( 0, -0.25, 0, 4, 40, 99, -1, -13, 1, 0, 100, -7, -1, 0.25, 0 ),
+"times": PackedFloat32Array( 0.5, 7, 10 )
 }
 tracks/3/type = "value"
-tracks/3/path = NodePath("AnimationPlayer/Tux-simple:rect_position")
+tracks/3/path = NodePath("AnimationPlayer/Tux-simple:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/imported = false
 tracks/3/enabled = true
 tracks/3/keys = {
-"times": PoolRealArray( 0, 0.15 ),
-"transitions": PoolRealArray( 1, 5.09824 ),
+"times": PackedFloat32Array( 0, 0.15 ),
+"transitions": PackedFloat32Array( 1, 5.09824 ),
 "update": 0,
 "values": [ Vector2( 840, 320 ), Vector2( 900, 360 ) ]
 }
 tracks/4/type = "value"
-tracks/4/path = NodePath("AnimationPlayer/Tux-simple:rect_scale")
+tracks/4/path = NodePath("AnimationPlayer/Tux-simple:scale")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/keys = {
-"times": PoolRealArray( 0, 0.15 ),
-"transitions": PoolRealArray( 1, 5.09824 ),
+"times": PackedFloat32Array( 0, 0.15 ),
+"transitions": PackedFloat32Array( 1, 5.09824 ),
 "update": 0,
 "values": [ Vector2( 0.4, 0.4 ), Vector2( 0.2, 0.2 ) ]
 }
@@ -71,8 +71,8 @@ tracks/4/keys = {
 [node name="Control" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -3.30195
-margin_right = -3.302
+offset_left = -3.30195
+offset_right = -3.302
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -82,9 +82,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -431.0
-margin_top = -293.0
-rect_scale = Vector2( 2, 2 )
+offset_left = -431.0
+offset_top = -293.0
+scale = Vector2( 2, 2 )
 texture = ExtResource( 2 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -95,12 +95,13 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -75.5
-margin_top = -93.0
-margin_right = 224.5
-margin_bottom = 7.0
-rect_scale = Vector2( 0.5, 0.5 )
-custom_fonts/font = ExtResource( 4 )
+offset_left = -75.5
+offset_top = -93.0
+offset_right = 224.5
+offset_bottom = 7.0
+scale = Vector2( 0.5, 0.5 )
+theme_override_fonts/font = ExtResource( 4 )
+theme_override_font_sizes/font_size = 54
 text = "UPDATE"
 script = ExtResource( 1 )
 __meta__ = {
@@ -118,11 +119,11 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -301.0
-margin_top = -20.0
-margin_right = 301.0
-margin_bottom = 20.0
-custom_fonts/font = ExtResource( 3 )
+offset_left = -301.0
+offset_top = -20.0
+offset_right = 301.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource( 3 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -132,11 +133,11 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -120.0
-margin_top = -220.0
-margin_right = 480.0
-margin_bottom = 480.0
-rect_scale = Vector2( 0.4, 0.4 )
+offset_left = -120.0
+offset_top = -220.0
+offset_right = 480.0
+offset_bottom = 480.0
+scale = Vector2( 0.4, 0.4 )
 texture = ExtResource( 5 )
 __meta__ = {
 "_edit_use_anchors_": false

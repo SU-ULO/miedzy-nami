@@ -13,9 +13,9 @@ var taskList = []
 var taskIcons = []
 
 func _ready():
-	icon = res.instance()
+	icon = res.instantiate()
 	self.add_child(icon)
-	map_center = get_node("Position2D").position
+	map_center = get_node("Marker2D").position
 
 func _process(_delta):
 	if player != null:
@@ -27,7 +27,7 @@ func addTasks():
 	
 	if not get_tree().get_root().get_node("Start").network.comms_disabled:
 		for task in taskList:
-			taskIcons.append(task_icon.instance())
+			taskIcons.append(task_icon.instantiate())
 			node.add_child(taskIcons.back())
 			taskIcons.back().position = map_center + task.position * map_scale/2
 

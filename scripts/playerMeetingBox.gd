@@ -1,9 +1,9 @@
 extends Control
 
-onready var vote = load("res://gui/meeting/Vote.tscn")
+@onready var vote = load("res://gui/meeting/Vote.tscn")
 
 var id
-var color setget set_color
+var color : set = set_color
 var totalvotes = 0
 var confirm:bool = false
 
@@ -14,15 +14,15 @@ func _on_Control_pressed():
 
 func set_color(col):
 	color = Color(col)
-	get_node("Button/C").get_stylebox("panel", "").bg_color = color
+	get_node("Button/C").get_theme_stylebox("panel", "").bg_color = color
 
 func set_vote(col):
 	var path
 	if totalvotes < 5: path = "Button/V/H1"
 	else: path = "Button/V/H2"
 	totalvotes += 1
-	var instance = vote.instance()
-	instance.get_stylebox("panel", "").bg_color = Color(col)
+	var instance = vote.instantiate()
+	instance.get_theme_stylebox("panel", "").bg_color = Color(col)
 	get_node(path).add_child(instance)
 
 func set_vote_visibility(state):

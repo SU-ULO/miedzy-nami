@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class JEZtablica : TaskWithGUI
+public partial class JEZtablica : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

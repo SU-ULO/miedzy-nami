@@ -6,13 +6,13 @@ func _ready():
 	#currLook = get_parent().currLook
 	pass
 func stopWalk():
-	$body.playing = false
-	$spodnie.playing = false
-	$"clothes-top".playing = false
-	$face/eyes.playing = false
-	$"face/eyes/eye-bonus".playing = false
-	$face/nose.playing = false
-	$face/mouth.playing = false
+	$body.stop()
+	$spodnie.stop()
+	$"clothes-top".stop()
+	$face/eyes.stop()
+	$"face/eyes/eye-bonus".stop()
+	$face/nose.stop()
+	$face/mouth.stop()
 	$body.frame = 1
 	$spodnie.frame = 1
 	$"clothes-top".frame = 1
@@ -23,83 +23,83 @@ func stopWalk():
 	$face/acc.frame = 1
 
 func startWalk():
-	$body.playing = true
-	$spodnie.playing = true
-	$"clothes-top".playing = true
-	$face/eyes.playing = true
-	$"face/eyes/eye-bonus".playing = true
-	$face/nose.playing = true
-	$face/mouth.playing = true
-	$face/acc.playing = true
+	$body.play()
+	$spodnie.play()
+	$"clothes-top".play()
+	$face/eyes.play()
+	$"face/eyes/eye-bonus".play()
+	$face/nose.play()
+	$face/mouth.play()
+	$face/acc.play()
 
 func loadLook():
 	$spodnie.visible = currLook.hasBottom
-	for i in $"clothes-top".frames.get_animation_names():
-		$"clothes-top".frames.clear(i)
+	for i in $"clothes-top".sprite_frames.get_animation_names():
+		$"clothes-top".sprite_frames.clear(i)
 
-	for i in $body.frames.get_animation_names():
-		$body.frames.clear(i)
+	for i in $body.sprite_frames.get_animation_names():
+		$body.sprite_frames.clear(i)
 		
-	for i in $face/eyes.frames.get_animation_names():
-		$face/eyes.frames.clear(i)
+	for i in $face/eyes.sprite_frames.get_animation_names():
+		$face/eyes.sprite_frames.clear(i)
 	
-	for i in $"face/eyes/eye-bonus".frames.get_animation_names():
-		$"face/eyes/eye-bonus".frames.clear(i)
+	for i in $"face/eyes/eye-bonus".sprite_frames.get_animation_names():
+		$"face/eyes/eye-bonus".sprite_frames.clear(i)
 		
-	for i in $face/nose.frames.get_animation_names():
-		$face/nose.frames.clear(i)
+	for i in $face/nose.sprite_frames.get_animation_names():
+		$face/nose.sprite_frames.clear(i)
 		
-	for i in $face/mouth.frames.get_animation_names():
-		$face/mouth.frames.clear(i)
+	for i in $face/mouth.sprite_frames.get_animation_names():
+		$face/mouth.sprite_frames.clear(i)
 	
-	for i in $face/acc.frames.get_animation_names():
-		$face/acc.frames.clear(i)		
+	for i in $face/acc.sprite_frames.get_animation_names():
+		$face/acc.sprite_frames.clear(i)		
 		
-	for i in $wlosy/hair.frames.get_animation_names():
-		$wlosy/hair.frames.clear(i)	
+	for i in $wlosy/hair.sprite_frames.get_animation_names():
+		$wlosy/hair.sprite_frames.clear(i)	
 				
-	$body.frames.add_frame("walk side", load(currLook.getBodyPath(2)))
-	$body.frames.add_frame("walk side", load(currLook.getBodyPath(1)))
-	$body.frames.add_frame("walk side", load(currLook.getBodyPath(3)))
-	$body.frames.add_frame("walk side", load(currLook.getBodyPath(1)))
-	$body.frames.add_frame("walk front", load(currLook.getBodyPath(4)))
-	$body.frames.add_frame("walk back", load(currLook.getBodyPath(4)))
-	$"clothes-top".frames.add_frame("walk front", load(currLook.getTopClotes(2, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk front", load(currLook.getTopClotes(1, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk front", load(currLook.getTopClotes(3, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk front", load(currLook.getTopClotes(1, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk side", load(currLook.getTopClotes(5, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk side", load(currLook.getTopClotes(4, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk side", load(currLook.getTopClotes(6, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk side", load(currLook.getTopClotes(4, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk back", load(currLook.getTopClotes(8, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk back", load(currLook.getTopClotes(7, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk back", load(currLook.getTopClotes(9, get_parent().color)))
-	$"clothes-top".frames.add_frame("walk back", load(currLook.getTopClotes(7, get_parent().color)))
+	$body.sprite_frames.add_frame("walk side", load(currLook.getBodyPath(2)))
+	$body.sprite_frames.add_frame("walk side", load(currLook.getBodyPath(1)))
+	$body.sprite_frames.add_frame("walk side", load(currLook.getBodyPath(3)))
+	$body.sprite_frames.add_frame("walk side", load(currLook.getBodyPath(1)))
+	$body.sprite_frames.add_frame("walk front", load(currLook.getBodyPath(4)))
+	$body.sprite_frames.add_frame("walk back", load(currLook.getBodyPath(4)))
+	$"clothes-top".sprite_frames.add_frame("walk front", load(currLook.getTopClotes(2, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk front", load(currLook.getTopClotes(1, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk front", load(currLook.getTopClotes(3, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk front", load(currLook.getTopClotes(1, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk side", load(currLook.getTopClotes(5, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk side", load(currLook.getTopClotes(4, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk side", load(currLook.getTopClotes(6, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk side", load(currLook.getTopClotes(4, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk back", load(currLook.getTopClotes(8, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk back", load(currLook.getTopClotes(7, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk back", load(currLook.getTopClotes(9, get_parent().color)))
+	$"clothes-top".sprite_frames.add_frame("walk back", load(currLook.getTopClotes(7, get_parent().color)))
 	$face.texture = load(currLook.getSkinPath())
-	$face/eyes.frames.add_frame("front", load(currLook.getEyePath(1)))
-	$face/eyes.frames.add_frame("side", load(currLook.getEyePath(2)))
+	$face/eyes.sprite_frames.add_frame("front", load(currLook.getEyePath(1)))
+	$face/eyes.sprite_frames.add_frame("side", load(currLook.getEyePath(2)))
 	if currLook.getEyeBonusPath() != "przykromi":
 		$"face/eyes/eye-bonus".visible = true
-		$"face/eyes/eye-bonus".frames.add_frame("front", load(currLook.getEyeBonusPath(1)))
-		$"face/eyes/eye-bonus".frames.add_frame("side", load(currLook.getEyeBonusPath(2)))
+		$"face/eyes/eye-bonus".sprite_frames.add_frame("front", load(currLook.getEyeBonusPath(1)))
+		$"face/eyes/eye-bonus".sprite_frames.add_frame("side", load(currLook.getEyeBonusPath(2)))
 	else:
 		$"face/eyes/eye-bonus".visible = false
 	$spodnie.frame = 0
 	$body.frame = 0
 	$"clothes-top".frame = 0
-	$body.playing = 1
-	$spodnie.playing = 1
-	$"clothes-top".playing = 1
-	$face/nose.frames.add_frame("front", load(currLook.getNosePath()))
-	$face/nose.frames.add_frame("side", load(currLook.getNosePath(2)))
-	$face/mouth.frames.add_frame("front", load(currLook.getMouthPath()))
-	$face/mouth.frames.add_frame("side", load(currLook.getMouthPath(2)))
-	$face/acc.frames.add_frame("front", load(currLook.getAccPath()))
-	$face/acc.frames.add_frame("side", load(currLook.getAccPath(2)))
-	$wlosy/hair.frames.add_frame("front", load(currLook.getHairPath()))
-	$wlosy/hair.frames.add_frame("side", load(currLook.getHairPath(2)))
-	$wlosy/hair.frames.add_frame("back", load(currLook.getHairPath(3)))
+	$body.play()
+	$spodnie.play()
+	$"clothes-top".play()
+	$face/nose.sprite_frames.add_frame("front", load(currLook.getNosePath()))
+	$face/nose.sprite_frames.add_frame("side", load(currLook.getNosePath(2)))
+	$face/mouth.sprite_frames.add_frame("front", load(currLook.getMouthPath()))
+	$face/mouth.sprite_frames.add_frame("side", load(currLook.getMouthPath(2)))
+	$face/acc.sprite_frames.add_frame("front", load(currLook.getAccPath()))
+	$face/acc.sprite_frames.add_frame("side", load(currLook.getAccPath(2)))
+	$wlosy/hair.sprite_frames.add_frame("front", load(currLook.getHairPath()))
+	$wlosy/hair.sprite_frames.add_frame("side", load(currLook.getHairPath(2)))
+	$wlosy/hair.sprite_frames.add_frame("back", load(currLook.getHairPath(3)))
 	if $wlosy/hair.animation == "side":
 		$wlosy/hair.position.y = 340
 		if $wlosy/hair.flip_h == false:
