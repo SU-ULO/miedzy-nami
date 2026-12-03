@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class Sabotage4TriggerLogic : Node
+public partial class Sabotage4TriggerLogic : Node
 {
     public static int currentlyPressed = 0;
     public static int needed = 2;
@@ -9,8 +9,8 @@ public class Sabotage4TriggerLogic : Node
     public override void _Ready()
     {
         Node network = (Node)GetTree().GetRoot().GetNode("Start").Get("network");
-        network.Connect("gui_sync", this, "HandleGUISync");
-        network.Connect("sabotage", this, "Cleanup");
+        network.Connect("gui_sync", new Callable(this, "HandleGUISync"));
+        network.Connect("sabotage", new Callable(this, "Cleanup"));
     }
     
     public void Cleanup(int type)
@@ -19,7 +19,7 @@ public class Sabotage4TriggerLogic : Node
             currentlyPressed = 0;
     }
     
-    public void HandleGUISync(string guiName, Godot.Collections.Dictionary<String, object> data)
+    public void HandleGUISync(string guiName, Godot.Collections.Dictionary<string, Variant> data)
     {
         Node network = (Node)GetTree().GetRoot().GetNode("Start").Get("network");
         if(guiName == "sabotage4")

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=2]
 
-[ext_resource path="res://textures/dekoracje/polka_na_ksiazki.png" type="Texture" id=1]
+[ext_resource path="res://textures/dekoracje/polka_na_ksiazki.png" type="Texture2D" id=1]
 
 [node name="polka" type="Node2D"]
 
@@ -10,9 +10,9 @@ scale = Vector2( 0.709287, 0.709287 )
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
 position = Vector2( -28.2292, -287.938 )
-polygon = PoolVector2Array( -802.6, 1268.51, -802.6, -905.875, 545.708, -918.535, 567.863, 1271.67 )
+polygon = PackedVector2Array( -802.6, 1268.51, -802.6, -905.875, 545.708, -918.535, 567.863, 1271.67 )
 
-[node name="Sprite" type="Sprite" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2( 786.477, 498.313 )
 scale = Vector2( 2.127, 2.127 )
 texture = ExtResource( 1 )

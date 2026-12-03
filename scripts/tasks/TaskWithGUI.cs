@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class TaskWithGUI : Task, IInteractable
+public partial class TaskWithGUI : Task, IInteractable
 {
     
     public virtual string GetResourceLocation()
@@ -21,7 +21,7 @@ public class TaskWithGUI : Task, IInteractable
         AddToGroup("tasks");
     }
     
-    public static void TaskWithGUICompleteTask(Control gui)
+    public static void TaskWithGUICompleteTask(Node gui)
     {
         TaskWithGUIEnumerate(gui);
         // try enumerating the parent groups too
@@ -53,7 +53,7 @@ public class TaskWithGUI : Task, IInteractable
         }
     }
     
-    public static Task GetTaskFromControl(Control c)
+    public static Task GetTaskFromControl(Node c)
     {
         if(c == null)
             return null;
@@ -90,7 +90,7 @@ public class TaskWithGUI : Task, IInteractable
         // Open the specifed GUI by the resource path
         // To change which GUI is being opened, create a class overriding GetResourceLocation
         Resource gui = ResourceLoader.Load(GetResourceLocation());
-        Node guiInstance = ((PackedScene)gui).Instance();
+        Node guiInstance = ((PackedScene)gui).Instantiate();
         guiInstance.AddToGroup("gui_task_"+taskID);
         body.GetNode("GUI").Call("add_to_canvas", guiInstance);
         this.player = body;

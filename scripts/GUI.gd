@@ -1,13 +1,13 @@
 extends Node2D
 
-onready var player = get_owner()
+@onready var player = get_owner()
 
 # canvas for non persistent GUI elements such as task GUIs or other popups
-onready var IC = get_node("InteractionCanvas")
+@onready var IC = get_node("InteractionCanvas")
 # canvas for persistent GUI elements (no option to add nodes to that canvas etc.)
-onready var PC = get_node("PlayerCanvas")
+@onready var PC = get_node("PlayerCanvas")
 # close button for Tasks and other interactions (but not for maps)
-onready var CB = get_node("CloseButton")
+@onready var CB = get_node("CloseButton")
 
 var currentGUI:Node = null
 var isInstance:bool = true

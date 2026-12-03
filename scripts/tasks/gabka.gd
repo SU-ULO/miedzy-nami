@@ -1,4 +1,4 @@
-extends Sprite
+extends Sprite2D
 
 var clickDelta = Vector2()
 var pressed: bool = false

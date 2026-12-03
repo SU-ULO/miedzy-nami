@@ -5,9 +5,9 @@ var net
 
 func _ready():
 	for i in $buttons.get_children():
-		i.connect("pressed", self, "changeColor", [i.name])
+		i.connect("pressed", Callable(self, "changeColor").bind(i.name))
 	net = get_tree().get_root().get_node("Start").network
-	net.connect("color_taken", self, "update_colors")
+	net.connect("color_taken", Callable(self, "update_colors"))
 	update_colors()
 func changeColor(newcolor):
 	color = newcolor
@@ -18,13 +18,13 @@ func changeColor(newcolor):
 func update_colors():
 	for i in $buttons.get_children():
 		if net.is_color_taken(int(i.name)) && !i.name == str(color):
-			$iksy.get_node(i.name).modulate = Color(0, 0, 0, 1)
+			$iksy.get_node(NodePath(i.name)).modulate = Color(0, 0, 0, 1)
 			i.disabled = true
 		else:
-			$iksy.get_node(i.name).modulate = Color(0, 0, 0, 0)
+			$iksy.get_node(NodePath(i.name)).modulate = Color(0, 0, 0, 0)
 			i.disabled = false
 	clear_modulate()
-	$buttons.get_node(str(color)).modulate = Color(0.43, 0.43, 0.43)
+	$buttons.get_node(NodePath(str(color))).modulate = Color(0.43, 0.43, 0.43)
 func clear_modulate():
 	for i in $buttons.get_children():
 		i.modulate = Color(1, 1, 1)

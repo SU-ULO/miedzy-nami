@@ -18,8 +18,8 @@ func _on_OptionsAcceptButton_pressed():
 	get_parent().open_main()
 
 func toggle_borderless():
-	var temp = OS.get_current_screen()
-	OS.window_size = OS.get_screen_size()
-	OS.window_position = Vector2(0,0)
-	OS.set_current_screen(temp)
-	OS.window_borderless = !OS.window_borderless
+	var temp = get_window().get_current_screen()
+	get_window().size = DisplayServer.screen_get_size()
+	get_window().position = Vector2(0,0)
+	get_window().set_current_screen(temp)
+	get_window().borderless = !get_window().borderless

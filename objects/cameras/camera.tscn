@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=2]
 
-[ext_resource path="res://textures/dekoracje/kamera.png" type="Texture" id=1]
+[ext_resource path="res://textures/dekoracje/kamera.png" type="Texture2D" id=1]
 [ext_resource path="res://scripts/vents-and-cameras/camera.gd" type="Script" id=2]
-[ext_resource path="res://textures/lightmask2.png" type="Texture" id=3]
-[ext_resource path="res://textures/dekoracje/kamera-active.png" type="Texture" id=4]
+[ext_resource path="res://textures/lightmask2.png" type="Texture2D" id=3]
+[ext_resource path="res://textures/dekoracje/kamera-active.png" type="Texture2D" id=4]
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
@@ -14,20 +14,21 @@ animations = [ {
 } ]
 
 [sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 958.23, 540.089 )
+size = Vector2( 1916.46, 1080.18 )
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource( 2 )
 
 [node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
 light_mask = -2147483647
 anchor_mode = 0
-zoom = Vector2( 2.5, 2.5 )
+zoom = Vector2( 0.4, 0.4 )
 
-[node name="camera-sprite" type="AnimatedSprite" parent="."]
+[node name="camera-sprite" type="AnimatedSprite2D" parent="."]
 position = Vector2( 1831.53, 37.452 )
 scale = Vector2( 0.135, 0.135 )
-frames = SubResource( 1 )
+sprite_frames = SubResource( 1 )
 flip_h = true
 
 [node name="Area2D" type="Area2D" parent="."]
@@ -36,10 +37,10 @@ flip_h = true
 position = Vector2( 960, 540 )
 shape = SubResource( 2 )
 
-[node name="Light2D" type="Light2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="."]
 visible = false
 position = Vector2( 960, 540 )
 texture = ExtResource( 3 )
-mode = 2
+blend_mode = 2
 [connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_Area2D_body_exited"]

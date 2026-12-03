@@ -8,14 +8,14 @@ var scalee = 1
 
 func _ready():
 	# warning-ignore:return_value_discarded
-	$arr_up.connect("increment", self, "increment")
+	$arr_up.connect("increment", Callable(self, "increment"))
 	# warning-ignore:return_value_discarded
-	$arr_down.connect("decrement", self, "decrement")
+	$arr_down.connect("decrement", Callable(self, "decrement"))
 	rng.randomize()
 	scalee *= rng.randf_range(0.6, 1.2)
-	$bloczek.rect_scale *= Vector2(scalee, scalee)  
-	$bloczek.rect_position.x -=  ($koniec.position.x - $poczatek.position.x) * scalee - $koniec.position.x + $poczatek.position.x
-	$wynik.text = str(floor(rng.randf_range($bloczek.rect_size.x * scalee/3, $bloczek.rect_size.x * scalee/3 * 2)))
+	$bloczek.scale *= Vector2(scalee, scalee)  
+	$bloczek.position.x -=  ($koniec.position.x - $poczatek.position.x) * scalee - $koniec.position.x + $poczatek.position.x
+	$wynik.text = str(floor(rng.randf_range($bloczek.size.x * scalee/3, $bloczek.size.x * scalee/3 * 2)))
 
 func _process(_delta):
 	$Label.text = str(floor( ($mainpart/ruchome1/pozycja.global_position.x - $"mainpart/0".global_position.x) * 150 / ($"mainpart/150".global_position.x - $"mainpart/0".global_position.x)) )
@@ -33,8 +33,8 @@ func decrement():
 	
 func checkWin():
 	if goodpos && $wynik.text == $Label.text:
-		$arr_up.disconnect("increment", self, "increment")
-		$arr_down.disconnect("decrement", self, "decrement")
+		$arr_up.disconnect("increment", Callable(self, "increment"))
+		$arr_down.disconnect("decrement", Callable(self, "decrement"))
 		$Timer.start()
-		yield($Timer, "timeout")
+		await $Timer.timeout
 		TaskWithGUI.TaskWithGUICompleteTask(self)

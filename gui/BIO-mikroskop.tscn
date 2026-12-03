@@ -1,10 +1,10 @@
 [gd_scene load_steps=6 format=2]
 
-[ext_resource path="res://textures/dzdzownica.png" type="Texture" id=1]
+[ext_resource path="res://textures/dzdzownica.png" type="Texture2D" id=1]
 [ext_resource path="res://gui/podsceny/BIO-pokretelko.tscn" type="PackedScene" id=2]
 [ext_resource path="res://scripts/tasks/BIO-mikroskop.gd" type="Script" id=3]
 [ext_resource path="res://shaders/BIO-mikroskop.tres" type="Material" id=4]
-[ext_resource path="res://textures/rect833.png" type="Texture" id=5]
+[ext_resource path="res://textures/rect833.png" type="Texture2D" id=5]
 
 [node name="BIO-mikroskop" type="Control"]
 anchor_left = 0.5
@@ -22,12 +22,12 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -147.0
-margin_top = -184.0
-margin_right = 147.0
-margin_bottom = 184.0
+offset_left = -147.0
+offset_top = -184.0
+offset_right = 147.0
+offset_bottom = 184.0
 texture = ExtResource( 1 )
-expand = true
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -37,12 +37,12 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -885.0
-margin_top = -448.5
-margin_right = 885.0
-margin_bottom = 448.5
+offset_left = -885.0
+offset_top = -448.5
+offset_right = 885.0
+offset_bottom = 448.5
 texture = ExtResource( 5 )
-expand = true
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }

@@ -2,10 +2,10 @@ extends Control
 
 var rng = RandomNumberGenerator.new()
 
-onready var knob = get_node("Texture/Knob/Knob")
-onready var wave1_pos = get_node("Texture/wave1").global_position
-onready var wave2_pos = get_node("Texture/wave2").global_position
-onready var timer = get_node("Timer")
+@onready var knob = get_node("Texture2D/Knob/Knob")
+@onready var wave1_pos = get_node("Texture2D/wave1").global_position
+@onready var wave2_pos = get_node("Texture2D/wave2").global_position
+@onready var timer = get_node("Timer")
 
 const max_noise:float = 8.0
 const min_noise:float = -8.0
@@ -22,7 +22,7 @@ func _ready():
 		knob.full_rotations *= -1
 
 func _process(delta):
-	update()
+	queue_redraw()
 	x+=move*delta
 	
 func check(noise):
@@ -41,7 +41,7 @@ func _draw():
 
 func draw_sin(scale = 1, length = 500, resolution = 4, speed = 1, offset = Vector2(0, 0), noise_amount = 0, color = Color(1, 1, 1, 1)):
 	if abs(noise_amount) < 0.5: noise_amount = 0.5
-	var points = PoolVector2Array()
+	var points = PackedVector2Array()
 	for i in range(resolution * length):
 		var p1raw = i / resolution
 		var p2 = sin(p1raw * speed + x) + rng.randf_range(0, 0.4) * noise_amount - 0.2 * noise_amount

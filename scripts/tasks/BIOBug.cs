@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class BIOBug : TaskWithGUI
+public partial class BIOBug : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

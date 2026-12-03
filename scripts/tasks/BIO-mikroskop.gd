@@ -7,9 +7,9 @@ var checking = false
 
 var offset; var blur
 
-onready var offset_knob = get_node("Knob1/Knob")
-onready var blur_knob = get_node("Knob2/Knob")
-onready var correct_offset = $worm.rect_position
+@onready var offset_knob = get_node("Knob1/Knob")
+@onready var blur_knob = get_node("Knob2/Knob")
+@onready var correct_offset = $worm.position
 
 var rng = RandomNumberGenerator.new()
 
@@ -20,7 +20,7 @@ func _ready():
 	# randomize offset and blur
 	rng.randomize()
 	var random_offset = Vector2(rng.randf_range(100, 250) * ((rng.randi_range(0, 1) * 2) - 1), 0)
-	$worm.rect_position += random_offset; offset = $worm.rect_position
+	$worm.position += random_offset; offset = $worm.position
 	blur = rng.randf_range(10, 30) *((rng.randi_range(0, 1) * 2) - 1)
 
 func _process(_delta):
@@ -29,14 +29,14 @@ func _process(_delta):
 	var new_blur = blur - (blur_knob.prevangle + 2*PI*blur_knob.full_rotations)
 	
 	# set new values to image
-	$worm.rect_position.x = offset.x + new_offset * knob_sensitivity
-	$worm.material.set_shader_param("radius", new_blur * knob_sensitivity * 0.1)
+	$worm.position.x = offset.x + new_offset * knob_sensitivity
+	$worm.material.set_shader_parameter("radius", new_blur * knob_sensitivity * 0.1)
 	
 	# check win
 	if abs(new_blur) < 0.6 * accepted_incorectness: blur_set = true
 	else: blur_set = false
 	
-	if abs(correct_offset.x - $worm.rect_position.x) < 10 * accepted_incorectness: offset_set = true
+	if abs(correct_offset.x - $worm.position.x) < 10 * accepted_incorectness: offset_set = true
 	else: offset_set = false
 	
 	if offset_set and blur_set and !checking: checkWin()
@@ -44,5 +44,5 @@ func _process(_delta):
 func checkWin():
 	checking = true
 	$Timer.start()
-	yield($Timer, "timeout")
+	await $Timer.timeout
 	TaskWithGUI.TaskWithGUICompleteTask(self)

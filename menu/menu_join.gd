@@ -18,7 +18,7 @@ func update_servers(list):
 				elif s["gameinprogress"]:
 					game_in_progress()
 				else:
-					get_parent().request_join_server(joining_key)
+					get_parent()._on_request_join_server_requested(joining_key)
 				return
 		no_server()
 

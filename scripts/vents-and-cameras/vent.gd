@@ -1,10 +1,10 @@
 extends StaticBody2D
 
-export var link = [] # array of nodepaths the vent is supposed to link to
+@export var link = [] # array of nodepaths the vent is supposed to link to
 var pos = [] # positions of nodes from array above
 
 # variables for arrows instancing
-onready var arrow = preload("res://objects/vents/arrow.tscn")
+@onready var arrow = preload("res://objects/vents/arrow.tscn")
 const radius = 150
 
 func enter(body):
@@ -23,7 +23,7 @@ func enter(body):
 	# put arrows on circle perimeter of const radius specified above
 	# and centered on vent
 	for item in pos:
-		$arrows.add_child(arrow.instance())
+		$arrows.add_child(arrow.instantiate())
 		instance = $arrows.get_child(iter)
 		angle = item.angle_to_point(self.position)
 		

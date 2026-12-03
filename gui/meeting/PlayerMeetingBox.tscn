@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=2]
 
-[ext_resource path="res://fonts/OpenSans-Bold.ttf" type="DynamicFontData" id=1]
+[ext_resource path="res://fonts/OpenSans-Bold.ttf" type="FontFile" id=1]
 [ext_resource path="res://scripts/playerMeetingBox.gd" type="Script" id=3]
 [ext_resource path="res://gui/meeting/Vote.tscn" type="PackedScene" id=4]
 [ext_resource path="res://gui/meeting/greenbutton.tscn" type="PackedScene" id=5]
@@ -46,8 +46,8 @@ border_width_right = 5
 border_width_bottom = 5
 border_color = Color( 0.443137, 0.34902, 0.301961, 1 )
 
-[sub_resource type="DynamicFont" id=5]
-size = 48
+[sub_resource type="FontFile" id=5]
+fixed_size = 48
 font_data = ExtResource( 1 )
 
 [sub_resource type="StyleBoxFlat" id=6]
@@ -61,9 +61,9 @@ border_width_bottom = 5
 border_color = Color( 0.443137, 0.34902, 0.301961, 1 )
 
 [node name="Control" type="Control"]
-margin_right = 500.0
-margin_bottom = 80.0
-rect_min_size = Vector2( 500, 80 )
+offset_right = 500.0
+offset_bottom = 80.0
+custom_minimum_size = Vector2( 500, 80 )
 script = ExtResource( 3 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -72,10 +72,10 @@ __meta__ = {
 [node name="Button" type="Button" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_styles/hover = SubResource( 1 )
-custom_styles/pressed = SubResource( 2 )
-custom_styles/disabled = SubResource( 3 )
-custom_styles/normal = SubResource( 7 )
+theme_override_styles/hover = SubResource( 1 )
+theme_override_styles/pressed = SubResource( 2 )
+theme_override_styles/disabled = SubResource( 3 )
+theme_override_styles/normal = SubResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -85,13 +85,14 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-margin_left = -430.0
-margin_top = -40.0
-margin_bottom = 40.0
-custom_fonts/font = SubResource( 5 )
-custom_colors/font_color = Color( 0.443137, 0.34902, 0.301961, 1 )
+offset_left = -430.0
+offset_top = -40.0
+offset_bottom = 40.0
+theme_override_fonts/font = SubResource( 5 )
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color( 0.443137, 0.34902, 0.301961, 1 )
 text = "username"
-valign = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -100,18 +101,18 @@ __meta__ = {
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -232.0
-margin_top = 10.0
-margin_right = -10.0
-margin_bottom = -10.0
+offset_left = -232.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="H2" type="HBoxContainer" parent="Button/V"]
 visible = false
-margin_right = 222.0
-margin_bottom = 28.0
+offset_right = 222.0
+offset_bottom = 28.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 2
@@ -121,8 +122,8 @@ __meta__ = {
 
 [node name="H1" type="HBoxContainer" parent="Button/V"]
 visible = false
-margin_right = 222.0
-margin_bottom = 60.0
+offset_right = 222.0
+offset_bottom = 60.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 2
@@ -134,44 +135,44 @@ __meta__ = {
 visible = false
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_left = -5.0
-margin_top = -5.0
-margin_right = 15.0
-margin_bottom = 15.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 15.0
+offset_bottom = 15.0
 
 [node name="C" parent="Button" instance=ExtResource( 4 )]
 anchor_top = 0.5
 anchor_right = 0.0
 anchor_bottom = 0.5
-margin_left = 20.0
-margin_top = -21.0
-margin_right = 62.0
-margin_bottom = 21.0
-custom_styles/panel = SubResource( 6 )
+offset_left = 20.0
+offset_top = -21.0
+offset_right = 62.0
+offset_bottom = 21.0
+theme_override_styles/panel = SubResource( 6 )
 
 [node name="CB" type="Control" parent="Button"]
 visible = false
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -161.0
+offset_left = -161.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="R" parent="Button/CB" instance=ExtResource( 6 )]
-margin_left = 32.0
-margin_top = 16.0
-margin_right = 96.0
-margin_bottom = 80.0
-rect_scale = Vector2( 0.75, 0.75 )
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 96.0
+offset_bottom = 80.0
+scale = Vector2( 0.75, 0.75 )
 
 [node name="G" parent="Button/CB" instance=ExtResource( 5 )]
-margin_left = 86.0
-margin_top = 16.0
-margin_right = 150.0
-margin_bottom = 80.0
-rect_scale = Vector2( 0.75, 0.75 )
+offset_left = 86.0
+offset_top = 16.0
+offset_right = 150.0
+offset_bottom = 80.0
+scale = Vector2( 0.75, 0.75 )
 [connection signal="pressed" from="Button" to="." method="_on_Control_pressed"]
 [connection signal="pressed" from="Button/CB/R" to="." method="_on_R_pressed"]
 [connection signal="pressed" from="Button/CB/G" to="." method="_on_G_pressed"]

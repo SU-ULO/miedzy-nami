@@ -5,7 +5,7 @@ var npcs = Array()
 var random_npcs_num = 10
 
 func _ready():
-	var ysort = $Mapa/YSort
+	var ysort = $Mapa/Node2D
 	var navpoints = Array()
 	
 	for c in $NavNPC/NavPoints.get_children():
@@ -17,9 +17,9 @@ func _ready():
 		var l = LookConfiguration.new()
 		var preloaded_npc = preload("res://entities/npc.tscn")
 		for i in range(random_npcs_num):
-			var rand_npc = preloaded_npc.instance()
+			var rand_npc = preloaded_npc.instantiate()
 			rand_npc.default_clothes=l.get_random()
-			rand_npc.default_name="Nikola Tesla nr "+String(i+1)
+			rand_npc.default_name="Nikola Tesla nr "+str(i+1)
 			rand_npc.default_color=randi()%14+1
 			rand_npc.speed_multiplier=0.4+randf()*0.5
 			ysort.add_child(rand_npc)

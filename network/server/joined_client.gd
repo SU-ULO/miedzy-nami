@@ -17,7 +17,8 @@ signal look_update(look)
 signal set_invisible(id, val)
 signal vote(id)
 
-func _init(conf: Dictionary).(conf):
+func _init(conf: Dictionary):
+	super(conf)
 	pass
 
 func handle_updates(input):

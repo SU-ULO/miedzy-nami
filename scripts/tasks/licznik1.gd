@@ -13,11 +13,11 @@ func _on_arr_up_button_down():
 	running = true
 	emit_signal("increment")
 	get_parent().get_node("Timer").start()
-	yield(get_parent().get_node("Timer"), "timeout")
+	await get_parent().get_node("Timer").timeout
 	while running:
 		emit_signal("increment")
 		get_parent().get_node("Timer2").start()
-		yield(get_parent().get_node("Timer2"), "timeout")
+		await get_parent().get_node("Timer2").timeout
 
 func _on_arr_up_button_up():
 	running = false

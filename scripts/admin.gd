@@ -6,8 +6,8 @@ var opened = false
 var players_count = {}
 var player
 
-onready var map_res = load("res://gui/admin.tscn")
-onready var player_icon_res = load("res://gui/podsceny/admin_player.tscn")
+@onready var map_res = load("res://gui/admin.tscn")
+@onready var player_icon_res = load("res://gui/podsceny/admin_player.tscn")
 var map = null
 var disabled = false
 
@@ -43,21 +43,21 @@ func update_map():
 		
 		if !disabled:
 			for _iter in range(players_count[data]):
-				map.get_node(path).add_child(player_icon_res.instance())
+				map.get_node(path).add_child(player_icon_res.instantiate())
 
 func Interact(body):
 	disabled = Globals.start.network.comms_disabled
 	player = body
-	player.connect("sabotage_event", self, "refresh_gui")
+	player.connect("sabotage_event", Callable(self, "refresh_gui"))
 	opened = true
-	map = map_res.instance()
+	map = map_res.instantiate()
 	map.get_node("off").visible =  disabled
 	body.get_node("GUI").add_to_canvas(map)
 
 func EndInteraction(_body):
 	if opened:
 		player.get_node("GUI").clear_canvas()
-		player.disconnect("sabotage_event", self, "refresh_gui")
+		player.disconnect("sabotage_event", Callable(self, "refresh_gui"))
 		player = null
 		map = null
 		opened = false

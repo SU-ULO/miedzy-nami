@@ -18,7 +18,7 @@ var chat_open = false
 
 func _ready():
 	network = get_tree().get_root().get_node("Start").network
-	network.connect("taskschange", self, "progress_update")
+	network.connect("taskschange", Callable(self, "progress_update"))
 	player = get_owner()
 	GUI = get_parent().get_parent()
 	
@@ -30,7 +30,7 @@ func updateTaskList():
 	var content = ""
 	if !comms:
 		for i in player.localTaskList:
-			content += i.ToString() 
+			content += i.call("ToString")
 			content += "\n"
 	print("updateing!")
 	$TaskPanel/VBoxContainer/tasklist.text = content
@@ -91,11 +91,11 @@ func checkKillability():
 func _on_gui_button_pressed(button_name):
 	if button_name == "sabotage" and ((player.currentInteraction != null and !player.currentInteraction.is_in_group("vents")) or player.currentInteraction == null):
 		if network.gamestate == NetworkManager.MEETING: return
-		var instance = sabotagemap["gui_res"].instance()
+		var instance = sabotagemap["gui_res"].instantiate()
 		instance.name = sabotagemap["gui_name"]
 		if GUI.replace_on_canvas(instance):
 			instance.player = player
-			player.connect("sabotage_event", instance, "updateMap")
+			player.connect("sabotage_event", Callable(instance, "updateMap"))
 			instance.sabotage = player.currentSabotage
 			instance.curr_time  = player.get_node("SabotageCooldown").time_left
 			instance.cooldown = player.sabotageCooldown
@@ -103,7 +103,7 @@ func _on_gui_button_pressed(button_name):
 	elif button_name == "kill":
 		player.ui_kill()
 	elif button_name == "settings":
-		var instance = settings["gui_res"].instance()
+		var instance = settings["gui_res"].instantiate()
 		instance.name = settings["gui_name"]
 		if GUI.is_on_canvas(instance):
 			#save setting
@@ -115,7 +115,7 @@ func _on_gui_button_pressed(button_name):
 		instance.onopen()
 	elif button_name == "map":
 		if network.gamestate == NetworkManager.MEETING: return
-		var instance = minimap["gui_res"].instance()
+		var instance = minimap["gui_res"].instantiate()
 		instance.name = minimap["gui_name"]
 		if GUI.replace_on_canvas(instance):
 			instance.player = player
@@ -149,34 +149,34 @@ var task_panel_opened = true
 const task_panel_slide_speed:float = 25.0
 const task_list_min_size:float = 150.0 # button size + margin
 
-onready var task_container = get_node("TaskPanel/TaskContainer")
-onready var task_panel_position = task_container.rect_position
-onready var task_container_size = task_container.rect_size
-onready var task_label_size = get_node("TaskPanel/VBoxContainer/Label").rect_size
-onready var button = get_node("TaskPanel/TaskButton")
+@onready var task_container = get_node("TaskPanel/TaskContainer")
+@onready var task_panel_position = task_container.position
+@onready var task_container_size = task_container.size
+@onready var task_label_size = get_node("TaskPanel/VBoxContainer/Label").size
+@onready var button = get_node("TaskPanel/TaskButton")
 
 func processGui():
 	var task_panel = get_node("TaskPanel")
-	var list_size = get_node("TaskPanel/VBoxContainer/tasklist").rect_size
+	var list_size = get_node("TaskPanel/VBoxContainer/tasklist").size
 	var sabotage_size
 	
 	if player.currentSabotage != 0:
-		sabotage_size = get_node("TaskPanel/VBoxContainer/sabotage").rect_size
+		sabotage_size = get_node("TaskPanel/VBoxContainer/sabotage").size
 	else: 
 		sabotage_size = Vector2()
 	
-	task_container.rect_size.y = max(list_size.y + task_label_size.y + sabotage_size.y, task_list_min_size)
+	task_container.size.y = max(list_size.y + task_label_size.y + sabotage_size.y, task_list_min_size)
 	
-	if(task_panel.rect_position.x != task_panel_position.x):
-		if(task_panel.rect_position.x > task_panel_position.x):
-			task_panel.rect_position.x -= task_panel_slide_speed
-			if(task_panel.rect_position.x < task_panel_position.x):
-				task_panel.rect_position.x = task_panel_position.x
+	if(task_panel.position.x != task_panel_position.x):
+		if(task_panel.position.x > task_panel_position.x):
+			task_panel.position.x -= task_panel_slide_speed
+			if(task_panel.position.x < task_panel_position.x):
+				task_panel.position.x = task_panel_position.x
 				button.text = "pokaż"
-		elif(task_panel.rect_position.x < task_panel_position.x):
-			task_panel.rect_position.x += task_panel_slide_speed
-			if(task_panel.rect_position.x > task_panel_position.x):
-				task_panel.rect_position.x = task_panel_position.x
+		elif(task_panel.position.x < task_panel_position.x):
+			task_panel.position.x += task_panel_slide_speed
+			if(task_panel.position.x > task_panel_position.x):
+				task_panel.position.x = task_panel_position.x
 				button.text = "ukryj"
 
 func toggleTaskContainer():

@@ -4,7 +4,7 @@ signal finish()
 
 var player_offset = 250
 var dummy = preload("res://entities/dummyplayer.tscn")
-var players = [dummy.instance(), dummy.instance(), dummy.instance(), dummy.instance(), dummy.instance(), dummy.instance(),dummy.instance()] # to be replaced with real players
+var players = [dummy.instantiate(), dummy.instantiate(), dummy.instantiate(), dummy.instantiate(), dummy.instantiate(), dummy.instantiate(),dummy.instantiate()] # to be replaced with real players
 
 func _ready():
 	$Timer.start()
@@ -13,7 +13,7 @@ func _ready():
 	$players.global_position.x -= offset * player_offset * $players.scale.x
 	var pos = 0
 	for i in players:
-		var x = dummy.instance()
+		var x = dummy.instantiate()
 		x.currLook = i.currLook
 		$players.add_child(x)
 		x.position.x = pos

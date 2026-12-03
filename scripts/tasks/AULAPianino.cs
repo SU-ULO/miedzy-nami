@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class AULAPianino : TaskWithGUI
+public partial class AULAPianino : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

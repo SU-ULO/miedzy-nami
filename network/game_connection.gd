@@ -33,31 +33,35 @@ func _ready():
 		emit_signal("fail")
 		return
 	
-	peer.connect("ice_candidate_created", self, "_on_candidate")
-	peer.connect("session_description_created", self, "_on_session")
+	peer.connect("ice_candidate_created", Callable(self, "_on_candidate"))
+	peer.connect("session_description_created", Callable(self, "_on_session"))
 
 func _on_session(type, sdp):
 	if peer.set_local_description(type, sdp)!=OK:
 		emit_signal("fail")
 		return
-	emit_signal("send_session", JSON.print({"type": type, "sdp": sdp}))
+	emit_signal("send_session", JSON.stringify({"type": type, "sdp": sdp}))
 
 func _on_candidate(media, index, sdp_name):
-	emit_signal("send_candidate", JSON.print({"media": media, "index": index, "name": sdp_name}))
+	emit_signal("send_candidate", JSON.stringify({"media": media, "index": index, "name": sdp_name}))
 
 func set_session(sess: String):
-	var pars = JSON.parse(sess)
-	if pars.error==OK and pars.result is Dictionary:
-		var session = pars.result
+	var test_json_conv = JSON.new()
+	if test_json_conv.parse(sess) != OK: return
+	var pars = test_json_conv.get_data()
+	if pars is Dictionary:
+		var session = pars
 		if session.has("type") and session.has("sdp"):
 			if peer.set_remote_description(session.type, session.sdp)==OK:
 				return
 	emit_signal("fail")
 
 func set_candidate(cand: String):
-	var pars = JSON.parse(cand)
-	if pars.error==OK and pars.result is Dictionary:
-		var session = pars.result
+	var test_json_conv = JSON.new()
+	if test_json_conv.parse(cand) != OK: return
+	var pars = test_json_conv.get_data()
+	if pars is Dictionary:
+		var session = pars
 		if session.has("media") and session.has("index") and session.has("name"):
 			if peer.add_ice_candidate(session.media, session.index, session.name)==OK:
 				return

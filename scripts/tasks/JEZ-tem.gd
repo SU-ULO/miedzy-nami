@@ -1,4 +1,4 @@
-extends Sprite
+extends Sprite2D
 
 var pickedUp = false
 var clickDelta = Vector2()
@@ -6,9 +6,9 @@ var in_place = false
 
 func _ready():
 	#warning-ignore: return_value_discarded
-	$TextureButton.connect("button_down", self, "pickUp")
+	$TextureButton.connect("button_down", Callable(self, "pickUp"))
 	#warning-ignore: return_value_discarded
-	$TextureButton.connect("button_up", self, "drop")
+	$TextureButton.connect("button_up", Callable(self, "drop"))
 
 func _process(_delta):
 	if pickedUp:

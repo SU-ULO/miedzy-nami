@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class TablicaHelperTask : TaskWithGUI
+public partial class TablicaHelperTask : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

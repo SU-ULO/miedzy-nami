@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class LIBPrint : TaskWithGUI
+public partial class LIBPrint : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

@@ -9,5 +9,5 @@ func bugKilledRIP():
 	bugcount-=1
 	if bugcount == 0:
 		$Timer2.start()
-		yield($Timer2, "timeout")
+		await $Timer2.timeout
 		TaskWithGUI.TaskWithGUICompleteTask(self)

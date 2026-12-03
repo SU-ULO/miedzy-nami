@@ -1,6 +1,6 @@
 extends Control
 
-export var Pcolor:Color
+@export var Pcolor:Color
 
 func _ready():
 	$Polygon2D.color = Pcolor

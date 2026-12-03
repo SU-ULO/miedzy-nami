@@ -7,13 +7,13 @@ var clickDelta = Vector2()
 var pickedUp = false
 
 func _ready():
-	connect("mouse_entered", self, "isAbleToBePicked")
-	connect("mouse_exited", self, "notAbleToBePicked")
+	connect("mouse_entered", Callable(self, "isAbleToBePicked"))
+	connect("mouse_exited", Callable(self, "notAbleToBePicked"))
 
 func _input(event):
 	if event is InputEventMouseButton:
 		if event.is_pressed():
-			if event.get_button_index() == BUTTON_LEFT:
+			if event.get_button_index() == MOUSE_BUTTON_LEFT:
 				if mouseIn:
 					pickedUp = true
 					clickDelta = (get_viewport().get_mouse_position() - get_parent().position)

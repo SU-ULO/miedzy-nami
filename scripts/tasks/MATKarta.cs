@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class MATKarta : TaskWithGUI
+public partial class MATKarta : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

@@ -2,24 +2,24 @@ extends StaticBody2D
 
 
 func _ready():
-	$AnimatedSprite.playing = false
-	$AnimatedSprite.frame = 0
+	$AnimatedSprite2D.stop()
+	$AnimatedSprite2D.frame = 0
 
 func close_door():
-	$AnimatedSprite.animation = "close"
-	$AnimatedSprite.playing = true
+	$AnimatedSprite2D.animation = "close"
+	$AnimatedSprite2D.play()
 	
 	$occluder.visible = true
 	$hitbox.disabled = false
 	
 	$Timer.start(10)
-	yield($Timer, "timeout")
+	await $Timer.timeout
 	open_door()
 	get_tree().get_root().get_node("Start").network.request_end_sabotage(2)
 
 func open_door():
-	$AnimatedSprite.animation = "open"
-	$AnimatedSprite.playing = true
+	$AnimatedSprite2D.animation = "open"
+	$AnimatedSprite2D.play()
 	
 	$occluder.visible = false
 	$hitbox.disabled = true

@@ -17,7 +17,7 @@ func wait5s():
 	for i in range(1, x):
 		$Label2.text = "czekaj " + str(x - 1 - i) + "s"
 		$Timer.start()
-		yield($Timer, "timeout")
+		await $Timer.timeout
 	$Button.disabled = false
 	$Button.modulate = Color(1, 1, 1)
 func start_gui():

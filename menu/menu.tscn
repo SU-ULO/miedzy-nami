@@ -3,18 +3,18 @@
 [ext_resource path="res://menu/menu.gd" type="Script" id=1]
 [ext_resource path="res://menu/options.gd" type="Script" id=2]
 [ext_resource path="res://menu/join.gd" type="Script" id=3]
-[ext_resource path="res://textures/bez_napis_1980x1080.png" type="Texture" id=5]
-[ext_resource path="res://textures/sam_napis_1980x1080.png" type="Texture" id=6]
-[ext_resource path="res://textures/przycisk_na_username.png" type="Texture" id=7]
-[ext_resource path="res://fonts/PottaOne-Regular.tres" type="DynamicFont" id=8]
-[ext_resource path="res://fonts/PottaOne-Regular3.tres" type="DynamicFont" id=9]
+[ext_resource path="res://textures/bez_napis_1980x1080.png" type="Texture2D" id=5]
+[ext_resource path="res://textures/sam_napis_1980x1080.png" type="Texture2D" id=6]
+[ext_resource path="res://textures/przycisk_na_username.png" type="Texture2D" id=7]
+[ext_resource path="res://fonts/PottaOne-Regular.tres" type="FontFile" id=8]
+[ext_resource path="res://fonts/PottaOne-Regular3.tres" type="FontFile" id=9]
 [ext_resource path="res://shaders/idk.tres" type="Theme" id=10]
 [ext_resource path="res://menu/create_room.gd" type="Script" id=11]
-[ext_resource path="res://textures/empty.png" type="Texture" id=12]
-[ext_resource path="res://textures/tick.png" type="Texture" id=13]
+[ext_resource path="res://textures/empty.png" type="Texture2D" id=12]
+[ext_resource path="res://textures/tick.png" type="Texture2D" id=13]
 [ext_resource path="res://menu/bees.gd" type="Script" id=14]
 [ext_resource path="res://menu/menu_join.gd" type="Script" id=16]
-[ext_resource path="res://fonts/PottaOne-Regular.ttf" type="DynamicFontData" id=19]
+[ext_resource path="res://fonts/PottaOne-Regular.ttf" type="FontFile" id=19]
 [ext_resource path="res://gui/menubutton.tres" type="StyleBox" id=21]
 [ext_resource path="res://gui/invisiblebutton.tres" type="StyleBox" id=22]
 
@@ -27,20 +27,20 @@ tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 1 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array( 0, 1 ),
+"transitions": PackedFloat32Array( 1, 1 ),
 "update": 0,
 "values": [ 0.8, 0.5 ]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("Username:custom_colors/font_color")
+tracks/1/path = NodePath("Username:theme_override_colors/font_color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 1 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array( 0, 1 ),
+"transitions": PackedFloat32Array( 1, 1 ),
 "update": 0,
 "values": [ Color( 1, 0, 0, 1 ), Color( 0, 0, 0, 1 ) ]
 }
@@ -141,19 +141,16 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="DynamicFont" id=40]
-size = 36
-use_filter = true
+[sub_resource type="FontFile" id=40]
+fixed_size = 36
 font_data = ExtResource( 19 )
 
-[sub_resource type="DynamicFont" id=39]
-size = 34
-use_filter = true
+[sub_resource type="FontFile" id=39]
+fixed_size = 34
 font_data = ExtResource( 19 )
 
-[sub_resource type="DynamicFont" id=41]
-size = 34
-use_filter = true
+[sub_resource type="FontFile" id=41]
+fixed_size = 34
 font_data = ExtResource( 19 )
 
 [sub_resource type="StyleBoxFlat" id=17]
@@ -164,7 +161,7 @@ Button/colors/font_color = Color( 0, 0, 0, 1 )
 Button/colors/font_color_disabled = Color( 0, 0, 0, 1 )
 Button/colors/font_color_hover = Color( 0, 0, 0, 1 )
 Button/colors/font_color_pressed = Color( 0, 0, 0, 1 )
-Button/constants/hseparation = 2
+Button/constants/h_separation = 2
 Button/fonts/font = null
 Button/styles/disabled = null
 Button/styles/focus = null
@@ -176,8 +173,8 @@ CheckBox/colors/font_color_disabled = Color( 0, 0, 0, 1 )
 CheckBox/colors/font_color_hover = Color( 0, 0, 0, 1 )
 CheckBox/colors/font_color_hover_pressed = Color( 0, 0, 0, 1 )
 CheckBox/colors/font_color_pressed = Color( 0, 0, 0, 1 )
-CheckBox/constants/check_vadjust = 0
-CheckBox/constants/hseparation = 4
+CheckBox/constants/check_v_offset = 0
+CheckBox/constants/h_separation = 4
 CheckBox/fonts/font = null
 CheckBox/icons/checked = null
 CheckBox/icons/radio_checked = null
@@ -194,13 +191,13 @@ CheckButton/colors/font_color_disabled = Color( 0, 0, 0, 1 )
 CheckButton/colors/font_color_hover = Color( 0, 0, 0, 1 )
 CheckButton/colors/font_color_hover_pressed = Color( 0, 0, 0, 1 )
 CheckButton/colors/font_color_pressed = Color( 0, 0, 0, 1 )
-CheckButton/constants/check_vadjust = 0
-CheckButton/constants/hseparation = 4
+CheckButton/constants/check_v_offset = 0
+CheckButton/constants/h_separation = 4
 CheckButton/fonts/font = null
 CheckButton/icons/off = null
-CheckButton/icons/off_disabled = null
+CheckButton/icons/unchecked_disabled = null
 CheckButton/icons/on = null
-CheckButton/icons/on_disabled = null
+CheckButton/icons/checked_disabled = null
 CheckButton/styles/disabled = null
 CheckButton/styles/focus = null
 CheckButton/styles/hover = null
@@ -222,7 +219,7 @@ ColorPickerButton/colors/font_color = Color( 0, 0, 0, 1 )
 ColorPickerButton/colors/font_color_disabled = Color( 0, 0, 0, 1 )
 ColorPickerButton/colors/font_color_hover = Color( 0, 0, 0, 1 )
 ColorPickerButton/colors/font_color_pressed = Color( 0, 0, 0, 1 )
-ColorPickerButton/constants/hseparation = 2
+ColorPickerButton/constants/h_separation = 2
 ColorPickerButton/fonts/font = null
 ColorPickerButton/icons/bg = null
 ColorPickerButton/styles/disabled = null
@@ -232,9 +229,9 @@ ColorPickerButton/styles/normal = null
 ColorPickerButton/styles/pressed = null
 Dialogs/constants/button_margin = 32
 Dialogs/constants/margin = 8
-FileDialog/colors/file_icon_modulate = Color( 0, 0, 0, 1 )
-FileDialog/colors/files_disabled = Color( 0, 0, 0, 1 )
-FileDialog/colors/folder_icon_modulate = Color( 0, 0, 0, 1 )
+FileDialog/colors/file_icon_color = Color( 0, 0, 0, 1 )
+FileDialog/colors/file_disabled_color = Color( 0, 0, 0, 1 )
+FileDialog/colors/folder_icon_color = Color( 0, 0, 0, 1 )
 FileDialog/icons/file = null
 FileDialog/icons/folder = null
 FileDialog/icons/parent_folder = null
@@ -269,14 +266,14 @@ GraphNode/icons/port = null
 GraphNode/icons/resizer = null
 GraphNode/styles/breakpoint = null
 GraphNode/styles/comment = null
-GraphNode/styles/commentfocus = null
+GraphNode/styles/comment_focus = null
 GraphNode/styles/defaultfocus = null
 GraphNode/styles/defaultframe = null
 GraphNode/styles/frame = null
 GraphNode/styles/position = null
-GraphNode/styles/selectedframe = null
-GridContainer/constants/hseparation = 4
-GridContainer/constants/vseparation = 4
+GraphNode/styles/selected_frame = null
+GridContainer/constants/h_separation = 4
+GridContainer/constants/v_separation = 4
 HBoxContainer/constants/separation = 4
 HScrollBar/icons/decrement = null
 HScrollBar/icons/decrement_highlight = null
@@ -304,13 +301,13 @@ Icons/icons/close = null
 ItemList/colors/font_color = Color( 0, 0, 0, 1 )
 ItemList/colors/font_color_selected = Color( 0, 0, 0, 1 )
 ItemList/colors/guide_color = Color( 0, 0, 0, 1 )
-ItemList/constants/hseparation = 4
+ItemList/constants/h_separation = 4
 ItemList/constants/icon_margin = 4
 ItemList/constants/line_separation = 2
-ItemList/constants/vseparation = 2
+ItemList/constants/v_separation = 2
 ItemList/fonts/font = null
 ItemList/styles/bg = null
-ItemList/styles/bg_focus = null
+ItemList/styles/focus = null
 ItemList/styles/cursor = null
 ItemList/styles/cursor_unfocused = null
 ItemList/styles/selected = null
@@ -343,15 +340,15 @@ LinkButton/colors/font_color_pressed = Color( 0, 0, 0, 1 )
 LinkButton/constants/underline_spacing = 2
 LinkButton/fonts/font = null
 LinkButton/styles/focus = null
-MarginContainer/constants/margin_bottom = 0
-MarginContainer/constants/margin_left = 0
-MarginContainer/constants/margin_right = 0
-MarginContainer/constants/margin_top = 0
+MarginContainer/constants/offset_bottom = 0
+MarginContainer/constants/offset_left = 0
+MarginContainer/constants/offset_right = 0
+MarginContainer/constants/offset_top = 0
 MenuButton/colors/font_color = Color( 0, 0, 0, 1 )
 MenuButton/colors/font_color_disabled = Color( 0, 0, 0, 1 )
 MenuButton/colors/font_color_hover = Color( 0, 0, 0, 1 )
 MenuButton/colors/font_color_pressed = Color( 0, 0, 0, 1 )
-MenuButton/constants/hseparation = 3
+MenuButton/constants/h_separation = 3
 MenuButton/fonts/font = null
 MenuButton/styles/disabled = null
 MenuButton/styles/focus = null
@@ -363,7 +360,7 @@ OptionButton/colors/font_color_disabled = Color( 0, 0, 0, 1 )
 OptionButton/colors/font_color_hover = Color( 0, 0, 0, 1 )
 OptionButton/colors/font_color_pressed = Color( 0, 0, 0, 1 )
 OptionButton/constants/arrow_margin = 2
-OptionButton/constants/hseparation = 2
+OptionButton/constants/h_separation = 2
 OptionButton/fonts/font = null
 OptionButton/icons/arrow = null
 OptionButton/styles/disabled = null
@@ -373,13 +370,13 @@ OptionButton/styles/normal = null
 OptionButton/styles/pressed = null
 Panel/styles/panel = null
 PanelContainer/styles/panel = null
-PopupDialog/styles/panel = null
+Popup/styles/panel = null
 PopupMenu/colors/font_color = Color( 0, 0, 0, 1 )
 PopupMenu/colors/font_color_accel = Color( 0, 0, 0, 1 )
 PopupMenu/colors/font_color_disabled = Color( 0, 0, 0, 1 )
 PopupMenu/colors/font_color_hover = Color( 0, 0, 0, 1 )
-PopupMenu/constants/hseparation = 4
-PopupMenu/constants/vseparation = 4
+PopupMenu/constants/h_separation = 4
+PopupMenu/constants/v_separation = 4
 PopupMenu/fonts/font = null
 PopupMenu/icons/checked = null
 PopupMenu/icons/radio_checked = null
@@ -406,8 +403,8 @@ RichTextLabel/constants/line_separation = 1
 RichTextLabel/constants/shadow_as_outline = 0
 RichTextLabel/constants/shadow_offset_x = 1
 RichTextLabel/constants/shadow_offset_y = 1
-RichTextLabel/constants/table_hseparation = 3
-RichTextLabel/constants/table_vseparation = 3
+RichTextLabel/constants/table_h_separation = 3
+RichTextLabel/constants/table_v_separation = 3
 RichTextLabel/fonts/bold_font = null
 RichTextLabel/fonts/bold_italics_font = null
 RichTextLabel/fonts/italics_font = null
@@ -420,7 +417,7 @@ SpinBox/icons/updown = null
 TabContainer/colors/font_color_bg = Color( 0, 0, 0, 1 )
 TabContainer/colors/font_color_disabled = Color( 0, 0, 0, 1 )
 TabContainer/colors/font_color_fg = Color( 0, 0, 0, 1 )
-TabContainer/constants/hseparation = 4
+TabContainer/constants/h_separation = 4
 TabContainer/constants/label_valign_bg = 2
 TabContainer/constants/label_valign_fg = 0
 TabContainer/constants/side_margin = 8
@@ -436,25 +433,25 @@ TabContainer/styles/panel = null
 TabContainer/styles/tab_bg = null
 TabContainer/styles/tab_disabled = null
 TabContainer/styles/tab_fg = null
-Tabs/colors/font_color_bg = Color( 0, 0, 0, 1 )
-Tabs/colors/font_color_disabled = Color( 0, 0, 0, 1 )
-Tabs/colors/font_color_fg = Color( 0, 0, 0, 1 )
-Tabs/constants/hseparation = 4
-Tabs/constants/label_valign_bg = 2
-Tabs/constants/label_valign_fg = 0
-Tabs/constants/top_margin = 24
-Tabs/fonts/font = null
-Tabs/icons/close = null
-Tabs/icons/decrement = null
-Tabs/icons/decrement_highlight = null
-Tabs/icons/increment = null
-Tabs/icons/increment_highlight = null
-Tabs/styles/button = null
-Tabs/styles/button_pressed = null
-Tabs/styles/panel = null
-Tabs/styles/tab_bg = null
-Tabs/styles/tab_disabled = null
-Tabs/styles/tab_fg = null
+TabBar/colors/font_color_bg = Color( 0, 0, 0, 1 )
+TabBar/colors/font_color_disabled = Color( 0, 0, 0, 1 )
+TabBar/colors/font_color_fg = Color( 0, 0, 0, 1 )
+TabBar/constants/h_separation = 4
+TabBar/constants/label_valign_bg = 2
+TabBar/constants/label_valign_fg = 0
+TabBar/constants/top_margin = 24
+TabBar/fonts/font = null
+TabBar/icons/close = null
+TabBar/icons/decrement = null
+TabBar/icons/decrement_highlight = null
+TabBar/icons/increment = null
+TabBar/icons/increment_highlight = null
+TabBar/styles/button = null
+TabBar/styles/button_pressed = null
+TabBar/styles/panel = null
+TabBar/styles/tab_bg = null
+TabBar/styles/tab_disabled = null
+TabBar/styles/tab_fg = null
 TextEdit/colors/background_color = Color( 0, 0, 0, 1 )
 TextEdit/colors/bookmark_color = Color( 0, 0, 0, 1 )
 TextEdit/colors/brace_mismatch_color = Color( 0, 0, 0, 1 )
@@ -494,17 +491,17 @@ TextEdit/styles/completion = null
 TextEdit/styles/focus = null
 TextEdit/styles/normal = null
 TextEdit/styles/read_only = null
-ToolButton/colors/font_color = Color( 0, 0, 0, 1 )
-ToolButton/colors/font_color_disabled = Color( 0, 0, 0, 1 )
-ToolButton/colors/font_color_hover = Color( 0, 0, 0, 1 )
-ToolButton/colors/font_color_pressed = Color( 0, 0, 0, 1 )
-ToolButton/constants/hseparation = 3
-ToolButton/fonts/font = null
-ToolButton/styles/disabled = null
-ToolButton/styles/focus = null
-ToolButton/styles/hover = null
-ToolButton/styles/normal = null
-ToolButton/styles/pressed = null
+Button/colors/font_color = Color( 0, 0, 0, 1 )
+Button/colors/font_color_disabled = Color( 0, 0, 0, 1 )
+Button/colors/font_color_hover = Color( 0, 0, 0, 1 )
+Button/colors/font_color_pressed = Color( 0, 0, 0, 1 )
+Button/constants/h_separation = 3
+Button/fonts/font = null
+Button/styles/disabled = null
+Button/styles/focus = null
+Button/styles/hover = null
+Button/styles/normal = null
+Button/styles/pressed = null
 TooltipLabel/colors/font_color = Color( 0, 0, 0, 1 )
 TooltipLabel/colors/font_color_shadow = Color( 0, 0, 0, 1 )
 TooltipLabel/constants/shadow_offset_x = 1
@@ -521,11 +518,11 @@ Tree/colors/title_button_color = Color( 0, 0, 0, 1 )
 Tree/constants/button_margin = 4
 Tree/constants/draw_guides = 1
 Tree/constants/draw_relationship_lines = 0
-Tree/constants/hseparation = 4
+Tree/constants/h_separation = 4
 Tree/constants/item_margin = 12
 Tree/constants/scroll_border = 4
 Tree/constants/scroll_speed = 12
-Tree/constants/vseparation = 4
+Tree/constants/v_separation = 4
 Tree/fonts/font = null
 Tree/fonts/title_button_font = null
 Tree/icons/arrow = null
@@ -535,7 +532,7 @@ Tree/icons/select_arrow = null
 Tree/icons/unchecked = null
 Tree/icons/updown = null
 Tree/styles/bg = null
-Tree/styles/bg_focus = null
+Tree/styles/focus = null
 Tree/styles/button_pressed = null
 Tree/styles/cursor = null
 Tree/styles/cursor_unfocused = null
@@ -570,19 +567,18 @@ VSplitContainer/constants/autohide = 1
 VSplitContainer/constants/separation = 12
 VSplitContainer/icons/grabber = null
 VSplitContainer/styles/bg = null
-WindowDialog/colors/title_color = Color( 0, 0, 0, 1 )
-WindowDialog/constants/close_h_ofs = 18
-WindowDialog/constants/close_v_ofs = 18
-WindowDialog/constants/scaleborder_size = 4
-WindowDialog/constants/title_height = 20
-WindowDialog/fonts/title_font = null
-WindowDialog/icons/close = null
-WindowDialog/icons/close_highlight = null
-WindowDialog/styles/panel = null
+Window/colors/title_color = Color( 0, 0, 0, 1 )
+Window/constants/close_h_offset = 18
+Window/constants/close_v_offset = 18
+Window/constants/scaleborder_size = 4
+Window/constants/title_height = 20
+Window/fonts/title_font = null
+Window/icons/close = null
+Window/icons/close_highlight = null
+Window/styles/panel = null
 
-[sub_resource type="DynamicFont" id=21]
-size = 40
-use_filter = true
+[sub_resource type="FontFile" id=21]
+fixed_size = 40
 font_data = ExtResource( 19 )
 
 [sub_resource type="StyleBoxFlat" id=19]
@@ -633,25 +629,24 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="DynamicFont" id=24]
-size = 40
-use_filter = true
+[sub_resource type="FontFile" id=24]
+fixed_size = 40
 font_data = ExtResource( 19 )
 
-[sub_resource type="DynamicFont" id=25]
-size = 32
+[sub_resource type="FontFile" id=25]
+fixed_size = 32
 font_data = ExtResource( 19 )
 
 [sub_resource type="Animation" id=26]
 tracks/0/type = "value"
-tracks/0/path = NodePath("ServerSettingsContainer/ServerName/ServerNameField:custom_colors/font_color")
+tracks/0/path = NodePath("ServerSettingsContainer/ServerName/ServerNameField:theme_override_colors/font_color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 1 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array( 0, 1 ),
+"transitions": PackedFloat32Array( 1, 1 ),
 "update": 1,
 "values": [ Color( 1, 0, 0, 1 ), Color( 0, 0, 0, 1 ) ]
 }
@@ -662,8 +657,8 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 1 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array( 0, 1 ),
+"transitions": PackedFloat32Array( 1, 1 ),
 "update": 0,
 "values": [ 0.8, 0.5 ]
 }
@@ -788,9 +783,8 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="DynamicFont" id=37]
-size = 40
-use_filter = true
+[sub_resource type="FontFile" id=37]
+fixed_size = 40
 font_data = ExtResource( 19 )
 
 [sub_resource type="StyleBoxFlat" id=38]
@@ -813,26 +807,26 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -958.142
-margin_top = -541.414
-margin_right = 961.858
-margin_bottom = 538.586
+offset_left = -958.142
+offset_top = -541.414
+offset_right = 961.858
+offset_bottom = 538.586
 texture = ExtResource( 5 )
 
 [node name="bees" type="Control" parent="background"]
-margin_right = 40.0
-margin_bottom = 40.0
+offset_right = 40.0
+offset_bottom = 40.0
 script = ExtResource( 14 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="sam_napis_1980x1080" type="TextureRect" parent="background"]
-margin_left = 298.345
-margin_top = -6.36737
-margin_right = 2218.35
-margin_bottom = 1073.64
-rect_scale = Vector2( 0.721868, 0.721868 )
+offset_left = 298.345
+offset_top = -6.36737
+offset_right = 2218.35
+offset_bottom = 1073.64
+scale = Vector2( 0.721868, 0.721868 )
 texture = ExtResource( 6 )
 
 [node name="Main" type="Control" parent="."]
@@ -840,10 +834,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -200.0
-margin_top = -179.462
-margin_right = 200.0
-margin_bottom = 220.537
+offset_left = -200.0
+offset_top = -179.462
+offset_right = 200.0
+offset_bottom = 220.537
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -852,162 +846,169 @@ __meta__ = {
 anims/highlight = SubResource( 1 )
 
 [node name="Username" type="LineEdit" parent="Main"]
-margin_left = -59.1389
-margin_top = 44.0
-margin_right = 540.861
-margin_bottom = 119.0
+offset_left = -59.1389
+offset_top = 44.0
+offset_right = 540.861
+offset_bottom = 119.0
 theme = ExtResource( 10 )
-custom_colors/font_color = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
-align = 1
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
+alignment = 1
 max_length = 16
 placeholder_text = "tu wpisz swój nick"
 placeholder_alpha = 0.5
 caret_blink = true
-caret_blink_speed = 0.5
+caret_blink_interval = 0.5
 
 [node name="TextureRect" type="TextureRect" parent="Main/Username"]
 show_behind_parent = true
-margin_left = -140.156
-margin_top = -14.2855
-margin_right = 695.844
-margin_bottom = 135.714
-rect_scale = Vector2( 1.03458, 0.803268 )
+offset_left = -140.156
+offset_top = -14.2855
+offset_right = 695.844
+offset_bottom = 135.714
+scale = Vector2( 1.03458, 0.803268 )
 texture = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="StartFreeroamButton" type="Button" parent="Main"]
-margin_left = -90.924
-margin_top = 137.143
-margin_right = 779.076
-margin_bottom = 245.143
-rect_scale = Vector2( 0.772785, 0.772785 )
-custom_styles/hover = SubResource( 2 )
-custom_styles/pressed = SubResource( 3 )
-custom_styles/normal = ExtResource( 21 )
+offset_left = -90.924
+offset_top = 137.143
+offset_right = 779.076
+offset_bottom = 245.143
+scale = Vector2( 0.772785, 0.772785 )
+theme_override_styles/hover = SubResource( 2 )
+theme_override_styles/pressed = SubResource( 3 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="Main/StartFreeroamButton"]
-margin_left = 195.299
-margin_top = 12.059
-margin_right = 730.299
-margin_bottom = 91.059
+offset_left = 195.299
+offset_top = 12.059
+offset_right = 730.299
+offset_bottom = 91.059
 mouse_filter = 1
-custom_colors/font_color = Color( 0.47451, 0.556863, 0.556863, 1 )
-custom_fonts/font = ExtResource( 8 )
+theme_override_colors/font_color = Color( 0.47451, 0.556863, 0.556863, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "TRYB SWOBODNY"
 
 [node name="StartClientButton" type="Button" parent="Main"]
-margin_left = -91.0
-margin_top = 230.462
-margin_right = 779.0
-margin_bottom = 338.462
-rect_scale = Vector2( 0.772785, 0.772785 )
-custom_styles/hover = SubResource( 2 )
-custom_styles/pressed = SubResource( 3 )
-custom_styles/normal = ExtResource( 21 )
+offset_left = -91.0
+offset_top = 230.462
+offset_right = 779.0
+offset_bottom = 338.462
+scale = Vector2( 0.772785, 0.772785 )
+theme_override_styles/hover = SubResource( 2 )
+theme_override_styles/pressed = SubResource( 3 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="Main/StartClientButton"]
-margin_left = 315.643
-margin_top = 13.8341
-margin_right = 545.643
-margin_bottom = 88.8341
+offset_left = 315.643
+offset_top = 13.8341
+offset_right = 545.643
+offset_bottom = 88.8341
 mouse_filter = 1
-custom_colors/font_color = Color( 0.47451, 0.556863, 0.556863, 1 )
-custom_fonts/font = ExtResource( 8 )
+theme_override_colors/font_color = Color( 0.47451, 0.556863, 0.556863, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "DOŁĄCZ"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="StartServerButton" type="Button" parent="Main"]
-margin_left = -90.0
-margin_top = 316.605
-margin_right = 780.0
-margin_bottom = 424.605
-rect_scale = Vector2( 0.772785, 0.772785 )
-custom_styles/hover = SubResource( 4 )
-custom_styles/pressed = SubResource( 5 )
-custom_styles/normal = ExtResource( 21 )
+offset_left = -90.0
+offset_top = 316.605
+offset_right = 780.0
+offset_bottom = 424.605
+scale = Vector2( 0.772785, 0.772785 )
+theme_override_styles/hover = SubResource( 4 )
+theme_override_styles/pressed = SubResource( 5 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="Main/StartServerButton"]
-margin_left = 210.827
-margin_top = 13.8341
-margin_right = 659.827
-margin_bottom = 88.8341
+offset_left = 210.827
+offset_top = 13.8341
+offset_right = 659.827
+offset_bottom = 88.8341
 mouse_filter = 1
-custom_colors/font_color = Color( 0.47451, 0.556863, 0.556863, 1 )
-custom_fonts/font = ExtResource( 8 )
+theme_override_colors/font_color = Color( 0.47451, 0.556863, 0.556863, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "UTWÓRZ POKÓJ"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="OptionsButton" type="Button" parent="Main"]
-margin_left = -90.0
-margin_top = 410.412
-margin_right = 774.0
-margin_bottom = 518.412
-rect_scale = Vector2( 0.773, 0.773 )
-custom_styles/hover = SubResource( 6 )
-custom_styles/pressed = SubResource( 7 )
-custom_styles/normal = ExtResource( 21 )
+offset_left = -90.0
+offset_top = 410.412
+offset_right = 774.0
+offset_bottom = 518.412
+scale = Vector2( 0.773, 0.773 )
+theme_override_styles/hover = SubResource( 6 )
+theme_override_styles/pressed = SubResource( 7 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="Main/OptionsButton"]
-margin_left = 348.025
-margin_top = 16.9486
-margin_right = 539.025
-margin_bottom = 91.9486
+offset_left = 348.025
+offset_top = 16.9486
+offset_right = 539.025
+offset_bottom = 91.9486
 mouse_filter = 1
-custom_colors/font_color = Color( 0.475677, 0.555232, 0.558594, 1 )
-custom_fonts/font = ExtResource( 8 )
+theme_override_colors/font_color = Color( 0.475677, 0.555232, 0.558594, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "OPCJE"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="CreditsButton" type="Button" parent="Main"]
-margin_left = -90.0
-margin_top = 502.481
-margin_right = 774.0
-margin_bottom = 610.481
-rect_scale = Vector2( 0.773, 0.773 )
-custom_styles/hover = SubResource( 8 )
-custom_styles/pressed = SubResource( 9 )
-custom_styles/normal = ExtResource( 21 )
+offset_left = -90.0
+offset_top = 502.481
+offset_right = 774.0
+offset_bottom = 610.481
+scale = Vector2( 0.773, 0.773 )
+theme_override_styles/hover = SubResource( 8 )
+theme_override_styles/pressed = SubResource( 9 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="Main/CreditsButton"]
-margin_left = 311.061
-margin_top = 16.9486
-margin_right = 564.061
-margin_bottom = 95.9486
+offset_left = 311.061
+offset_top = 16.9486
+offset_right = 564.061
+offset_bottom = 95.9486
 mouse_filter = 1
-custom_colors/font_color = Color( 0.475677, 0.555232, 0.558594, 1 )
-custom_fonts/font = ExtResource( 8 )
+theme_override_colors/font_color = Color( 0.475677, 0.555232, 0.558594, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "CREDITS"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="ExitButton" type="Button" parent="Main"]
-margin_left = -90.0
-margin_top = 596.462
-margin_right = 774.0
-margin_bottom = 704.462
-rect_scale = Vector2( 0.773, 0.773 )
-custom_styles/hover = SubResource( 8 )
-custom_styles/pressed = SubResource( 9 )
-custom_styles/normal = ExtResource( 21 )
+offset_left = -90.0
+offset_top = 596.462
+offset_right = 774.0
+offset_bottom = 704.462
+scale = Vector2( 0.773, 0.773 )
+theme_override_styles/hover = SubResource( 8 )
+theme_override_styles/pressed = SubResource( 9 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="Main/ExitButton"]
-margin_left = 320.828
-margin_top = 16.8176
-margin_right = 534.828
-margin_bottom = 95.8176
+offset_left = 320.828
+offset_top = 16.8176
+offset_right = 534.828
+offset_bottom = 95.8176
 mouse_filter = 1
-custom_colors/font_color = Color( 0.475677, 0.555232, 0.558594, 1 )
-custom_fonts/font = ExtResource( 8 )
+theme_override_colors/font_color = Color( 0.475677, 0.555232, 0.558594, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "WYJDŹ"
 
 [node name="Options" type="Control" parent="."]
@@ -1020,33 +1021,35 @@ script = ExtResource( 2 )
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-margin_top = -43.0
-margin_bottom = 463.0
+offset_top = -43.0
+offset_bottom = 463.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 alignment = 1
 
 [node name="MatchmakingURL" type="LineEdit" parent="Options/OptionsContainer"]
-margin_top = 22.0
-margin_right = 1920.0
-margin_bottom = 75.0
+offset_top = 22.0
+offset_right = 1920.0
+offset_bottom = 75.0
 theme = ExtResource( 10 )
-custom_colors/font_color = Color( 0.105882, 0.105882, 0.105882, 1 )
-custom_fonts/font = SubResource( 40 )
-align = 1
+theme_override_colors/font_color = Color( 0.105882, 0.105882, 0.105882, 1 )
+theme_override_fonts/font = SubResource( 40 )
+theme_override_font_sizes/font_size = 36
+alignment = 1
 placeholder_text = "url"
 caret_blink = true
-caret_blink_speed = 0.5
+caret_blink_interval = 0.5
 
 [node name="MatchmakingURLLabel" type="Label" parent="Options/OptionsContainer/MatchmakingURL"]
-margin_top = -54.0
-margin_right = 1920.0
-margin_bottom = -4.0
-custom_colors/font_color = Color( 0.203922, 0.203922, 0.203922, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = SubResource( 39 )
+offset_top = -54.0
+offset_right = 1920.0
+offset_bottom = -4.0
+theme_override_colors/font_color = Color( 0.203922, 0.203922, 0.203922, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = SubResource( 39 )
+theme_override_font_sizes/font_size = 34
 text = "URL serwera matchmakingowego:"
-align = 1
+horizontal_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="Options/OptionsContainer/MatchmakingURL"]
 show_behind_parent = true
@@ -1054,11 +1057,11 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = 9.0
-margin_top = -77.0
-margin_right = 845.0
-margin_bottom = 73.0
-rect_scale = Vector2( 0.7, 0.7 )
+offset_left = 9.0
+offset_top = -77.0
+offset_right = 845.0
+offset_bottom = 73.0
+scale = Vector2( 0.7, 0.7 )
 texture = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -1070,11 +1073,11 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -291.0
-margin_top = -77.0
-margin_right = 545.0
-margin_bottom = 73.0
-rect_scale = Vector2( 0.7, 0.7 )
+offset_left = -291.0
+offset_top = -77.0
+offset_right = 545.0
+offset_bottom = 73.0
+scale = Vector2( 0.7, 0.7 )
 texture = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -1086,76 +1089,78 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -591.0
-margin_top = -77.0
-margin_right = 245.0
-margin_bottom = 73.0
-rect_scale = Vector2( 0.7, 0.7 )
+offset_left = -591.0
+offset_top = -77.0
+offset_right = 245.0
+offset_bottom = 73.0
+scale = Vector2( 0.7, 0.7 )
 texture = ExtResource( 7 )
 
 [node name="Container" type="Control" parent="Options/OptionsContainer"]
-margin_top = 79.0
-margin_right = 1920.0
-margin_bottom = 179.0
-rect_min_size = Vector2( 0, 100 )
+offset_top = 79.0
+offset_right = 1920.0
+offset_bottom = 179.0
+custom_minimum_size = Vector2( 0, 100 )
 
 [node name="borderless_btn" type="Button" parent="Options/OptionsContainer/Container"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -262.0
-margin_top = -39.0
-margin_right = 262.0
-margin_bottom = 39.0
-custom_styles/hover = SubResource( 8 )
-custom_styles/pressed = SubResource( 9 )
-custom_styles/normal = ExtResource( 21 )
+offset_left = -262.0
+offset_top = -39.0
+offset_right = 262.0
+offset_bottom = 39.0
+theme_override_styles/hover = SubResource( 8 )
+theme_override_styles/pressed = SubResource( 9 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="Options/OptionsContainer/Container/borderless_btn"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -160.0
-margin_top = -25.0
-margin_right = 160.0
-margin_bottom = 25.0
+offset_left = -160.0
+offset_top = -25.0
+offset_right = 160.0
+offset_bottom = 25.0
 mouse_filter = 1
-custom_colors/font_color = Color( 0.475677, 0.555232, 0.558594, 1 )
-custom_fonts/font = SubResource( 41 )
+theme_override_colors/font_color = Color( 0.475677, 0.555232, 0.558594, 1 )
+theme_override_fonts/font = SubResource( 41 )
+theme_override_font_sizes/font_size = 34
 text = "toggle borderless"
 
 [node name="Container2" type="Control" parent="Options/OptionsContainer"]
-margin_top = 183.0
-margin_right = 1920.0
-margin_bottom = 483.0
-rect_min_size = Vector2( 0, 300 )
+offset_top = 183.0
+offset_right = 1920.0
+offset_bottom = 483.0
+custom_minimum_size = Vector2( 0, 300 )
 
 [node name="ExitButton" type="Button" parent="Options/OptionsContainer/Container2"]
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -376.5
-margin_top = -101.0
-margin_right = 376.5
-custom_styles/hover = SubResource( 8 )
-custom_styles/pressed = SubResource( 9 )
-custom_styles/normal = ExtResource( 21 )
+offset_left = -376.5
+offset_top = -101.0
+offset_right = 376.5
+theme_override_styles/hover = SubResource( 8 )
+theme_override_styles/pressed = SubResource( 9 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="Options/OptionsContainer/Container2/ExitButton"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -173.0
-margin_top = -39.5
-margin_right = 173.0
-margin_bottom = 39.5
+offset_left = -173.0
+offset_top = -39.5
+offset_right = 173.0
+offset_bottom = 39.5
 mouse_filter = 1
-custom_colors/font_color = Color( 0.475677, 0.555232, 0.558594, 1 )
-custom_fonts/font = ExtResource( 8 )
+theme_override_colors/font_color = Color( 0.475677, 0.555232, 0.558594, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "ZATWIERDŹ"
 
 [node name="Create" type="VBoxContainer" parent="."]
@@ -1164,11 +1169,11 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -432.0
-margin_top = -175.0
-margin_right = 432.0
-margin_bottom = 473.0
-custom_constants/separation = 50
+offset_left = -432.0
+offset_top = -175.0
+offset_right = 432.0
+offset_bottom = 473.0
+theme_override_constants/separation = 50
 alignment = 1
 script = ExtResource( 11 )
 __meta__ = {
@@ -1176,114 +1181,120 @@ __meta__ = {
 }
 
 [node name="CreateRoomlabel" type="Label" parent="Create"]
-margin_top = 39.0
-margin_right = 864.0
-margin_bottom = 118.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_top = 39.0
+offset_right = 864.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "UTWÓRZ POKÓJ"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="ServerSettingsContainer" type="VBoxContainer" parent="Create"]
-margin_top = 168.0
-margin_right = 864.0
-margin_bottom = 458.0
+offset_top = 168.0
+offset_right = 864.0
+offset_bottom = 458.0
 alignment = 1
 
 [node name="ServerHidden" type="HBoxContainer" parent="Create/ServerSettingsContainer"]
-margin_right = 864.0
-margin_bottom = 83.0
-custom_constants/separation = 20
+offset_right = 864.0
+offset_bottom = 83.0
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="ServerdHiddenLabel" type="Label" parent="Create/ServerSettingsContainer/ServerHidden"]
-margin_left = 105.0
-margin_top = 2.0
-margin_right = 656.0
-margin_bottom = 81.0
-custom_colors/font_color = Color( 0.223529, 0.223529, 0.223529, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_left = 105.0
+offset_top = 2.0
+offset_right = 656.0
+offset_bottom = 81.0
+theme_override_colors/font_color = Color( 0.223529, 0.223529, 0.223529, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "pokój niepubliczny:"
 
 [node name="ServerHiddenCheckBox" type="CheckBox" parent="Create/ServerSettingsContainer/ServerHidden"]
-margin_left = 676.0
-margin_right = 759.0
-margin_bottom = 83.0
-custom_icons/checked = ExtResource( 13 )
-custom_icons/unchecked = ExtResource( 12 )
+offset_left = 676.0
+offset_right = 759.0
+offset_bottom = 83.0
+theme_override_icons/checked = ExtResource( 13 )
+theme_override_icons/unchecked = ExtResource( 12 )
 
 [node name="ServerName" type="HBoxContainer" parent="Create/ServerSettingsContainer"]
-margin_top = 87.0
-margin_right = 864.0
-margin_bottom = 186.0
+offset_top = 87.0
+offset_right = 864.0
+offset_bottom = 186.0
 alignment = 1
 
 [node name="ServerNameLabel" type="Label" parent="Create/ServerSettingsContainer/ServerName"]
-margin_left = 16.0
-margin_top = 10.0
-margin_right = 243.0
-margin_bottom = 89.0
-custom_colors/font_color = Color( 0.211765, 0.211765, 0.211765, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 243.0
+offset_bottom = 89.0
+theme_override_colors/font_color = Color( 0.211765, 0.211765, 0.211765, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "nazwa: "
 
 [node name="ServerNameField" type="LineEdit" parent="Create/ServerSettingsContainer/ServerName"]
-margin_left = 247.0
-margin_right = 847.0
-margin_bottom = 99.0
-rect_min_size = Vector2( 600, 99 )
+offset_left = 247.0
+offset_right = 847.0
+offset_bottom = 99.0
+custom_minimum_size = Vector2( 600, 99 )
 theme = SubResource( 18 )
-custom_colors/selection_color = Color( 0.388235, 0.368627, 0.368627, 1 )
-custom_colors/font_color = Color( 0.211765, 0.211765, 0.211765, 1 )
-custom_fonts/font = SubResource( 21 )
-custom_styles/focus = SubResource( 19 )
-custom_styles/normal = SubResource( 20 )
-align = 1
+theme_override_colors/selection_color = Color( 0.388235, 0.368627, 0.368627, 1 )
+theme_override_colors/font_color = Color( 0.211765, 0.211765, 0.211765, 1 )
+theme_override_fonts/font = SubResource( 21 )
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource( 19 )
+theme_override_styles/normal = SubResource( 20 )
+alignment = 1
 max_length = 20
 placeholder_text = "wpisz nazwę"
 placeholder_alpha = 0.8
 
 [node name="create" type="Button" parent="Create/ServerSettingsContainer"]
-margin_top = 190.0
-margin_right = 864.0
-margin_bottom = 290.0
-rect_min_size = Vector2( 500, 100 )
-custom_styles/hover = SubResource( 22 )
-custom_styles/pressed = SubResource( 23 )
-custom_styles/normal = ExtResource( 21 )
+offset_top = 190.0
+offset_right = 864.0
+offset_bottom = 290.0
+custom_minimum_size = Vector2( 500, 100 )
+theme_override_styles/hover = SubResource( 22 )
+theme_override_styles/pressed = SubResource( 23 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="Create/ServerSettingsContainer/create"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_fonts/font = SubResource( 24 )
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_fonts/font = SubResource( 24 )
+theme_override_font_sizes/font_size = 40
 text = "Stwórz Pokój"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="exit" type="Button" parent="Create"]
-margin_top = 508.0
-margin_right = 864.0
-margin_bottom = 608.0
-rect_min_size = Vector2( 500, 100 )
-custom_styles/hover = SubResource( 22 )
-custom_styles/pressed = SubResource( 23 )
-custom_styles/normal = ExtResource( 21 )
+offset_top = 508.0
+offset_right = 864.0
+offset_bottom = 608.0
+custom_minimum_size = Vector2( 500, 100 )
+theme_override_styles/hover = SubResource( 22 )
+theme_override_styles/pressed = SubResource( 23 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="Create/exit"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_fonts/font = SubResource( 25 )
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_fonts/font = SubResource( 25 )
+theme_override_font_sizes/font_size = 32
 text = "WYJDŹ"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1296,11 +1307,11 @@ visible = false
 anchor_left = 0.15
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = 244.783
-margin_top = 400.0
-margin_right = 344.783
-margin_bottom = 632.0
-rect_scale = Vector2( 0.503346, 0.503346 )
+offset_left = 244.783
+offset_top = 400.0
+offset_right = 344.783
+offset_bottom = 632.0
+scale = Vector2( 0.503346, 0.503346 )
 alignment = 1
 script = ExtResource( 3 )
 __meta__ = {
@@ -1308,23 +1319,24 @@ __meta__ = {
 }
 
 [node name="JoinedKey" type="HBoxContainer" parent="RoomList"]
-margin_left = 414.0
-margin_top = 28.0
-margin_right = 1318.0
-margin_bottom = 139.0
+offset_left = 414.0
+offset_top = 28.0
+offset_right = 1318.0
+offset_bottom = 139.0
 size_flags_horizontal = 4
 
 [node name="JoinedKeyField" type="LineEdit" parent="RoomList/JoinedKey"]
-margin_right = 600.0
-margin_bottom = 111.0
-rect_min_size = Vector2( 600, 0 )
+offset_right = 600.0
+offset_bottom = 111.0
+custom_minimum_size = Vector2( 600, 0 )
 size_flags_horizontal = 4
-custom_colors/cursor_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_fonts/font = ExtResource( 8 )
-custom_styles/focus = SubResource( 27 )
-custom_styles/normal = SubResource( 28 )
-align = 1
+theme_override_colors/cursor_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
+theme_override_styles/focus = SubResource( 27 )
+theme_override_styles/normal = SubResource( 28 )
+alignment = 1
 max_length = 9
 expand_to_text_length = true
 placeholder_text = "wpisz kod"
@@ -1333,139 +1345,144 @@ placeholder_alpha = 0.8
 [node name="Button" type="Button" parent="RoomList/JoinedKey/JoinedKeyField"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_styles/hover = ExtResource( 22 )
-custom_styles/pressed = ExtResource( 22 )
-custom_styles/focus = ExtResource( 22 )
-custom_styles/disabled = ExtResource( 22 )
-custom_styles/normal = ExtResource( 22 )
+theme_override_styles/hover = ExtResource( 22 )
+theme_override_styles/pressed = ExtResource( 22 )
+theme_override_styles/focus = ExtResource( 22 )
+theme_override_styles/disabled = ExtResource( 22 )
+theme_override_styles/normal = ExtResource( 22 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="TextureButton" type="Button" parent="RoomList/JoinedKey"]
-margin_left = 604.0
-margin_right = 904.0
-margin_bottom = 111.0
-rect_min_size = Vector2( 300, 110 )
-custom_styles/hover = SubResource( 29 )
-custom_styles/pressed = SubResource( 30 )
-custom_styles/normal = ExtResource( 21 )
+offset_left = 604.0
+offset_right = 904.0
+offset_bottom = 111.0
+custom_minimum_size = Vector2( 300, 110 )
+theme_override_styles/hover = SubResource( 29 )
+theme_override_styles/pressed = SubResource( 30 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="RoomList/JoinedKey/TextureButton"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_bottom = -1.0
-custom_colors/font_color = Color( 0.203922, 0.203922, 0.203922, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_bottom = -1.0
+theme_override_colors/font_color = Color( 0.203922, 0.203922, 0.203922, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "Wejdź"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="RoomList"]
-margin_top = 143.0
-margin_right = 1732.0
-margin_bottom = 231.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_fonts/font = ExtResource( 9 )
+offset_top = 143.0
+offset_right = 1732.0
+offset_bottom = 231.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_fonts/font = ExtResource( 9 )
+theme_override_font_sizes/font_size = 60
 text = "lub wybierz pokój z listy"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Refresh" type="Button" parent="RoomList"]
-margin_left = 566.0
-margin_top = 235.0
-margin_right = 1166.0
-margin_bottom = 355.0
-rect_min_size = Vector2( 600, 120 )
+offset_left = 566.0
+offset_top = 235.0
+offset_right = 1166.0
+offset_bottom = 355.0
+custom_minimum_size = Vector2( 600, 120 )
 size_flags_horizontal = 4
-custom_styles/hover = SubResource( 31 )
-custom_styles/pressed = SubResource( 32 )
-custom_styles/normal = ExtResource( 21 )
+theme_override_styles/hover = SubResource( 31 )
+theme_override_styles/pressed = SubResource( 32 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label" type="Label" parent="RoomList/Refresh"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -121.5
-margin_top = -39.5
-margin_right = 121.5
-margin_bottom = 39.5
+offset_left = -121.5
+offset_top = -39.5
+offset_right = 121.5
+offset_bottom = 39.5
 mouse_filter = 1
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_fonts/font = ExtResource( 8 )
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "Odśwież"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="lists" type="HBoxContainer" parent="RoomList"]
-margin_top = 359.0
-margin_right = 1732.0
-margin_bottom = 1159.0
-rect_min_size = Vector2( 0, 800 )
+offset_top = 359.0
+offset_right = 1732.0
+offset_bottom = 1159.0
+custom_minimum_size = Vector2( 0, 800 )
 
 [node name="ver" type="VBoxContainer" parent="RoomList/lists"]
-margin_right = 864.0
-margin_bottom = 800.0
+offset_right = 864.0
+offset_bottom = 800.0
 
 [node name="Label" type="Label" parent="RoomList/lists/ver"]
-margin_right = 864.0
-margin_bottom = 79.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_right = 864.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "oficjalne:"
-align = 1
+horizontal_alignment = 1
 
 [node name="ServersListVeryfied" type="ScrollContainer" parent="RoomList/lists/ver"]
-margin_top = 83.0
-margin_right = 864.0
-margin_bottom = 683.0
-rect_min_size = Vector2( 864, 600 )
+offset_top = 83.0
+offset_right = 864.0
+offset_bottom = 683.0
+custom_minimum_size = Vector2( 864, 600 )
 
 [node name="VBoxContainer" type="VBoxContainer" parent="RoomList/lists/ver/ServersListVeryfied"]
-custom_constants/separation = 25
+theme_override_constants/separation = 25
 
 [node name="rest" type="VBoxContainer" parent="RoomList/lists"]
-margin_left = 868.0
-margin_right = 1732.0
-margin_bottom = 800.0
+offset_left = 868.0
+offset_right = 1732.0
+offset_bottom = 800.0
 
 [node name="Label" type="Label" parent="RoomList/lists/rest"]
-margin_right = 864.0
-margin_bottom = 79.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_right = 864.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "nieoficjalne:"
-align = 1
+horizontal_alignment = 1
 
 [node name="ServersList" type="ScrollContainer" parent="RoomList/lists/rest"]
-margin_top = 83.0
-margin_right = 864.0
-margin_bottom = 683.0
-rect_min_size = Vector2( 864, 600 )
+offset_top = 83.0
+offset_right = 864.0
+offset_bottom = 683.0
+custom_minimum_size = Vector2( 864, 600 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="VBoxContainer" type="VBoxContainer" parent="RoomList/lists/rest/ServersList"]
-custom_constants/separation = 25
+theme_override_constants/separation = 25
 
 [node name="Exit" type="Button" parent="RoomList"]
-margin_left = 566.0
-margin_top = 1163.0
-margin_right = 1166.0
-margin_bottom = 1283.0
+offset_left = 566.0
+offset_top = 1163.0
+offset_right = 1166.0
+offset_bottom = 1283.0
 grow_horizontal = 2
 grow_vertical = 2
-rect_min_size = Vector2( 600, 120 )
+custom_minimum_size = Vector2( 600, 120 )
 size_flags_horizontal = 4
-custom_styles/hover = SubResource( 33 )
-custom_styles/pressed = SubResource( 34 )
-custom_styles/normal = ExtResource( 21 )
+theme_override_styles/hover = SubResource( 33 )
+theme_override_styles/pressed = SubResource( 34 )
+theme_override_styles/normal = ExtResource( 21 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1475,12 +1492,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -88.5
-margin_top = -39.5
-margin_right = 88.5
-margin_bottom = 39.5
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_left = -88.5
+offset_top = -39.5
+offset_right = 88.5
+offset_bottom = 39.5
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "WYJDŹ"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -1492,10 +1510,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -156.5
-margin_top = -33.4106
-margin_right = 156.5
-margin_bottom = 41.5894
+offset_left = -156.5
+offset_top = -33.4106
+offset_right = 156.5
+offset_bottom = 41.5894
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource( 16 )
@@ -1504,36 +1522,38 @@ __meta__ = {
 }
 
 [node name="Label" type="Label" parent="Joining"]
-margin_right = 864.0
-margin_bottom = 79.0
+offset_right = 864.0
+offset_bottom = 79.0
 grow_horizontal = 2
 grow_vertical = 2
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "Łączenie..."
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Button" type="Button" parent="Joining"]
 visible = false
-margin_top = 83.0
-margin_right = 864.0
-margin_bottom = 183.0
-rect_min_size = Vector2( 0, 100 )
-custom_styles/hover = SubResource( 35 )
-custom_styles/pressed = SubResource( 36 )
-custom_styles/normal = ExtResource( 21 )
+offset_top = 83.0
+offset_right = 864.0
+offset_bottom = 183.0
+custom_minimum_size = Vector2( 0, 100 )
+theme_override_styles/hover = SubResource( 35 )
+theme_override_styles/pressed = SubResource( 36 )
+theme_override_styles/normal = ExtResource( 21 )
 
 [node name="Label2" type="Label" parent="Joining/Button"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 1
-custom_colors/font_color = Color( 0.203922, 0.203922, 0.203922, 1 )
-custom_fonts/font = SubResource( 37 )
+theme_override_colors/font_color = Color( 0.203922, 0.203922, 0.203922, 1 )
+theme_override_fonts/font = SubResource( 37 )
+theme_override_font_sizes/font_size = 40
 text = "ANULUJ"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1544,59 +1564,61 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -599.123
-margin_top = -48.6359
-margin_right = 575.877
-margin_bottom = 351.364
+offset_left = -599.123
+offset_top = -48.6359
+offset_right = 575.877
+offset_bottom = 351.364
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label" type="Label" parent="LoggingIn"]
-margin_right = 1239.0
-margin_bottom = 79.0
+offset_right = 1239.0
+offset_bottom = 79.0
 grow_horizontal = 2
 grow_vertical = 2
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "Łączenie z serwerem matchmakingowym..."
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Credits" type="Control" parent="."]
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -8.6004
-margin_top = -0.989929
-margin_right = -8.60034
-margin_bottom = -0.98999
+offset_left = -8.6004
+offset_top = -0.989929
+offset_right = -8.60034
+offset_bottom = -0.98999
 
 [node name="scale" type="Control" parent="Credits"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -495.301
-margin_top = -221.221
-margin_right = 1424.7
-margin_bottom = 858.779
-rect_scale = Vector2( 0.625, 0.625 )
+offset_left = -495.301
+offset_top = -221.221
+offset_right = 1424.7
+offset_bottom = 858.779
+scale = Vector2( 0.625, 0.625 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="stworzone-przez" type="Label" parent="Credits/scale"]
-margin_left = -45.0474
-margin_top = -124.616
-margin_right = 754.952
-margin_bottom = -45.6161
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_left = -45.0474
+offset_top = -124.616
+offset_right = 754.952
+offset_bottom = -45.6161
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "Gra stworzona przez:"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1604,32 +1626,33 @@ __meta__ = {
 [node name="content" type="HBoxContainer" parent="Credits/scale"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_constants/separation = 100
+theme_override_constants/separation = 100
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="left" type="VBoxContainer" parent="Credits/scale/content"]
-margin_right = 800.0
-margin_bottom = 1080.0
-rect_min_size = Vector2( 800, 900 )
+offset_right = 800.0
+offset_bottom = 1080.0
+custom_minimum_size = Vector2( 800, 900 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="fancy-label" type="Control" parent="Credits/scale/content/left"]
-margin_right = 800.0
-margin_bottom = 450.0
-rect_min_size = Vector2( 800, 450 )
+offset_right = 800.0
+offset_bottom = 450.0
+custom_minimum_size = Vector2( 800, 450 )
 
 [node name="programistów" type="Label" parent="Credits/scale/content/left/fancy-label"]
-margin_right = 800.0
-margin_bottom = 79.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_right = 800.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "programistów"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1640,45 +1663,47 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -418.0
-margin_top = -67.5911
-margin_right = 418.0
-margin_bottom = 82.4089
+offset_left = -418.0
+offset_top = -67.5911
+offset_right = 418.0
+offset_bottom = 82.4089
 texture = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label3" type="Label" parent="Credits/scale/content/left/fancy-label/programistów"]
-margin_top = 83.0
-margin_right = 800.0
-margin_bottom = 408.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_top = 83.0
+offset_right = 800.0
+offset_bottom = 408.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "Mateusza Sobkowiaka
 Marcina Jabłońskiego
 Mikołaja Judę
 Wojciecha Malechę"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="fancy-label2" type="Control" parent="Credits/scale/content/left"]
-margin_top = 454.0
-margin_right = 800.0
-margin_bottom = 904.0
-rect_min_size = Vector2( 800, 450 )
+offset_top = 454.0
+offset_right = 800.0
+offset_bottom = 904.0
+custom_minimum_size = Vector2( 800, 450 )
 
 [node name="rysowników" type="Label" parent="Credits/scale/content/left/fancy-label2"]
-margin_right = 800.0
-margin_bottom = 79.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_right = 800.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "rysowników"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1689,57 +1714,59 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -418.0
-margin_top = -67.5911
-margin_right = 418.0
-margin_bottom = 82.4089
+offset_left = -418.0
+offset_top = -67.5911
+offset_right = 418.0
+offset_bottom = 82.4089
 texture = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label3" type="Label" parent="Credits/scale/content/left/fancy-label2/rysowników"]
-margin_top = 83.0
-margin_right = 800.0
-margin_bottom = 408.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_top = 83.0
+offset_right = 800.0
+offset_bottom = 408.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "Agatę Empel
 Annę Przedmojską
 Elizę Reinhold
 Karola Zwierza"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="right" type="VBoxContainer" parent="Credits/scale/content"]
-margin_left = 900.0
-margin_right = 1700.0
-margin_bottom = 1080.0
+offset_left = 900.0
+offset_right = 1700.0
+offset_bottom = 1080.0
 alignment = 2
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="fancy-label3" type="Control" parent="Credits/scale/content/right"]
-margin_top = 172.0
-margin_right = 800.0
-margin_bottom = 372.0
-rect_min_size = Vector2( 800, 200 )
+offset_top = 172.0
+offset_right = 800.0
+offset_bottom = 372.0
+custom_minimum_size = Vector2( 800, 200 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="projektanta" type="Label" parent="Credits/scale/content/right/fancy-label3"]
-margin_right = 800.0
-margin_bottom = 79.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_right = 800.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "projektanta"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1750,45 +1777,47 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -418.0
-margin_top = -67.5911
-margin_right = 418.0
-margin_bottom = 82.4089
+offset_left = -418.0
+offset_top = -67.5911
+offset_right = 418.0
+offset_bottom = 82.4089
 texture = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label3" type="Label" parent="Credits/scale/content/right/fancy-label3/projektanta"]
-margin_top = 83.0
-margin_right = 800.0
-margin_bottom = 162.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_top = 83.0
+offset_right = 800.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "Jakuba Niździńskiego"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="fancy-label4" type="Control" parent="Credits/scale/content/right"]
-margin_top = 376.0
-margin_right = 800.0
-margin_bottom = 576.0
-rect_min_size = Vector2( 800, 200 )
+offset_top = 376.0
+offset_right = 800.0
+offset_bottom = 576.0
+custom_minimum_size = Vector2( 800, 200 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="pod-opieką" type="Label" parent="Credits/scale/content/right/fancy-label4"]
-margin_right = 800.0
-margin_bottom = 79.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_right = 800.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "pod opieką"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1799,45 +1828,47 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -418.0
-margin_top = -67.5911
-margin_right = 418.0
-margin_bottom = 82.4089
+offset_left = -418.0
+offset_top = -67.5911
+offset_right = 418.0
+offset_bottom = 82.4089
 texture = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label3" type="Label" parent="Credits/scale/content/right/fancy-label4/pod-opieką"]
-margin_top = 83.0
-margin_right = 800.0
-margin_bottom = 162.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_top = 83.0
+offset_right = 800.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "dr Anny Kwiatkowskiej"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="fancy-label5" type="Control" parent="Credits/scale/content/right"]
-margin_top = 580.0
-margin_right = 800.0
-margin_bottom = 1080.0
-rect_min_size = Vector2( 800, 500 )
+offset_top = 580.0
+offset_right = 800.0
+offset_bottom = 1080.0
+custom_minimum_size = Vector2( 800, 500 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="z-inicjatywy" type="Label" parent="Credits/scale/content/right/fancy-label5"]
-margin_right = 800.0
-margin_bottom = 79.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_right = 800.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "z inicjatywy"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1848,26 +1879,27 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -418.0
-margin_top = -67.5911
-margin_right = 418.0
-margin_bottom = 82.4089
+offset_left = -418.0
+offset_top = -67.5911
+offset_right = 418.0
+offset_bottom = 82.4089
 texture = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Label3" type="Label" parent="Credits/scale/content/right/fancy-label5/z-inicjatywy"]
-margin_top = 83.0
-margin_right = 800.0
-margin_bottom = 162.0
-custom_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_fonts/font = ExtResource( 8 )
+offset_top = 83.0
+offset_right = 800.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color( 0.219608, 0.219608, 0.219608, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 54
 text = "Samorządu Uczniowskiego
 Uniwersyteckiego Liceum
 Ogólnokształcącego"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1877,14 +1909,14 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -250.0
-margin_top = -145.0
-margin_right = 250.0
-margin_bottom = -55.0
-rect_min_size = Vector2( 500, 90 )
-custom_styles/hover = SubResource( 22 )
-custom_styles/pressed = SubResource( 23 )
-custom_styles/normal = SubResource( 38 )
+offset_left = -250.0
+offset_top = -145.0
+offset_right = 250.0
+offset_bottom = -55.0
+custom_minimum_size = Vector2( 500, 90 )
+theme_override_styles/hover = SubResource( 22 )
+theme_override_styles/pressed = SubResource( 23 )
+theme_override_styles/normal = SubResource( 38 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -1892,11 +1924,12 @@ __meta__ = {
 [node name="Label" type="Label" parent="Credits/exit"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-custom_colors/font_color = Color( 0.203922, 0.203922, 0.203922, 1 )
-custom_fonts/font = SubResource( 25 )
+theme_override_colors/font_color = Color( 0.203922, 0.203922, 0.203922, 1 )
+theme_override_fonts/font = SubResource( 25 )
+theme_override_font_sizes/font_size = 32
 text = "WYJDŹ"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }

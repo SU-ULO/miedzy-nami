@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class Sabotage4 : Node2D, IInteractable
+public partial class Sabotage4 : Node2D, IInteractable
 {
     
     public override void _Ready()
@@ -9,8 +9,8 @@ public class Sabotage4 : Node2D, IInteractable
         AddToGroup("entities");
         AddToGroup("sabotage");
         Node network = (Node)GetTree().GetRoot().GetNode("Start").Get("network");
-        network.Connect("sabotage", this, "SetInteractable");
-        network.Connect("sabotage_end", this, "SetInteractable");
+        network.Connect("sabotage", new Callable(this, "SetInteractable"));
+        network.Connect("sabotage_end", new Callable(this, "SetInteractable"));
     }
 
     public bool Interact(Node2D body)
@@ -25,7 +25,7 @@ public class Sabotage4 : Node2D, IInteractable
         }
             
         Resource gui = ResourceLoader.Load("res://gui/sabotage4.tscn");
-        Node guiInstance = ((PackedScene)gui).Instance();
+        Node guiInstance = ((PackedScene)gui).Instantiate();
         guiInstance.AddToGroup("gui_sabotage_4");
         body.GetNode("GUI").Call("add_to_canvas", guiInstance);
         

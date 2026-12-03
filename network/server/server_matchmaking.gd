@@ -10,33 +10,38 @@ signal received_candidate(id, cand)
 
 var serversettings
 
-func _init(url, settings).(url):
+func _init(url, settings):
+	super(url)
 	serversettings = settings
 
 func _ready():
+	super._ready()
 # warning-ignore:return_value_discarded
-	self.connect("matchmaking_connected", self, "server_hello")
+	self.connect("matchmaking_connected", Callable(self, "server_hello"))
 # warning-ignore:return_value_discarded
-	self.connect("matchmaking_received_message", self, "parse_signaling")
+	self.connect("matchmaking_received_message", Callable(self, "parse_signaling"))
 
 func parse_signaling(msg:  String):
 	if msg.begins_with("HELLO:"):
 		var arr = msg.split(":", false, 1)
 		if arr.size()==2:
-			var pars=JSON.parse(arr[1])
-			if pars.error==OK && pars.result is Dictionary:
-				var conf=pars.result
+			var test_json_conv = JSON.new()
+			if test_json_conv.parse(arr[1]) != OK: return
+			var pars = test_json_conv.get_data()
+			if pars is Dictionary:
+				var conf = pars
 				if conf.has("key"):
 					emit_signal("join_room", conf)
 					return
-		wsc.disconnect_from_host(4000, "WRONG_HELLO")
+		wsc.close(4000, "WRONG_HELLO")
 	elif msg.begins_with("JOIN:"):
 		var arr = msg.split(":", false, 1)
 		if arr.size()<2: return
-		var pars = JSON.parse(arr[1])
-		if pars.error!=OK: return
-		if pars.result is Dictionary:
-			var conf: Dictionary = pars.result
+		var test_json_conv = JSON.new()
+		if test_json_conv.parse(arr[1]) != OK: return
+		var pars = test_json_conv.get_data()
+		if pars is Dictionary:
+			var conf: Dictionary = pars
 			if !conf.has('id'):
 				return
 			conf.id=int(conf.id)
@@ -65,7 +70,7 @@ func kick(id):
 	send_message("LEAVE:" + str(id))
 
 func server_hello():
-	send_message("SERVER:"+JSON.print({
+	send_message("SERVER:"+JSON.stringify({
 		"hidden": serversettings.hidden,
 		"name": serversettings.name,
 		"game_version": Globals.version

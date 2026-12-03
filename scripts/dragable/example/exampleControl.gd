@@ -3,17 +3,18 @@ extends "res://scripts/dragable/dragableControl.gd"
 var inside = []
 
 func _ready():
+	super._ready()
 	# warning-ignore:return_value_discarded
-	get_node("Area2D").connect("area_entered", self, "state_changed", [true])
+	get_node("Area2D").connect("area_entered", Callable(self, "state_changed").bind(true))
 	# warning-ignore:return_value_discarded
-	get_node("Area2D").connect("area_exited", self, "state_changed", [false])
+	get_node("Area2D").connect("area_exited", Callable(self, "state_changed").bind(false))
 
 func is_valid(item):
 	if inside.has(item): return true
 	else: return false
 
 func set_valid(item, state):
-	.set_valid(item, state)
+	super.set_valid(item, state)
 	check_correct()
 
 func check_correct():

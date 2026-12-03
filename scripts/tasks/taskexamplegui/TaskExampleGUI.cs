@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class TaskExampleGUI : TaskWithGUI
+public partial class TaskExampleGUI : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

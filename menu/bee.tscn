@@ -1,6 +1,6 @@
 [gd_scene format=2]
 
-[node name="beeing" type="KinematicBody2D"]
+[node name="beeing" type="CharacterBody2D"]
 
-[node name="Sprite" type="Sprite" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2( 0.5, 0.5 )

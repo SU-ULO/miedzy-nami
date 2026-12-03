@@ -6,7 +6,7 @@ var player
 func _ready():
 	for i in $buttons.get_children():
 		# warning-ignore:return_value_discarded
-		i.connect("pressed", self, "showMenu", [i.name])
+		i.connect("pressed", Callable(self, "showMenu").bind(i.name))
 	
 func hideAll():
 	for i in $menus.get_children():

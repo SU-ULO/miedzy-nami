@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class sabotage4gui : Control
+public partial class sabotage4gui : Control
 {
 
     public static bool pressed = false;
@@ -10,7 +10,7 @@ public class sabotage4gui : Control
     {
         Node network = (Node)caller.GetTree().GetRoot().GetNode("Start").Get("network");
         network.Call(
-            "request_gui_sync", "sabotage4", new Godot.Collections.Dictionary<string, object>()
+            "request_gui_sync", "sabotage4", new Godot.Collections.Dictionary<string, Variant>()
             {
                 ["currentlyPressedDelta"] = delta
             }

@@ -4,4 +4,4 @@ var inBox = false
 var inFront = false
 
 func _ready():
-	pass
+	super._ready()

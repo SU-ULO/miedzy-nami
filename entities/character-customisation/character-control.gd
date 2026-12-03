@@ -8,13 +8,13 @@ var ccolor = 5
 
 func _ready():
 	for i in $"body-parts-control".get_children():
-		i.connect("changePart", self, "_part_Change")
+		i.connect("changePart", Callable(self, "_part_Change"))
 	# warning-ignore:return_value_discarded
-	$"eye-color".connect("changeEyeColor", self, "_eye_color_Change")	
+	$"eye-color".connect("changeEyeColor", Callable(self, "_eye_color_Change"))	
 	# warning-ignore:return_value_discarded
-	$"hair-color".connect("changePart", self, "_part_Change")
+	$"hair-color".connect("changePart", Callable(self, "_part_Change"))
 	# warning-ignore:return_value_discarded	
-	$"beard-color".connect("changePart", self, "_part_Change")
+	$"beard-color".connect("changePart", Callable(self, "_part_Change"))
 	
 func _part_Change(part, name):
 	print(part, name)

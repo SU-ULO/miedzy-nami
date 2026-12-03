@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class CHEKit : TaskWithGUI
+public partial class CHEKit : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

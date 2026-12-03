@@ -1,7 +1,7 @@
 extends Control
 
-var chosen = -2 setget set_chosen
-var time = 40.0 setget set_time
+var chosen = -2: set = set_chosen
+var time = 40.0: set = set_time
 var label_text = "Koniec czasu dyskusji za: "
 var meeting_state = 0
 var show_imps = 1
@@ -41,9 +41,9 @@ func to_time(s):
 	var mins = int(round(s)/60)
 	var secs = round(s) - mins*60
 	
-	if secs < 10: secs = "0" + String(secs)
-	else: secs = String(secs)
-	mins = String(mins)
+	if secs < 10: secs = "0" + str(secs)
+	else: secs = str(secs)
+	mins = str(mins)
 	
 	return mins + ":" + secs
 
@@ -53,10 +53,10 @@ func update_verdict(player = null, imps = 0):
 	if player == null:
 		verdict.get_node("Control/message").text = "nikt nie został wyrzucony"
 	else:
-		verdict.get_node("Control/message").text = String(player.username) + " został wyrzucony"
+		verdict.get_node("Control/message").text = str(player.username) + " został wyrzucony"
 	
 	if show_imps:
-		verdict.get_node("Control/imps").text = "pozostało " + String(imps) + " impostorów"
+		verdict.get_node("Control/imps").text = "pozostało " + str(imps) + " impostorów"
 	else:
 		verdict.get_node("Control/imps").text = "" # empty :(
 	self.time = 1.5

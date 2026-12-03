@@ -1,14 +1,14 @@
 [gd_scene load_steps=4 format=2]
 
-[ext_resource path="res://fonts/PottaOne-Regular.tres" type="DynamicFont" id=1]
-[ext_resource path="res://textures/arrow.png" type="Texture" id=2]
+[ext_resource path="res://fonts/PottaOne-Regular.tres" type="FontFile" id=1]
+[ext_resource path="res://textures/arrow.png" type="Texture2D" id=2]
 [ext_resource path="res://scripts/setting.gd" type="Script" id=4]
 
 [node name="setting" type="HBoxContainer"]
-margin_left = 155.0
-margin_right = 1533.0
-margin_bottom = 79.0
-custom_constants/separation = 50
+offset_left = 155.0
+offset_right = 1533.0
+offset_bottom = 79.0
+theme_override_constants/separation = 50
 alignment = 1
 script = ExtResource( 4 )
 __meta__ = {
@@ -16,76 +16,80 @@ __meta__ = {
 }
 
 [node name="Label2" type="Label" parent="."]
-margin_left = 71.0
-margin_right = 729.0
-margin_bottom = 79.0
-rect_min_size = Vector2( 650, 0 )
-custom_fonts/font = ExtResource( 1 )
-custom_colors/font_color = Color( 0, 0, 0, 1 )
+offset_left = 71.0
+offset_right = 729.0
+offset_bottom = 79.0
+custom_minimum_size = Vector2( 650, 0 )
+theme_override_fonts/font = ExtResource( 1 )
+theme_override_font_sizes/font_size = 54
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 text = "aktywacja mikrofonu: "
 
 [node name="C" type="HBoxContainer" parent="."]
-margin_left = 779.0
-margin_right = 1307.0
-margin_bottom = 79.0
-rect_min_size = Vector2( 528, 79 )
-custom_constants/separation = 30
+offset_left = 779.0
+offset_right = 1307.0
+offset_bottom = 79.0
+custom_minimum_size = Vector2( 528, 79 )
+theme_override_constants/separation = 30
 alignment = 1
 
 [node name="minus" type="Control" parent="C"]
-margin_left = 34.0
-margin_right = 34.0
-margin_bottom = 79.0
+offset_left = 34.0
+offset_right = 34.0
+offset_bottom = 79.0
 
 [node name="minus" type="TextureButton" parent="C/minus"]
+stretch_mode = 0
 light_mask = -2147483647
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -32.0
-margin_top = 31.0
-margin_right = 32.0
-margin_bottom = 95.0
-rect_min_size = Vector2( 64, 64 )
-rect_rotation = -90.0
+offset_left = -32.0
+offset_top = 31.0
+offset_right = 32.0
+offset_bottom = 95.0
+custom_minimum_size = Vector2( 64, 64 )
+rotation = -1.5708
 texture_normal = ExtResource( 2 )
-expand = true
+ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="value" type="Label" parent="C"]
-margin_left = 64.0
-margin_right = 464.0
-margin_bottom = 79.0
-rect_min_size = Vector2( 400, 0 )
-custom_fonts/font = ExtResource( 1 )
-custom_colors/font_color = Color( 0, 0, 0, 1 )
+offset_left = 64.0
+offset_right = 464.0
+offset_bottom = 79.0
+custom_minimum_size = Vector2( 400, 0 )
+theme_override_fonts/font = ExtResource( 1 )
+theme_override_font_sizes/font_size = 54
+theme_override_colors/font_color = Color( 0, 0, 0, 1 )
 text = "1"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="plus" type="Control" parent="C"]
-margin_left = 494.0
-margin_right = 494.0
-margin_bottom = 79.0
+offset_left = 494.0
+offset_right = 494.0
+offset_bottom = 79.0
 
 [node name="plus" type="TextureButton" parent="C/plus"]
+stretch_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = 32.0
-margin_top = -33.0
-margin_right = 96.0
-margin_bottom = 31.0
-rect_min_size = Vector2( 64, 64 )
-rect_rotation = 90.0
+offset_left = 32.0
+offset_top = -33.0
+offset_right = 96.0
+offset_bottom = 31.0
+custom_minimum_size = Vector2( 64, 64 )
+rotation = 1.5708
 texture_normal = ExtResource( 2 )
-expand = true
+ignore_texture_size = true
 __meta__ = {
 "_edit_use_anchors_": false
 }

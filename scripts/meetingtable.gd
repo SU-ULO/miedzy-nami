@@ -9,8 +9,8 @@ func _ready():
 	
 func Interact(body):
 	player = body
-	gui = load("res://gui/meetingbutton.tscn").instance()
-	gui.connect("emergency_meeting_requested", self, "call_meeting")
+	gui = load("res://gui/meetingbutton.tscn").instantiate()
+	gui.connect("emergency_meeting_requested", Callable(self, "call_meeting"))
 	gui.meetings_left = body.meetings_left
 	gui.sabotage_on = bool(body.currentSabotage != 2 && body.currentSabotage != 0)
 	gui.countdown = $Timer.time_left

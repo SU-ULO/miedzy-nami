@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public class PHYsuwmiarka : TaskWithGUI
+public partial class PHYsuwmiarka : TaskWithGUI
 {
     public override string GetResourceLocation()
     {

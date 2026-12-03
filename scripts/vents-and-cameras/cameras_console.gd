@@ -1,8 +1,8 @@
 extends Node2D
 
-export var linkedcameras = []
-onready var gui_res = "res://gui/cameras/camera-gui.tscn"
-onready var world = get_world_2d()
+@export var linkedcameras = []
+@onready var gui_res = "res://gui/cameras/camera-gui.tscn"
+@onready var world = get_world_2d()
 
 var texture_inactive = "res://textures/dekoracje/kamera.png"
 var texture_active = "res://textures/dekoracje/kamera-active.png"
@@ -18,12 +18,12 @@ func _ready():
 
 func cameras_off(body):
 		for lc in linkedcameras:
-			get_node(lc).get_node("Camera2D").current = 0
+			get_node(lc).get_node("Camera2D").enabled = false
 			get_node(lc).get_node("Camera2D").set_custom_viewport(get_viewport())
-			get_node(lc).get_node("Light2D").visible = 0
+			get_node(lc).get_node("PointLight2D").visible = 0
 			# warning-ignore:return_value_discarded
-			if get_node(lc).is_connected("camera_detection", body, "camera_visibility"):
-				get_node(lc).disconnect("camera_detection", body, "camera_visibility")
+			if get_node(lc).is_connected("camera_detection", Callable(body, "camera_visibility")):
+				get_node(lc).disconnect("camera_detection", Callable(body, "camera_visibility"))
 			get_node(lc).get_node("Area2D").monitoring = 0
 		if !disabled && (!body.is_in_group("rip") || alive):
 			Globals.start.network.request_cameras_enable(false)
@@ -36,10 +36,10 @@ func cameras_on(body):
 		for vp in camera_gui.viewports:
 			var camera = get_node(linkedcameras[iter])
 			camera.get_node("Camera2D").set_custom_viewport(camera_gui.get_node(vp))
-			camera.get_node("Camera2D").current = 1
-			camera.get_node("Light2D").visible = 1
+			camera.get_node("Camera2D").enabled = true
+			camera.get_node("PointLight2D").visible = 1
 			# warning-ignore:return_value_discarded
-			camera.connect("camera_detection", body, "camera_visibility")
+			camera.connect("camera_detection", Callable(body, "camera_visibility"))
 			camera.get_node("Area2D").monitoring = 1
 			camera.detect()
 			iter += 1
@@ -52,8 +52,8 @@ func cameras_on(body):
 func Interact(body):
 	alive = !body.is_in_group("rip")
 	disabled = Globals.start.network.comms_disabled
-	body.connect("sabotage_event", self, "refresh")
-	camera_gui = load(gui_res).instance()
+	body.connect("sabotage_event", Callable(self, "refresh"))
+	camera_gui = load(gui_res).instantiate()
 	for vp in camera_gui.viewports:
 		camera_gui.get_node(vp).world_2d = world
 		
@@ -63,7 +63,7 @@ func Interact(body):
 
 func EndInteraction(body):
 	cameras_off(body)
-	body.disconnect("sabotage_event", self, "refresh")
+	body.disconnect("sabotage_event", Callable(self, "refresh"))
 	body.get_node("GUI").clear_canvas()
 	camera_gui = null
 

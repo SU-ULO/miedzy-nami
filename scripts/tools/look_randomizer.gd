@@ -1,4 +1,4 @@
-tool
+@tool
 extends EditorScript
 # run in Character-cutomisation.tscn
 var alllooks = {}
