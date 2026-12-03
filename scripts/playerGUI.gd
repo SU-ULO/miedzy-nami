@@ -216,4 +216,4 @@ func progress_update(done_n, all_n):
 			refresh_task_bar()
 
 func refresh_task_bar():
-	$ProgressBar.value = (done * 100) / all
+	$ProgressBar.value = int((done * 100.0) / all)

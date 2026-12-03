@@ -1,7 +1,5 @@
 extends Control
 
-const LookConfiguration = preload("look-configuration.gd")		
-
 var currLook = LookConfiguration.new()
 var ccolor = 5
 #get previous config and load it
@@ -16,46 +14,46 @@ func _ready():
 	# warning-ignore:return_value_discarded	
 	$"beard-color".connect("changePart", Callable(self, "_part_Change"))
 	
-func _part_Change(part, name):
-	print(part, name)
+func _part_Change(part, value):
+	print(part, value)
 	match(part):
 		"beardColor":
-			currLook.beard_color = name
+			currLook.beard_color = value
 			$"body-parts/beard".texture = load(currLook.getBeardPath())
 		"beard":
-			currLook.beard = name
+			currLook.beard = value
 			$"body-parts/beard".texture = load(currLook.getBeardPath())
 		"nose":
-			currLook.nose = name
+			currLook.nose = value
 			$"body-parts/nose".texture = load(currLook.getNosePath())
 		"hair":
-			currLook.hair = name
+			currLook.hair = value
 			$"body-parts/hair".texture = load(currLook.getHairPath())
 			$"body-parts/hair".position.y = currLook.getHairPos()
 		"acc":
-			currLook.acc = name
+			currLook.acc = value
 			$"body-parts/accessories".texture = load(currLook.getAccPath())
 		"mouth":
-			currLook.mouth = name
+			currLook.mouth = value
 			$"body-parts/mouth".texture = load(currLook.getMouthPath())
 		"clothes":
-			if name == "dress" || name == "hoodie" || name == "sweater":
+			if value == "dress" || value == "hoodie" || value == "sweater":
 				currLook.hasBottom = false
 				$"body-parts/jeans".visible = false
 			else:
 				currLook.hasBottom = true
 				$"body-parts/jeans".visible = true
-			currLook.topClothes = name
+			currLook.topClothes = value
 			$"body-parts/clothes".texture = load(currLook.getTopClotes(1, ccolor))
 		"skin":
-			currLook.skin = name
+			currLook.skin = value
 			$"body-parts/skin".texture = load(currLook.getSkinPath())
 			$"body-parts/body".texture = load(currLook.getBodyPath(4))
 			_part_Change("mouth", currLook.mouth)
 			_part_Change("eye", currLook.eye)
 			$"eye-color".visible = false
 		"eye":
-			currLook.eye = name
+			currLook.eye = value
 			$"body-parts/eye".texture = load(currLook.getEyePath())
 			var bonuspath = currLook.getEyeBonusPath()
 			if bonuspath!="przykromi":
@@ -65,7 +63,7 @@ func _part_Change(part, name):
 				$"body-parts/bonus".visible = false
 			$"eye-color".visible = currLook.hasColoredEyes()
 		"hairColor":
-			currLook.hairColor = name
+			currLook.hairColor = value
 			_part_Change("hair", currLook.hair)
 
 func hideAll():

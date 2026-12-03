@@ -3,8 +3,6 @@ extends Node2D
 var stopped = true
 var all_animated_sprites = []
 
-const LookConfiguration = preload("res://entities/character-customisation/look-configuration.gd")		
-
 var currLook = LookConfiguration.new()
 
 func _ready():

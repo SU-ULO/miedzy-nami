@@ -42,8 +42,8 @@ func randomize_electrical():
 	
 	print("state randomized")
 
-func handle_gui_sync(name: String, gui_data: Dictionary):
-	if name == "electrical":
+func handle_gui_sync(gui_name: String, gui_data: Dictionary):
+	if gui_name == "electrical":
 		electrical_good = gui_data["good"]
 		electrical_switches = gui_data["switches"]
 

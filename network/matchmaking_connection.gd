@@ -13,11 +13,11 @@ var _ended := false
 signal matchmaking_connected()
 signal matchmaking_disconnected()
 signal matchmaking_received_message(message)
-# warning-ignore:unused_signal
+@warning_ignore("unused_signal")
 signal join_room(conf)
-# warning-ignore:unused_signal
+@warning_ignore("unused_signal")
 signal leave_room()
-# warning-ignore:unused_signal
+@warning_ignore("unused_signal")
 signal key_changed(key)
 
 func _init(url):

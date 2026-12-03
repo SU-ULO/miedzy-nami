@@ -8,8 +8,8 @@ func _ready():
 		i.connect("pressed", Callable(self, "_on_nose_button_pressed").bind(i.name))
 
 
-func _on_nose_button_pressed(name):
-	emit_signal("changeMouth", name)
+func _on_nose_button_pressed(part_id):
+	emit_signal("changeMouth", part_id)
 
 func get_random():
 	var x = $GridContainer.get_children()

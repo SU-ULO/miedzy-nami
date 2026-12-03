@@ -7,8 +7,8 @@ func _ready():
 		# warning-ignore:return_value_discarded
 		i.connect("pressed", Callable(self, "_on_eye_button_pressed").bind(i.name))
 
-func _on_eye_button_pressed(name):
-	emit_signal("changeEye", name)
+func _on_eye_button_pressed(part_id):
+	emit_signal("changeEye", part_id)
 	
 func get_random():
 	var x = $GridContainer.get_children()

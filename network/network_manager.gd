@@ -60,22 +60,19 @@ var comms_disabled:bool = 0
 var meeting_gui = null
 var current_votes = {}
 
-# warning-ignore:unused_signal
+@warning_ignore("unused_signal")
 signal joined_room()
-# warning-ignore:unused_signal
-signal left_room()
 
 signal meeting_start()
 
-# warning-ignore:unused_signal
 signal gui_sync(gui_name, gui_data)
 
 signal color_taken()
 
-# warning-ignore:unused_signal
+@warning_ignore("unused_signal")
 signal sabotage(type)
 
-# warning-ignore:unused_signal
+@warning_ignore("unused_signal")
 signal sabotage_end(type)
 
 func is_color_taken(c: int):
@@ -122,6 +119,12 @@ func recreate_world():
 
 func display_key(key):
 	server_key = key
+
+func request_gui_sync(gui_name: String, gui_data):
+	handle_gui_sync(gui_name, gui_data)
+
+func handle_gui_sync(gui_name: String, gui_data):
+	emit_signal("gui_sync", gui_name, gui_data)
 
 func request_meeting(_dead: int):
 	pass
@@ -295,7 +298,7 @@ func end_meeting():
 	own_player.disabled_movement = false # enable player movement
 	current_votes.clear() # clear votes
 	if own_player.is_in_group("impostors"): # set cooldown for impostors
-		own_player.get_node("KillCooldown").start(gamesettings["kill-cooldown"] / 3)
+		own_player.get_node("KillCooldown").start(gamesettings["kill-cooldown"] / 3.0)
 		own_player.get_node("SabotageCooldown").start(own_player.sabotageCooldown/3)
 
 func set_chosen(id): # called form signal chosen comming from player meeting box (button)
@@ -426,7 +429,7 @@ func game_start(params, taskstuff):
 			player_characters[c].global_position = get_spawn_position(c)
 	own_player.get_node("GUI/PlayerCanvas/playerGUI").updateTaskList()
 	if own_player.is_in_group("impostors"):
-		own_player.get_node("KillCooldown").start(gamesettings["kill-cooldown"] / 3)
+		own_player.get_node("KillCooldown").start(gamesettings["kill-cooldown"] / 3.0)
 	own_player.get_node("KillArea").scale = \
 		Vector2((gamesettings["kill-distance"] + 1)/2,(gamesettings["kill-distance"]+1)/2)
 	if Globals.start.network_side != Globals.start.NONE:

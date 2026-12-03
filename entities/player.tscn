@@ -456,7 +456,7 @@ __meta__ = {
 }
 
 [node name="settings" type="TextureButton" parent="GUI/PlayerCanvas/playerGUI/TopButtons" index="0"]
-stretch_mode = 0
+stretch_mode = 5
 offset_left = 1733.08
 offset_top = 13.4695
 offset_right = 3373.08
@@ -470,7 +470,7 @@ __meta__ = {
 }
 
 [node name="map" type="TextureButton" parent="GUI/PlayerCanvas/playerGUI/TopButtons" index="1"]
-stretch_mode = 0
+stretch_mode = 5
 offset_left = 1744.31
 offset_top = 163.879
 offset_right = 3384.31

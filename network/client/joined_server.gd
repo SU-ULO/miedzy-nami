@@ -98,8 +98,8 @@ func send_color_change(color: int):
 func send_gui_sync_request(gui_name: String, gui_data):
 	send_events([7, gui_name, gui_data])
 
-func send_look_update(look: Dictionary):
-	send_events([8, look])
+func send_look_update(look_data: Dictionary):
+	send_events([8, look_data])
 
 func send_set_invisible(id, val: bool):
 	send_events([9, id, val])

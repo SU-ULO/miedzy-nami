@@ -3,8 +3,6 @@ extends Matchmaking_Connection
 class_name Server_Matchmaking
 
 signal client_connecting(conf)
-# warning-ignore:unused_signal
-signal client_left(id)
 signal received_session(id, sess)
 signal received_candidate(id, cand)
 

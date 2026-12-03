@@ -61,7 +61,7 @@ func changeColor():
 
 
 func _on_wynik_animation_finished(_anim_name):
-	if cel == $wynik/wynik.color:
+	if cel.is_equal_approx($wynik/wynik.color):
 		$Timer.start()
 		await $Timer.timeout
 		TaskWithGUI.TaskWithGUICompleteTask(self)

@@ -16,13 +16,13 @@ func _ready():
 	bruud[1].append(get_parent().get_node("brud3"))
 	bruud[1].append(get_parent().get_node("brud4"))
 func _process(_delta):
-	if ($czubek.global_position - get_parent().get_node("p1").position).length() < ($czubek.global_position - get_parent().get_node("p2").position).length():
+	if ($czubek.global_position - get_parent().get_node("p1").global_position).length() < ($czubek.global_position - get_parent().get_node("p2").global_position).length():
 		closer = get_parent().get_node("p1")
 		cleaning = 0
 	else:
 		closer = get_parent().get_node("p2")
 		cleaning = 1
-	if ($czubek.global_position - closer.position).length() < 50 && $czubek.global_position.x > closer.position.x && abs(rotation) < 45:
+	if ($czubek.global_position - closer.global_position).length() < 50 && $czubek.global_position.x > closer.global_position.x && abs(rotation) < deg_to_rad(45):
 		inProbowka = true
 	else:
 		if inProbowka && $czubek.global_position.x < closer.global_position.x + 50:
@@ -30,12 +30,12 @@ func _process(_delta):
 		else:
 			inProbowka = false
 	if not inProbowka:
-		rotation = $czubek.global_position.angle_to_point(closer.position) * 180 /  PI
+		rotation = $czubek.global_position.angle_to_point(closer.global_position) + PI
 	else:
 		rotation = 0
 	if dragging:
 		if inProbowka:
-			global_position = Vector2(clamp(get_viewport().get_mouse_position().x - clickDelta.x, 45, 100000), closer.position.y - (size.y * scale.y / 2))
+			global_position = Vector2(clamp(get_viewport().get_mouse_position().x - clickDelta.x, 45, 100000), closer.global_position.y - (size.y * scale.y / 2))
 			if $czubek.global_position.x < closer.get_node("k").global_position.x:
 				cleared = true
 			if cleared && $czubek.global_position.x > closer.get_node("k").global_position.x + 400:

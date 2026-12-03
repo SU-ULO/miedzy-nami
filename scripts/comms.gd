@@ -43,7 +43,7 @@ func draw_sin(scale = 1, length = 500, resolution = 4, speed = 1, offset = Vecto
 	if abs(noise_amount) < 0.5: noise_amount = 0.5
 	var points = PackedVector2Array()
 	for i in range(resolution * length):
-		var p1raw = i / resolution
+		var p1raw = float(i) / resolution
 		var p2 = sin(p1raw * speed + x) + rng.randf_range(0, 0.4) * noise_amount - 0.2 * noise_amount
 		var p1 = p1raw
 		points.push_back(Vector2(p1, p2) * scale + offset)

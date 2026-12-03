@@ -25,18 +25,18 @@ func _process(_delta):
 			x = 0
 		i.value = x
 
-func sabotage_start(name):
+func sabotage_start(sabotage_name):
 	var network = get_tree().get_root().get_node("Start").network
 	
-	if name == "electrical":
+	if sabotage_name == "electrical":
 		network.own_player.randomize_electrical()
-		network.request_gui_sync(name, {"good": network.own_player.electrical_good, "switches": network.own_player.electrical_switches})
+		network.request_gui_sync(sabotage_name, {"good": network.own_player.electrical_good, "switches": network.own_player.electrical_switches})
 		network.request_sabotage(1)
-	if name == "door":
+	if sabotage_name == "door":
 		network.request_sabotage(2)
-	if name == "comms":
+	if sabotage_name == "comms":
 		network.request_sabotage(3)
-	if name == "dyrektor":
+	if sabotage_name == "dyrektor":
 		network.request_sabotage(4)
 
 func _on_exit_pressed():

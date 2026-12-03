@@ -62,11 +62,11 @@ func set_valid(item, state):
 				label.text = "1x " + str(names[item.name])
 				label.set("theme_override_colors/font_color", Color(0.19,0.19,0.19,1)) # normal gray
 		if state:
-			if !userKit.has(item.name):
-				userKit.append(item.name)
+			if !userKit.has(str(item.name)):
+				userKit.append(str(item.name))
 		else:
-			if userKit.has(item.name):
-				userKit.erase(item.name)
+			if userKit.has(str(item.name)):
+				userKit.erase(str(item.name))
 	check_correct()
 
 func check_correct():

@@ -12,8 +12,8 @@ func hideAll():
 	for i in $menus.get_children():
 		i.visible = false
 
-func showMenu(name):
+func showMenu(menu_name):
 	hideAll()
-	$menus.get_node(name + "-menu").visible = true
-	if name == "look":
+	$menus.get_node(menu_name + "-menu").visible = true
+	if menu_name == "look":
 		$menus.get_node("look-menu").refresh()
